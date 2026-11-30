@@ -35,8 +35,22 @@ function render() {
   app.appendChild(TabBar());
   window.scrollTo(0, 0);
 }
-function push(fn) { stack.push(fn); render(); window.scrollTo(0, 0); }
-function pop() { stack.pop(); render(); }
+// Historique : chaque écran empilé = une entrée d'historique (bouton retour Android, geste retour iPhone)
+let quizDirty = false, skipConfirm = false;
+function push(fn) { stack.push(fn); history.pushState({ d: stack.length }, ''); render(); window.scrollTo(0, 0); }
+function pop() { history.back(); }
+function popTo(d) { const n = stack.length - d; if (n > 0) { skipConfirm = true; history.go(-n); } }
+window.addEventListener('popstate', e => {
+  const d = (e.state && e.state.d) || 0;
+  if (d >= stack.length) return;
+  if (quizDirty && !skipConfirm && document.querySelector('.quiz') && !confirm('Quitter la série ? Ta progression dans cette série sera perdue.')) {
+    history.pushState({ d: stack.length }, ''); return;
+  }
+  skipConfirm = false; quizDirty = false;
+  stack.length = d;
+  if (!d) chapTab = 'fiche';
+  render(); window.scrollTo(0, 0);
+});
 function TabBar() {
   const items = [['home', 'Accueil', '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'],
     ['cours', 'Cours', '<path d="M4 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3"/><path d="M20 4v15h-6"/>'],
@@ -113,7 +127,7 @@ function Chapter(id) {
     <div id="cbody"></div>
     <div class="sticky"><button class="btn full" id="train" style="background:${c.color}">S'entraîner sur ce chapitre</button></div>
   </div>`);
-  el.querySelector('.back').onclick = () => { chapTab = 'fiche'; pop(); };
+  el.querySelector('.back').onclick = () => pop();
   el.querySelector('#train').onclick = () => startQuiz(null, id);
   el.querySelectorAll('.seg button').forEach(b => b.onclick = () => { chapTab = b.dataset.k; render(); });
   const body = el.querySelector('#cbody');
@@ -162,31 +176,36 @@ function Train() {
     <button class="mode wide" data-m="fonctions" style="--c:${MODES.fonctions.color}"><span class="mi">🔥</span><span><b>${MODES.fonctions.name}</b><small>${MODES.fonctions.desc}</small></span></button>
     <div class="grid2" style="margin-top:12px">${modeCard('graph')}${modeCard('image')}</div>
     <h2>Le reste du programme</h2><div class="grid2">${modeCard('intervalles')}${modeCard('nombres')}${modeCard('calcul')}${modeCard('qcm')}</div>
+    <h2>Pour aller plus loin 🧠</h2>
+    <button class="mode wide" data-m="evalhard" style="--c:${MODES.evalhard.color}"><span class="mi">🏆</span><span><b>${MODES.evalhard.name}</b><small>${MODES.evalhard.desc} · noté sur 20</small></span></button>
+    <button class="mode wide" data-m="hard" style="--c:${MODES.hard.color};margin-top:12px"><span class="mi">🧠</span><span><b>${MODES.hard.name}</b><small>${MODES.hard.desc}</small></span></button>
     <h2>Tout mélangé</h2>
     <div class="grid2">${modeCard('marathon')}${modeCard('express')}</div>
     <div class="grid2" style="margin-top:12px"><button class="mode" id="mist" style="--c:#d63031"><span class="mi">🔁</span><b>Mes erreurs</b><small>${S.mistakes.length} question${S.mistakes.length > 1 ? 's' : ''} à revoir</small></button></div>
     <div class="tip"><b>Astuce saisie</b> : pour un ensemble de solutions, sépare par « ; » (ex : −2 ; 3). Pour un intervalle, utilise les touches [ ] ; ∞ ∪ sous la zone de réponse.</div>
   </div>`);
   el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => startQuiz(b.dataset.m));
-  el.querySelector('#mist').onclick = () => { if (S.mistakes.length) startQuiz('mistakes'); };
+  el.querySelector('#mist').onclick = () => startQuiz('mistakes');
   return el;
 }
 
 // ---------- quiz ----------
-function startQuiz(mode, chap) {
+function startQuiz(mode, chap, replace) {
   let qs;
   if (mode === 'mistakes') qs = shuffle(S.mistakes).slice(0, 10).map(m => JSON.parse(m));
   else qs = buildSession(mode, chap);
+  if (!qs.length) { alert("Bravo, tu n'as plus aucune erreur à revoir ! 🎉"); if (replace) popTo(stack.length - 1); return; }
   const title = chap ? CHAPTERS.find(c => c.id === chap).short : mode === 'mistakes' ? 'Mes erreurs' : MODES[mode].name;
   const run = { mode, chap, qs, i: 0, score: 0, results: [], title };
-  push(() => Quiz(run));
+  quizDirty = false;
+  if (replace) { stack[stack.length - 1] = () => Quiz(run); render(); window.scrollTo(0, 0); } else push(() => Quiz(run));
 }
 function Quiz(run) {
   const q = run.qs[run.i];
   const el = h(`<div class="page quiz">
     <div class="qtop"><button class="x" aria-label="Quitter">✕</button><div class="bar grow"><i style="width:${100 * run.i / run.qs.length}%"></i></div><span class="muted">${run.i + 1}/${run.qs.length}</span></div>
     <div class="qcard">
-      <div class="qtag">${q.title}</div>
+      <div class="qtag${q.hard ? ' hard' : ''}">${q.hard ? '🧠 ' : ''}${q.title}</div>
       <div class="qprompt">${q.prompt}</div>
       ${q.graph ? `<div class="gwrap">${q.graph}</div>` : ''}
       ${q.method ? `<details class="method"><summary>💡 Méthode : comment faire ?</summary>${q.method}</details>` : ''}
@@ -194,11 +213,11 @@ function Quiz(run) {
     </div>
     <div id="fb"></div>
   </div>`);
-  el.querySelector('.x').onclick = () => { if (run.i === 0 || confirm('Quitter la série ?')) pop(); };
+  el.querySelector('.x').onclick = () => { if (!quizDirty || confirm('Quitter la série ?')) { skipConfirm = true; pop(); } };
   const ans = el.querySelector('#ans');
   let done = false;
   const finish = (ok, given) => {
-    if (done) return; done = true;
+    if (done) return; done = true; quizDirty = true;
     const diag = ok ? '' : diagnose(q, given);
     run.results.push({ q, ok, given, diag });
     if (ok) run.score++;
@@ -221,7 +240,7 @@ function Quiz(run) {
     fb.querySelector('#next').onclick = () => {
       run.i++;
       if (run.i < run.qs.length) { stack[stack.length - 1] = () => Quiz(run); render(); window.scrollTo(0, 0); }
-      else { stack[stack.length - 1] = () => Result(run); render(); }
+      else { quizDirty = false; stack[stack.length - 1] = () => Result(run); render(); window.scrollTo(0, 0); }
     };
     setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     navigator.vibrate && navigator.vibrate(ok ? 15 : [30, 40, 30]);
@@ -239,19 +258,31 @@ function Quiz(run) {
   } else {
     const keys = q.kind === 'interval' ? ['[', ']', ';', '−', '∞', '+∞', '∪', '/'] : q.kind === 'set' ? [';', '−', '/', ',', '∅'] : ['−', '/', ','];
     const ph = { number: 'ex : −3 ou 7/2 ou 1,5', set: 'ex : −2 ; 3   (∅ si aucune)', interval: 'ex : [−2 ; 5[' }[q.kind];
-    ans.innerHTML = `<div class="inputrow"><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${q.kind === 'number' ? 'decimal' : 'text'}" placeholder="${ph}"></div>
+    ans.innerHTML = `<div class="inputrow"><input id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" inputmode="${q.kind === 'number' ? 'decimal' : 'text'}" placeholder="${ph}"></div>
+      <div class="readback" id="rb"></div>
       <div class="keys">${keys.map(k => `<button data-k="${k}">${k}</button>`).join('')}<button data-k="⌫">⌫</button></div>
       <button class="btn full" id="ok">Valider</button>`;
-    const inp = ans.querySelector('#inp');
-    ans.querySelectorAll('.keys button').forEach(b => b.onclick = () => {
-      const k = b.dataset.k, p = inp.selectionStart ?? inp.value.length;
-      if (k === '⌫') { if (p > 0) { inp.value = inp.value.slice(0, p - 1) + inp.value.slice(p); inp.setSelectionRange(p - 1, p - 1); } }
-      else { const t = k === ';' ? ' ; ' : k === '∪' ? ' ∪ ' : k; inp.value = inp.value.slice(0, p) + t + inp.value.slice(p); inp.setSelectionRange(p + t.length, p + t.length); }
-      inp.focus({ preventScroll: true });
+    const inp = ans.querySelector('#inp'), rb = ans.querySelector('#rb');
+    const showRead = () => {
+      const r = readBack(q, inp.value);
+      rb.innerHTML = r === '' ? '' : r === null ? '⚠️ Écriture non reconnue — utilise les touches ci-dessous' : 'Je lis : <b>' + r + '</b>';
+      rb.className = 'readback' + (r === null ? ' warn' : '');
+    };
+    inp.oninput = showRead;
+    ans.querySelectorAll('.keys button').forEach(b => {
+      b.onpointerdown = e => e.preventDefault(); // garde le curseur, n'ouvre/ferme pas le clavier
+      b.onclick = () => {
+        const focused = document.activeElement === inp;
+        const k = b.dataset.k, p = focused ? (inp.selectionStart ?? inp.value.length) : inp.value.length;
+        if (k === '⌫') { if (p > 0) { inp.value = inp.value.slice(0, p - 1) + inp.value.slice(p); if (focused) inp.setSelectionRange(p - 1, p - 1); } }
+        else { const t = k === ';' ? ' ; ' : k === '∪' ? ' ∪ ' : k; inp.value = inp.value.slice(0, p) + t + inp.value.slice(p); if (focused) inp.setSelectionRange(p + t.length, p + t.length); }
+        showRead();
+      };
     });
     const submit = () => {
       if (done || !inp.value.trim()) { inp.classList.add('shake'); setTimeout(() => inp.classList.remove('shake'), 400); return; }
       const ok = checkAnswer(q, inp.value);
+      inp.blur(); rb.remove();
       inp.classList.add(ok ? 'good' : 'bad'); inp.disabled = true; ans.querySelector('#ok').remove();
       ans.querySelector('.keys').remove();
       finish(ok, inp.value);
@@ -263,18 +294,18 @@ function Quiz(run) {
 }
 function Result(run) {
   const n = run.qs.length, sc = run.score, note = Math.round(20 * sc / n * 2) / 2;
-  if (run.mode === 'eval' || run.mode === 'eval2') { S.bestEval = Math.max(S.bestEval ?? 0, note); S.evals.push({ d: todayStr(), note }); save(); }
+  if (['eval', 'eval2', 'evalhard'].includes(run.mode)) { S.bestEval = Math.max(S.bestEval ?? 0, note); S.evals.push({ d: todayStr(), note }); save(); }
   const msg = note >= 16 ? 'Excellent, tu es prêt(e) ! 🎉' : note >= 12 ? 'Bien joué ! Revois tes erreurs 💪' : note >= 8 ? "C'est en progrès, refais une série !" : 'Relis les fiches puis réessaie 📚';
   const wrong = run.results.filter(r => !r.ok);
   const el = h(`<div class="page result">
-    <div class="ring" style="--p:${100 * sc / n}"><div><b>${run.mode === 'eval' || run.mode === 'eval2' ? num(note) + '/20' : sc + '/' + n}</b><small>${run.title}</small></div></div>
+    <div class="ring" style="--p:${100 * sc / n}"><div><b>${['eval', 'eval2', 'evalhard'].includes(run.mode) ? num(note) + '/20' : sc + '/' + n}</b><small>${run.title}</small></div></div>
     <h1 class="center">${msg}</h1>
     <p class="center muted">+${sc * 10} XP · ${pct(sc, n)}% de bonnes réponses</p>
     ${wrong.length ? `<h2>À revoir (${wrong.length})</h2><div class="review">${wrong.map(r => `<details><summary>${r.q.title}</summary><div class="qprompt">${r.q.prompt}</div><p>Ta réponse : <s>${r.given}</s><br>Bonne réponse : <b>${r.q.answerText}</b></p>${r.diag ? `<div class="diag">🔎 ${r.diag}</div>` : ''}<div class="fbx">${r.q.explain}</div>${r.q.method ? `<details class="method"><summary>💡 La méthode à retenir</summary>${r.q.method}</details>` : ''}${r.q.explainGraph ? `<div class="gwrap">${r.q.explainGraph}</div>` : ''}</details>`).join('')}</div>` : '<p class="center">Aucune erreur, parfait ! ✨</p>'}
     <div class="row gap"><button class="btn ghost grow" id="home">Accueil</button><button class="btn grow" id="again">Recommencer</button></div>
   </div>`);
-  el.querySelector('#home').onclick = () => { stack = []; tab = 'home'; render(); };
-  el.querySelector('#again').onclick = () => { stack.pop(); startQuiz(run.mode === 'mistakes' ? 'mistakes' : run.mode, run.chap); };
+  el.querySelector('#home').onclick = () => { tab = 'home'; popTo(0); };
+  el.querySelector('#again').onclick = () => startQuiz(run.mode, run.chap, true);
   return el;
 }
 

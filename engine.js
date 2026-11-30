@@ -38,7 +38,13 @@ function numSetStr(arr) { return arr.length ? '{' + arr.slice().sort((a, b) => a
 
 // ---------- lecture des réponses ----------
 function clean(s) {
-  return s.replace(/−|–/g, '-').replace(/\s+/g, '').replace(/S=/i, '').replace(/x=/gi, '').replace(/ou/gi, ';');
+  s = s.replace(/−|–|—/g, '-').replace(/x\s*∈/gi, '').replace(/S\s*=/i, '').replace(/x\s*=/gi, '');
+  if (s.includes('=')) s = s.slice(s.lastIndexOf('=') + 1); // « f(2) = 3 », « x = 3 »
+  return s.replace(/\s+/g, '').replace(/ou|et/gi, ';');
+}
+// Séparateurs d'une liste de solutions : « ; », « , » suivi d'un espace, « et », « ou », ou un simple espace entre deux nombres
+function splitList(s) {
+  return s.replace(/−|–|—/g, '-').replace(/\s+(et|ou)\s+/gi, ';').replace(/,\s+/g, ';').replace(/(\d)\s+(?=[-+]?\d)/g, '$1;');
 }
 function parseNum(s) {
   s = clean(s).replace(',', '.');
@@ -47,8 +53,9 @@ function parseNum(s) {
   if (/^[-+]?(\d+(\.\d*)?|\.\d+)$/.test(s)) return Number(s);
   return NaN;
 }
-function parseNumSet(s) {
-  const c = clean(s);
+function parseNumSet(s, commaSep) {
+  let c = clean(splitList(s));
+  if (commaSep) c = c.replace(/,/g, ';');
   if (/∅|vide|aucun|pasde/i.test(c) || c === '{}') return [];
   const body = c.replace(/[{}]/g, '');
   if (!body) return null;
@@ -89,9 +96,21 @@ function sameIntervals(u, v) {
     return near(x.a, y.a) && near(x.b, y.b) && lcx === lcy && rcx === rcy;
   });
 }
+function readBack(q, raw) {
+  if (!raw.trim()) return '';
+  if (q.kind === 'number') { const v = parseNum(raw); return isNaN(v) ? null : num(v); }
+  if (q.kind === 'set') { const v = parseNumSet(raw); return v ? (v.length ? '{' + v.map(num).join(' ; ') + '}' : '∅') : null; }
+  if (q.kind === 'interval') { const v = parseIntervals(raw); return v ? setStr(v) : null; }
+  return '';
+}
 function checkAnswer(q, raw) {
   if (q.kind === 'number') return near(parseNum(raw), q.answer);
-  if (q.kind === 'set') { const v = parseNumSet(raw); return !!v && v.length === q.answer.length && v.every((x, i) => near(x, q.answer.slice().sort((a, b) => a - b)[i])); }
+  if (q.kind === 'set') {
+    const ans = q.answer.slice().sort((a, b) => a - b);
+    const same = v => !!v && v.length === ans.length && v.every((x, i) => near(x, ans[i]));
+    // « −2,3 » peut vouloir dire −2,3 (décimal) ou {−2 ; 3} : on accepte les deux lectures
+    return same(parseNumSet(raw)) || (!raw.includes(';') && same(parseNumSet(raw, true)));
+  }
   if (q.kind === 'interval') return sameIntervals(parseIntervals(raw), q.answer);
   return false;
 }
@@ -864,6 +883,229 @@ function qEqFrac() {
   };
 }
 
+// ---------- niveau difficile ----------
+Object.assign(METHOD, {
+  hImageFrac: steps(["Remplace x par la fraction <b>entre parenthèses</b>.", "(p/q)² = p²/q² : on met au carré le haut ET le bas.", "Multiplie : a × p²/q² = (a × p²)/q².", "Mets tout au <b>même dénominateur</b> puis additionne.", "Simplifie la fraction à la fin."]),
+  hQuadShift: steps(["Résous (x − h)² + c = k ⇔ (x − h)² = k − c.", "Si k − c = s² > 0 : x − h = s <b>ou</b> x − h = −s.", "Donc x = h + s ou x = h − s.", "Si k − c < 0 : aucune solution (un carré est ≥ 0)."]),
+  hRational: steps(["Valeur interdite : le dénominateur ne doit pas être nul.", "Résous (x + a)/(x + b) = k ⇔ x + a = k(x + b) (produit en croix).", "Développe, regroupe les x d'un côté.", "Vérifie que la solution n'est pas la valeur interdite."]),
+  hParam: steps(["Traduis l'information : « A(m ; v) ∈ 𝒞f » ⇔ f(m) = v.", "Remplace x par m dans l'expression : tu obtiens une équation dont l'inconnue est a.", "Résous cette équation."]),
+  hAbsCoef: steps(["Factorise l'intérieur : |3x − 6| = |3(x − 2)| = 3|x − 2|.", "Divise les deux côtés par ce nombre (positif) : 3|x − 2| ≤ 9 ⇔ |x − 2| ≤ 3.", "Centre et rayon → intervalle."]),
+  hIntToAbs: steps(["Le <b>centre</b> est le milieu : c = (a + b)/2.", "Le <b>rayon</b> est la moitié de la longueur : r = (b − a)/2.", "x ∈ [a ; b] ⇔ |x − c| ≤ r."]),
+  hInterUnion: steps(["Dessine les intervalles sur une même droite graduée.", "∩ : partie commune — si elle n'existe pas, c'est <b>∅</b>.", "∪ : si les intervalles ne se touchent pas, la réponse reste en <b>deux morceaux</b> reliés par ∪.", "Attention aux crochets à chaque bout."]),
+  hTyped: steps(["Trace la droite (ou repère l'autre courbe) et les points d'intersection.", "Repère les morceaux où l'inégalité est vraie, de gauche à droite.", "Écris chaque morceau en intervalle : crochets fermés si ≥ ou ≤, ouverts si > ou < (aux intersections) ; bords −5 et 5 fermés.", "Relie les morceaux par ∪. Un point isolé s'écrit {a}."]),
+  hFactor: steps(["Mets tout d'un côté pour avoir « … = 0 ».", "<b>Factorise</b> : facteur commun (x² − 5x = x(x − 5)) ou identité a² − b² = (a − b)(a + b).", "Applique la règle du produit nul.", "⚠️ Ne divise jamais par x : tu perdrais la solution x = 0 !"]),
+  hTrue: steps(["Pour montrer que c'est <b>toujours vrai</b> : écris n = 2k ou 2k + 1, ou trois entiers consécutifs n, n + 1, n + 2, et calcule.", "Pour montrer que c'est <b>faux</b> : un seul <b>contre-exemple</b> suffit.", "Teste toujours avec quelques valeurs : n = 0, 1, 2, 3, 4."]),
+});
+
+function fracAdd(terms) { // [[num, den], …] → [num, den] réduit
+  let n = 0, d = 1;
+  for (const [a, b] of terms) { n = n * b + a * d; d = d * b; const g = gcd(n, d); n /= g; d /= g; }
+  if (d < 0) { n = -n; d = -d; }
+  return [n, d];
+}
+function qHardImageFrac() {
+  const q = pick([2, 3]), p = pick([-2, -1, 1, 2].filter(v => gcd(v, q) === 1).concat(q === 2 ? [3, -3] : [4, -4]));
+  const a = pick([1, 2, 3, -1, -2, 6].filter(v => v !== 0)), b = rnd(-4, 4), c = rnd(-3, 3);
+  const [N, D] = fracAdd([[a * p * p, q * q], [b * p, q], [c, 1]]);
+  const xs = `${p < 0 ? '−' : ''}${Math.abs(p)}/${q}`;
+  return {
+    chap: 'fonctions', title: 'Image d\'une fraction', type: 'input', kind: 'number', hard: true, method: METHOD.hImageFrac,
+    prompt: `f(x) = ${poly(a, b, c)}<br><b>Calcule f(${xs})</b> (donne une fraction irréductible).`,
+    answer: N / D, answerText: `f(${xs}) = ${frac(N, D)}`,
+    explain: steps([
+      `On remplace x par (${xs}) : f(${xs}) = ${a === 1 ? '' : num(a) + ' × '}(${xs})²${b ? ` ${b > 0 ? '+' : '−'} ${Math.abs(b)} × (${xs})` : ''}${c ? ` ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : ''}.`,
+      `(${xs})² = ${p * p}/${q * q}, donc ${num(a)} × ${p * p}/${q * q} = ${frac(a * p * p, q * q)}.`,
+      b ? `${num(b)} × (${xs}) = ${frac(b * p, q)}.` : '',
+      `On additionne au dénominateur ${q * q} : ${frac(a * p * p, q * q)}${b ? ' + ' + frac(b * p, q) : ''}${c ? ' + ' + num(c) : ''} = <b>${frac(N, D)}</b>.`,
+    ]),
+    wrongs: [{ v: (-a * p * p / (q * q)) + b * p / q + c, msg: `Attention : (${xs})² est <b>positif</b> = ${p * p}/${q * q}.` }].filter(w => !near(w.v, N / D)),
+  };
+}
+
+function qHardQuadShift() {
+  const h = rnd(-4, 4), c = rnd(-4, 4), r = Math.random();
+  let k, sol, s = 0;
+  if (r < 0.15) { k = c - rnd(1, 5); sol = []; } else { s = rnd(1, 4); k = c + s * s; sol = [h - s, h + s]; }
+  const inner = h === 0 ? 'x' : `x ${h > 0 ? '−' : '+'} ${Math.abs(h)}`;
+  const fx = `(${inner})²${c ? ` ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : ''}`;
+  return {
+    chap: 'fonctions', title: 'Antécédents (difficile)', type: 'input', kind: 'set', hard: true, method: METHOD.hQuadShift,
+    prompt: `f(x) = ${fx}<br><b>Détermine les antécédents de ${num(k)} par f.</b><br><small>Sépare avec ; — ∅ s'il n'y en a pas</small>`,
+    answer: sol, answerText: sol.length ? numSetStr(sol) : '∅',
+    explain: steps([
+      `On résout ${fx} = ${num(k)} ⇔ (${inner})² = ${num(k - c)}.`,
+      sol.length ? `${num(k - c)} = ${s}², donc ${inner} = ${s} <b>ou</b> ${inner} = −${s}.` : `${num(k - c)} < 0 : un carré ne peut pas être négatif → <b>aucune solution</b>.`,
+      sol.length ? `x = ${num(h)} + ${s} = ${num(h + s)} ou x = ${num(h)} − ${s} = ${num(h - s)}.` : '',
+      `Conclusion : ${sol.length ? `les antécédents de ${num(k)} sont <b>${num(h - s)} et ${num(h + s)}</b>` : `${num(k)} n'a <b>aucun antécédent</b>`}.`,
+    ]),
+  };
+}
+
+function qHardRational() {
+  let a, b, k;
+  do { a = rnd(-5, 5); b = rnd(-5, 5); k = pick([-3, -2, 2, 3, 4]); } while (a === b || b === 0 || (k * b - a) % (1 - k) !== 0 || (k * b - a) / (1 - k) === -b);
+  const x = (k * b - a) / (1 - k);
+  const nume = a === 0 ? 'x' : `x ${a > 0 ? '+' : '−'} ${Math.abs(a)}`, deno = `x ${b > 0 ? '+' : '−'} ${Math.abs(b)}`;
+  return {
+    chap: 'fonctions', title: 'Fonction avec fraction', type: 'input', kind: 'number', hard: true, method: METHOD.hRational,
+    prompt: `f(x) = (${nume}) / (${deno}), définie pour x ≠ ${num(-b)}.<br><b>Calcule l'antécédent de ${num(k)} par f.</b>`,
+    answer: x, answerText: 'x = ' + num(x),
+    explain: steps([
+      `Valeur interdite : ${deno} = 0 ⇔ x = ${num(-b)}.`,
+      `(${nume}) / (${deno}) = ${num(k)} ⇔ ${nume} = ${num(k)}(${deno}) = ${poly(0, k, k * b)}.`,
+      `On regroupe : x − ${par(k)}x = ${num(k * b)} − ${par(a)} ⇔ ${num(1 - k)}x = ${num(k * b - a)}.`,
+      `x = ${num(k * b - a)} / ${par(1 - k)} = <b>${num(x)}</b>, qui est bien différent de ${num(-b)} ✓.`,
+    ]),
+  };
+}
+
+function qHardParam() {
+  const a = pick([-4, -3, -2, 2, 3, 4, 5]), b = rnd(-6, 6), m = pick([-3, -2, -1, 1, 2, 3]), v = a * m * m + b, quad = Math.random() < 0.5;
+  const val = quad ? a * m * m + b : a * m + b;
+  return {
+    chap: 'fonctions', title: 'Trouver le paramètre', type: 'input', kind: 'number', hard: true, method: METHOD.hParam,
+    prompt: `f(x) = a${quad ? 'x²' : 'x'} ${b >= 0 ? '+' : '−'} ${Math.abs(b)}, où a est un nombre inconnu.<br>La courbe 𝒞f passe par le point A(${num(m)} ; ${num(val)}).<br><b>Trouve a.</b>`,
+    answer: a, answerText: 'a = ' + num(a),
+    explain: steps([
+      `A ∈ 𝒞f ⇔ f(${num(m)}) = ${num(val)}.`,
+      `f(${num(m)}) = a × ${par(m)}${quad ? '²' : ''} ${b >= 0 ? '+' : '−'} ${Math.abs(b)} = ${quad ? num(m * m) + 'a' : num(m) + 'a'} ${b >= 0 ? '+' : '−'} ${Math.abs(b)}.`,
+      `On résout ${quad ? num(m * m) : num(m)}a ${b >= 0 ? '+' : '−'} ${Math.abs(b)} = ${num(val)} ⇔ ${quad ? num(m * m) : num(m)}a = ${num(val - b)} ⇔ a = <b>${num(a)}</b>.`,
+    ]),
+  };
+}
+
+function qHardAbsCoef() {
+  const m = pick([2, 3, 4, 5]), c = rnd(-5, 5), r = rnd(1, 4), strict = Math.random() < 0.4;
+  const inner = poly(0, m, -m * c);
+  const iv = { a: c - r, b: c + r, lc: !strict, rc: !strict };
+  return {
+    chap: 'intervalles', title: 'Valeur absolue (difficile)', type: 'input', kind: 'interval', hard: true, method: METHOD.hAbsCoef,
+    prompt: `<b>Résous (réponds par un intervalle) :</b><div class="big">|${inner}| ${strict ? '<' : '≤'} ${m * r}</div>`,
+    answer: [iv], answerText: intervalStr(iv),
+    otherAnswer: [{ a: m * c - m * r, b: m * c + m * r, lc: !strict, rc: !strict }], otherMsg: `Tu as pris le centre ${num(m * c)} et le rayon ${m * r} sans diviser par ${m}. Il faut d'abord factoriser : |${inner}| = ${m}|x − ${par(c)}|.`,
+    explain: steps([
+      `On factorise par ${m} : ${inner} = ${m}(${poly(0, 1, -c)}), donc |${inner}| = ${m} × |${poly(0, 1, -c)}|.`,
+      `On divise par ${m} : |${poly(0, 1, -c)}| ${strict ? '<' : '≤'} ${m * r} ÷ ${m} = ${r}.`,
+      `Centre ${num(c)}, rayon ${r} : x ∈ ${intervalStr(iv)}.`,
+    ]),
+  };
+}
+
+function qHardIntToAbs() {
+  const a = rnd(-8, 4), L = rnd(2, 9), b = a + L, c = (a + b) / 2, r = L / 2;
+  const fmtAbs = (cc, rr) => `|x ${cc > 0 ? '−' : '+'} ${num(Math.abs(cc))}| ≤ ${num(rr)}`.replace('|x + 0|', '|x|').replace('|x − 0|', '|x|');
+  const good = fmtAbs(c, r);
+  const opts = [...new Set([good, fmtAbs(-c, r), fmtAbs(c, L), fmtAbs(a, L)])];
+  const why = {}; opts.forEach(o => { if (o !== good) why[o] = o === fmtAbs(-c, r) ? `Signe du centre inversé : le centre est ${num(c)}, donc on écrit |x − (${num(c)})|.` : `Le rayon est la <b>moitié</b> de la longueur : (${num(b)} − ${par(a)})/2 = ${num(r)}, et le centre est le milieu ${num(c)}.`; });
+  return {
+    chap: 'intervalles', title: 'Intervalle → valeur absolue', type: 'choice', choices: shuffle(opts), answer: good, why, hard: true, method: METHOD.hIntToAbs,
+    prompt: `<b>x ∈ [${num(a)} ; ${num(b)}] équivaut à :</b>`, answerText: good,
+    explain: steps([`Centre = milieu = (${num(a)} + ${par(b)})/2 = <b>${num(c)}</b>.`, `Rayon = (${num(b)} − ${par(a)})/2 = <b>${num(r)}</b>.`, `Donc x ∈ [${num(a)} ; ${num(b)}] ⇔ <b>${good}</b>.`]),
+  };
+}
+
+function ivUnionList(A, B) { // union générale (peut rester en 2 morceaux)
+  const [P, Q] = A.a < B.a || (A.a === B.a && A.lc) ? [A, B] : [B, A];
+  const touch = Q.a < P.b || (Q.a === P.b && (P.rc || Q.lc));
+  return touch ? [unionOf(P, Q)] : [P, Q];
+}
+function ivInterList(A, B) {
+  const r = interOf(A, B);
+  if (r.a > r.b || (r.a === r.b && !(r.lc && r.rc))) return [];
+  return [r];
+}
+function qHardInterUnion() {
+  const rndIv = () => { const a = rnd(-9, 5), b = a + rnd(1, 6); const iv = { a, b, lc: Math.random() < 0.5, rc: Math.random() < 0.5 }; if (Math.random() < 0.2) { iv.a = -Infinity; iv.lc = false; } else if (Math.random() < 0.2) { iv.b = Infinity; iv.rc = false; } return iv; };
+  let A, B, inter, res;
+  for (;;) {
+    A = rndIv(); B = rndIv(); inter = Math.random() < 0.5;
+    res = inter ? ivInterList(A, B) : ivUnionList(A, B);
+    const special = inter ? res.length === 0 || (res[0] && res[0].a === res[0].b) || (res[0] && sameIntervals([res[0]], [A]) || res[0] && sameIntervals([res[0]], [B])) : res.length === 2 || sameIntervals(res, [A]) || sameIntervals(res, [B]);
+    if (special || Math.random() < 0.25) break;
+  }
+  return {
+    chap: 'intervalles', title: inter ? 'Intersection (difficile)' : 'Union (difficile)', type: 'input', kind: 'interval', hard: true, method: METHOD.hInterUnion,
+    prompt: `A = ${intervalStr(A)} et B = ${intervalStr(B)}.<br><b>Détermine A ${inter ? '∩' : '∪'} B.</b><br><small>∅ si c'est vide ; utilise ∪ si le résultat est en deux morceaux</small>`,
+    answer: res, answerText: `A ${inter ? '∩' : '∪'} B = ${setStr(res)}`,
+    explain: steps([
+      `On place A (violet) et B (orange) sur une droite graduée.`,
+      inter ? (res.length ? `La partie commune va de ${num(res[0].a)} à ${num(res[0].b)}.` : `A et B n'ont <b>aucune partie commune</b>.`) : (res.length === 2 ? `A et B <b>ne se touchent pas</b> : on ne peut pas les fusionner, l'union reste en deux morceaux.` : `A et B se touchent ou se chevauchent : on les fusionne en un seul intervalle.`),
+      `Attention aux crochets : un nombre est dans ${inter ? 'A ∩ B s\'il est dans les deux' : 'A ∪ B s\'il est dans au moins l\'un des deux'}.`,
+      `Conclusion : <b>A ${inter ? '∩' : '∪'} B = ${setStr(res)}</b>.`,
+    ]),
+    explainGraph: intervalLine(A, B, res[0] || { a: 0, b: 0, lc: false, rc: false }),
+  };
+}
+
+function qHardGraphTyped() {
+  const withG = Math.random() < 0.5, op = pick(['≥', '>', '≤', '<']);
+  let ys, g, v, k;
+  if (withG) { const P = pairWalks(); ys = P.f; g = P.g; v = P.d; } else { ys = walk(); k = chooseK(ys, false); v = ys.map(y => y - k); }
+  const sol = solveSet(v, op), good = setStr(sol);
+  const rhs = withG ? 'g(x)' : num(k);
+  const inter = XS.filter((x, i) => v[i] === 0);
+  return {
+    chap: 'graph', title: 'Inéquation à écrire (difficile)', type: 'input', kind: 'interval', hard: true, method: METHOD.hTyped,
+    prompt: `Résous graphiquement <b>f(x) ${op} ${rhs}</b> sur [−5 ; 5]. <b>Écris toi-même</b> l'ensemble des solutions.<br><small>Ex : [−5 ; −2[ ∪ ]1 ; 3]</small>`,
+    graph: graphSVG({ curves: withG ? FG(ys, g) : F.curves(ys) }), answer: sol, answerText: 'S = ' + good,
+    otherAnswer: solveSet(v, FLIP_STRICT[op]), otherMsg: `Les morceaux sont bons, mais ${bracketWhy(op)}`,
+    explain: steps([
+      withG ? `Les courbes se croisent en x = ${listX(inter)}.` : `On trace y = ${num(k)} : elle coupe 𝒞f en x = ${listX(inter)}.`,
+      `f(x) ${op} ${rhs} ⇔ 𝒞f est <b>${opWord[op]}</b> ${withG ? '𝒞g' : 'la droite'}. Morceaux en vert sur l'axe.`,
+      bracketWhy(op),
+      `Conclusion : <b>S = ${good}</b>.`,
+    ]),
+    explainGraph: graphSVG({ curves: withG ? FG(ys, g) : F.curves(ys), hlines: withG ? [] : [{ y: k }], solution: sol }),
+  };
+}
+
+function qHardFactor() {
+  const t = rnd(0, 2);
+  let prompt, sol, stepsArr;
+  if (t === 0) { const a = pick([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]); prompt = `x² = ${num(a)}x`; sol = [0, a]; stepsArr = [`On met tout à gauche : x² − ${par(a)}x = 0.`, `Facteur commun x : x(x − ${par(a)}) = 0.`, `Produit nul : x = 0 ou x = ${num(a)}.`, `⚠️ Si on divisait par x, on perdrait la solution 0 !`]; }
+  else if (t === 1) { const a = rnd(2, 9); prompt = `x² − ${a * a} = 0`; sol = [-a, a]; stepsArr = [`On reconnaît a² − b² avec b = ${a} : x² − ${a}² = (x − ${a})(x + ${a}).`, `Produit nul : x − ${a} = 0 ou x + ${a} = 0.`, `x = ${a} ou x = −${a}.`]; }
+  else { const p = rnd(-4, 4), b = rnd(1, 5); prompt = `(x ${p >= 0 ? '+' : '−'} ${Math.abs(p)})² − ${b * b} = 0`; sol = [-p - b, -p + b]; stepsArr = [`a² − b² = (a − b)(a + b) avec a = x ${p >= 0 ? '+' : '−'} ${Math.abs(p)} et b = ${b}.`, `(x ${p >= 0 ? '+' : '−'} ${Math.abs(p)} − ${b})(x ${p >= 0 ? '+' : '−'} ${Math.abs(p)} + ${b}) = 0, soit (${poly(0, 1, p - b)})(${poly(0, 1, p + b)}) = 0.`, `Produit nul : x = ${num(b - p)} ou x = ${num(-p - b)}.`]; }
+  sol = [...new Set(sol)].sort((x, y) => x - y);
+  return {
+    chap: 'calcul', title: 'Factoriser pour résoudre', type: 'input', kind: 'set', hard: true, method: METHOD.hFactor,
+    prompt: `<b>Résous :</b><div class="big">${prompt}</div><small>Sépare les solutions avec ;</small>`,
+    answer: sol, answerText: 'S = ' + numSetStr(sol),
+    explain: steps([...stepsArr, `Conclusion : <b>S = ${numSetStr(sol)}</b>.`]),
+  };
+}
+
+const TRUE_FALSE = [
+  ['La somme de trois entiers consécutifs est toujours un multiple de 3.', true, 'n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1) : multiple de 3.'],
+  ['Le produit de deux entiers consécutifs est toujours pair.', true, "Parmi n et n + 1, l'un est pair : le produit est pair."],
+  ['n² + n + 1 est toujours impair.', true, 'n² + n = n(n + 1) est pair, donc n² + n + 1 est impair.'],
+  ["Le carré d'un nombre pair est toujours un multiple de 4.", true, '(2k)² = 4k² : multiple de 4.'],
+  ['La somme de deux nombres impairs est impaire.', false, 'Contre-exemple : 1 + 3 = 4 est pair. En fait (2a + 1) + (2b + 1) = 2(a + b + 1) est toujours pair.'],
+  ['2n + 1 est un nombre premier pour tout entier n.', false, 'Contre-exemple : n = 4 donne 9 = 3 × 3, pas premier.'],
+  ['Tout nombre premier est impair.', false, 'Contre-exemple : 2 est premier et pair.'],
+  ['n² − n est toujours pair.', true, 'n² − n = n(n − 1) : produit de deux consécutifs → pair.'],
+  ['La somme de deux multiples de 5 est un multiple de 5.', true, '5a + 5b = 5(a + b).'],
+  ["Si n est impair, n² − 1 est un multiple de 8.", true, 'n = 2k + 1 : n² − 1 = 4k² + 4k = 4k(k + 1), et k(k + 1) est pair → multiple de 8.'],
+  ['Le produit de deux nombres décimaux est toujours décimal.', true, 'a/10ⁿ × b/10ᵐ = ab/10ⁿ⁺ᵐ : encore de la forme entier/10ᵖ.'],
+  ['Le quotient de deux décimaux est toujours décimal.', false, 'Contre-exemple : 1 ÷ 3 = 1/3 n\'est pas décimal.'],
+  ['√2 × √2 est un nombre irrationnel.', false, '√2 × √2 = 2, qui est entier.'],
+  ['La somme de deux irrationnels est toujours irrationnelle.', false, 'Contre-exemple : √2 + (−√2) = 0, rationnel.'],
+  ['Un nombre qui a exactement 3 diviseurs est le carré d\'un nombre premier.', true, 'Ex : 4 (1, 2, 4), 9 (1, 3, 9), 25 : p² a pour diviseurs 1, p, p².'],
+  ['Si f(2) = f(5), alors f n\'est pas strictement croissante sur [2 ; 5].', true, 'Strictement croissante ⇒ f(2) < f(5). Ici ils sont égaux.'],
+  ['Une fonction peut avoir deux images différentes pour un même x.', false, "Par définition, chaque x a une image UNIQUE."],
+  ['Si 𝒞f et 𝒞g se coupent en 3 points, f(x) = g(x) a 3 solutions.', true, 'Chaque point d\'intersection donne une solution (son abscisse).'],
+];
+function qHardTrueFalse() {
+  const [st, t, ex] = pick(TRUE_FALSE);
+  const good = t ? 'Vrai' : 'Faux';
+  return {
+    chap: /premier|pair|impair|multiple|diviseur|consécutif/i.test(st) ? 'arith' : /f\(|𝒞f|fonction/.test(st) ? 'fonctions' : 'ensembles',
+    title: 'Vrai ou faux ? (difficile)', type: 'choice', choices: ['Vrai', 'Faux'], answer: good, fixedOrder: true, hard: true, method: METHOD.hTrue,
+    prompt: `<b>Vrai ou faux ?</b><div class="big" style="font-size:19px">${st}</div>`, answerText: good,
+    why: { [t ? 'Faux' : 'Vrai']: t ? 'Essaie avec plusieurs valeurs : ça marche à chaque fois. ' + ex : 'Un seul contre-exemple suffit pour montrer que c\'est faux. ' + ex },
+    explain: steps([t ? '<b>Vrai</b> : on le démontre dans le cas général.' : '<b>Faux</b> : un contre-exemple suffit.', ex]),
+  };
+}
+
 // ---------- diagnostic des erreurs ----------
 function diagnose(q, raw) {
   if (q.type === 'choice') return (q.why && q.why[raw]) || '';
@@ -931,7 +1173,16 @@ const MODES = {
   qcm: { name: 'QCM tout le programme', desc: `${QCM.length} questions sur tout depuis septembre`, icon: '✅', n: 20, color: '#0984E3',
     pool: [qQCM, qQCM, qQCM, qQCM, qNature, qParity] },
   marathon: { name: 'Marathon (40 q)', desc: 'Tout mélangé, pour finir en beauté', icon: '🏃', n: 40, color: '#2D3436',
-    pool: [qQCM, qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphEqG, qGraphIneqK, qGraphIneqG, qGraphMaxMin, qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qEqAlgFG, qIneqToInterval, qIntervalToIneq, qAbsValue, qInterUnion, qDistance, qSetsFinite, qEncadrement, qArrondi, qParity, qNature, qPrime, qMultiple, qDevelop, qProductNul, qEqFrac] },
+    pool: [qQCM, qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphEqG, qGraphIneqK, qGraphIneqG, qGraphMaxMin, qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qEqAlgFG, qIneqToInterval, qIntervalToIneq, qAbsValue, qInterUnion, qDistance, qSetsFinite, qEncadrement, qArrondi, qParity, qNature, qPrime, qMultiple, qDevelop, qProductNul, qEqFrac, qHardImageFrac, qHardGraphTyped, qHardTrueFalse, qHardFactor, qHardInterUnion] },
+  hard: { name: 'Niveau difficile 🧠', desc: 'Fractions, paramètres, factorisation, vrai/faux, inéquations à écrire', icon: '🧠', n: 15, color: '#2D3436',
+    pool: [qHardImageFrac, qHardQuadShift, qHardRational, qHardParam, qHardAbsCoef, qHardIntToAbs, qHardInterUnion, qHardGraphTyped, qHardGraphTyped, qHardFactor, qHardTrueFalse, qHardTrueFalse, qEqFrac, qEqAlgFG] },
+  evalhard: { name: 'Éval blanche difficile', desc: "Même organisation que l'éval, en plus dur", icon: '🏆', n: 20, color: '#8E44AD',
+    plan: () => [qHardTrueFalse, qHardTrueFalse, () => qQCM('fonctions'), () => qQCM('graph'), () => qQCM('intervalles'), qNature,
+      qHardAbsCoef, qHardIntToAbs, qHardInterUnion,
+      qHardGraphTyped, qHardGraphTyped, qGraphCount,
+      qGraphEqG, qHardGraphTyped, qEqAlgFG,
+      qHardImageFrac, qHardQuadShift, qHardRational,
+      qHardParam, qHardFactor] },
   express: { name: 'Révision express', desc: '10 questions au hasard', icon: '⚡', n: 10, color: '#FDA43A',
     pool: [qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphEqG, qGraphIneqK, qTableValues, qCalcImage, qCalcAntecedentAffine, qIneqToInterval, qAbsValue, qInterUnion, qParity, qNature] },
 };
