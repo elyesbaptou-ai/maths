@@ -184,6 +184,7 @@ function Quiz(run) {
       <div class="qtag">${q.title}</div>
       <div class="qprompt">${q.prompt}</div>
       ${q.graph ? `<div class="gwrap">${q.graph}</div>` : ''}
+      ${q.method ? `<details class="method"><summary>💡 Méthode : comment faire ?</summary>${q.method}</details>` : ''}
       <div id="ans"></div>
     </div>
     <div id="fb"></div>
@@ -193,7 +194,8 @@ function Quiz(run) {
   let done = false;
   const finish = (ok, given) => {
     if (done) return; done = true;
-    run.results.push({ q, ok, given });
+    const diag = ok ? '' : diagnose(q, given);
+    run.results.push({ q, ok, given, diag });
     if (ok) run.score++;
     S.answered++; if (ok) { S.correct++; S.xp += 10; }
     const cs = chapStat(q.chap); cs.a++; if (ok) cs.c++; S.chap[q.chap] = cs;
@@ -204,9 +206,12 @@ function Quiz(run) {
     const fb = el.querySelector('#fb');
     fb.innerHTML = `<div class="feedback ${ok ? 'ok' : 'ko'}">
       <div class="fbh">${ok ? '✓ Bravo !' : '✗ Pas tout à fait'}</div>
-      ${ok ? '' : `<div class="fbans">Réponse : <b>${q.answerText}</b></div>`}
+      ${ok ? '' : `<div class="fbans">Bonne réponse : <b>${q.answerText}</b></div>`}
+      ${!ok && diag ? `<div class="diag">🔎 <b>Ton erreur :</b> ${diag}</div>` : ''}
+      <div class="fbt">📖 Correction détaillée</div>
       <div class="fbx">${q.explain}</div>
       ${q.explainGraph ? `<div class="gwrap">${q.explainGraph}</div>` : ''}
+      ${!ok && q.method ? `<details class="method" open><summary>💡 La méthode à retenir</summary>${q.method}</details>` : ''}
       <button class="btn full" id="next">${run.i + 1 < run.qs.length ? 'Continuer' : 'Voir mon résultat'}</button></div>`;
     fb.querySelector('#next').onclick = () => {
       run.i++;
@@ -260,7 +265,7 @@ function Result(run) {
     <div class="ring" style="--p:${100 * sc / n}"><div><b>${run.mode === 'eval' ? num(note) + '/20' : sc + '/' + n}</b><small>${run.title}</small></div></div>
     <h1 class="center">${msg}</h1>
     <p class="center muted">+${sc * 10} XP · ${pct(sc, n)}% de bonnes réponses</p>
-    ${wrong.length ? `<h2>À revoir (${wrong.length})</h2><div class="review">${wrong.map(r => `<details><summary>${r.q.title}</summary><div class="qprompt">${r.q.prompt}</div><p>Ta réponse : <s>${r.given}</s><br>Bonne réponse : <b>${r.q.answerText}</b></p><div class="fbx">${r.q.explain}</div>${r.q.explainGraph ? `<div class="gwrap">${r.q.explainGraph}</div>` : ''}</details>`).join('')}</div>` : '<p class="center">Aucune erreur, parfait ! ✨</p>'}
+    ${wrong.length ? `<h2>À revoir (${wrong.length})</h2><div class="review">${wrong.map(r => `<details><summary>${r.q.title}</summary><div class="qprompt">${r.q.prompt}</div><p>Ta réponse : <s>${r.given}</s><br>Bonne réponse : <b>${r.q.answerText}</b></p>${r.diag ? `<div class="diag">🔎 ${r.diag}</div>` : ''}<div class="fbx">${r.q.explain}</div>${r.q.method ? `<details class="method"><summary>💡 La méthode à retenir</summary>${r.q.method}</details>` : ''}${r.q.explainGraph ? `<div class="gwrap">${r.q.explainGraph}</div>` : ''}</details>`).join('')}</div>` : '<p class="center">Aucune erreur, parfait ! ✨</p>'}
     <div class="row gap"><button class="btn ghost grow" id="home">Accueil</button><button class="btn grow" id="again">Recommencer</button></div>
   </div>`);
   el.querySelector('#home').onclick = () => { stack = []; tab = 'home'; render(); };

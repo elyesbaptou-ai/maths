@@ -189,3 +189,15 @@ header.plain p { margin: 2px 0 10px; }
 .badge.on { opacity: 1; filter: none; }
 .badge span { font-size: 28px; display: block; }
 .badge small { font-size: 12px; }
+
+/* méthode, diagnostic, étapes */
+.method { margin-top: 14px; background: rgba(253, 164, 58, .12); border-radius: 14px; padding: 10px 14px; font-size: 15px; line-height: 1.55; }
+.method summary { font-weight: 700; cursor: pointer; color: #c76b00; list-style: none; }
+.method summary::-webkit-details-marker { display: none; }
+.method[open] summary { margin-bottom: 6px; }
+.method p { margin: 6px 0; }
+.steps { margin: 4px 0 0; padding-left: 22px; }
+.steps li { margin: 5px 0; padding-left: 2px; }
+.steps li::marker { color: var(--accent); font-weight: 800; }
+.diag { background: rgba(255, 94, 87, .1); border-left: 4px solid var(--bad); border-radius: 10px; padding: 9px 12px; margin: 8px 0 12px; font-size: 15px; line-height: 1.5; }
+.fbt { font-weight: 800; font-size: 15px; margin: 6px 0 2px; color: var(--accent); }
