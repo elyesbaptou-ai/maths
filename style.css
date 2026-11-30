@@ -205,3 +205,10 @@ header.plain p { margin: 2px 0 10px; }
 .tbl.vals { margin: 12px 0; font-size: 14px; table-layout: fixed; width: 100%; }
 .tbl.vals th { width: 40px; padding: 7px 0; font-size: 13px; }
 .tbl.vals td { padding: 8px 0; }
+
+button, a, input, summary { touch-action: manipulation; }
+.readback { min-height: 22px; margin: 6px 4px 0; font-size: 14px; color: var(--muted); }
+.readback b { color: var(--text); }
+.readback.warn { color: #d97706; }
+
+.qtag.hard { color: #8E44AD; background: rgba(142, 68, 173, .14); }
