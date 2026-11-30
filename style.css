@@ -201,3 +201,7 @@ header.plain p { margin: 2px 0 10px; }
 .steps li::marker { color: var(--accent); font-weight: 800; }
 .diag { background: rgba(255, 94, 87, .1); border-left: 4px solid var(--bad); border-radius: 10px; padding: 9px 12px; margin: 8px 0 12px; font-size: 15px; line-height: 1.5; }
 .fbt { font-weight: 800; font-size: 15px; margin: 6px 0 2px; color: var(--accent); }
+
+.tbl.vals { margin: 12px 0; font-size: 14px; table-layout: fixed; width: 100%; }
+.tbl.vals th { width: 40px; padding: 7px 0; font-size: 13px; }
+.tbl.vals td { padding: 8px 0; }
