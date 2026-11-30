@@ -193,17 +193,58 @@ function graphSVG(o) {
 }
 
 // ---------- générateurs ----------
-// Chaque question : { chap, title, prompt (html), graph?, type:'choice'|'input', kind, choices?, answer, answerText, explain, explainGraph? }
+// Chaque question : { chap, title, prompt, graph?, type:'choice'|'input', kind, choices?, answer, answerText,
+//   method (méthode avant de répondre), explain (correction pas à pas), explainGraph?, wrongs? (erreurs fréquentes), why? (pour les choix faux) }
 const F = { curves: ys => [{ ys, label: '𝒞f' }] };
+const steps = arr => '<ol class="steps">' + arr.filter(Boolean).map(s => `<li>${s}</li>`).join('') + '</ol>';
+const listX = arr => arr.map(num).join(' ; ');
+const plur = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+
+const METHOD = {
+  image: steps(["Repère le nombre de départ sur l'<b>axe des abscisses</b> (l'axe horizontal, celui des x).", "Monte ou descends <b>verticalement</b> jusqu'à toucher la courbe.", "Pars <b>horizontalement</b> jusqu'à l'axe des ordonnées (vertical) et lis la valeur.", "Cette valeur est l'<b>image</b> : on écrit f(a) = …"]),
+  antec: steps(["Repère le nombre sur l'<b>axe des ordonnées</b> (vertical, celui des y).", "Trace la <b>droite horizontale</b> y = k qui passe par ce nombre.", "Repère <b>tous</b> les points où elle touche la courbe — regarde à gauche ET à droite !", "Pour chaque point, descends (ou monte) jusqu'à l'axe des abscisses et lis le x.", "Ces x sont les solutions. Aucun point → <b>S = ∅</b>."]),
+  ineqK: steps(["Trace la droite horizontale <b>y = k</b>.", "Repère les points d'intersection avec 𝒞f et lis leurs <b>abscisses</b>.", "≥ ou > : garde les morceaux de courbe <b>au-dessus</b> de la droite. ≤ ou < : garde ceux <b>en dessous</b>.", "Projette ces morceaux sur l'axe des abscisses : ce sont des intervalles.", "Crochets : ≥/≤ → points d'intersection <b>inclus</b> (crochets fermés) ; >/< → <b>exclus</b> (ouverts). Les bords −5 et 5 sont inclus s'ils vérifient l'inégalité.", "Plusieurs morceaux → relie-les avec <b>∪</b>."]),
+  eqG: steps(["Repère les points où <b>𝒞f et 𝒞g se croisent</b>.", "Pour chaque point, descends (ou monte) jusqu'à l'axe des abscisses.", "Lis les <b>x</b> (pas les y !).", "Écris S = {x₁ ; x₂ ; …} avec des accolades."]),
+  ineqG: steps(["Repère les points d'intersection de 𝒞f et 𝒞g (leurs abscisses).", "f(x) > g(x) ⇔ 𝒞f est <b>au-dessus</b> de 𝒞g. f(x) < g(x) ⇔ 𝒞f est <b>en dessous</b>.", "Repère les morceaux où c'est vrai et projette-les sur l'axe des abscisses.", "Crochets : large (≥, ≤) → intersections incluses ; stricte (>, <) → exclues.", "Plusieurs morceaux → <b>∪</b>."]),
+  calcImage: steps(["Remplace <b>chaque x</b> par le nombre, <b>entre parenthèses</b> s'il est négatif.", "Calcule d'abord les <b>puissances</b> : (−3)² = 9 (positif !).", "Puis les <b>multiplications</b>.", "Puis les <b>additions/soustractions</b> de gauche à droite."]),
+  antecAff: steps(["Chercher l'antécédent de k, c'est <b>résoudre f(x) = k</b>.", "Passe le nombre seul de l'autre côté du = en <b>changeant son signe</b>.", "<b>Divise</b> par le nombre devant x.", "Simplifie la fraction si possible."]),
+  antecSq: steps(["Résous f(x) = k.", "Isole x² : x² = nombre.", "Si x² = p avec p > 0 : <b>deux</b> solutions, √p et −√p.", "Si x² = 0 : une solution, x = 0.", "Si x² = nombre négatif : <b>aucune</b> solution (un carré est toujours ≥ 0)."]),
+  point: steps(["Prends l'abscisse x<sub>A</sub> du point.", "Calcule <b>f(x<sub>A</sub>)</b> en remplaçant x.", "Compare avec l'ordonnée y<sub>A</sub>.", "Égal → A ∈ 𝒞f. Différent → A ∉ 𝒞f."]),
+  prodNul: steps(["Règle : un produit est nul <b>si et seulement si</b> l'un des facteurs est nul.", "Écris : 1er facteur = 0 <b>ou</b> 2e facteur = 0.", "Résous chaque petite équation.", "S = {les deux solutions}."]),
+  ineqToInt: steps(["Le <b>plus petit</b> nombre se met à gauche, le plus grand à droite.", "≤ ou ≥ → le nombre est inclus → crochet <b>tourné vers le nombre</b> : [a ou b].", "< ou > → exclu → crochet <b>tourné vers l'extérieur</b> : ]a ou b[.", "S'il n'y a pas de 2e borne → on va jusqu'à +∞ ou −∞, toujours avec un crochet <b>ouvert</b>."]),
+  intToIneq: steps(["Regarde chaque crochet séparément.", "Crochet tourné vers le nombre → <b>≤</b> (inclus).", "Crochet tourné vers l'extérieur → <b><</b> (exclu).", "Côté ∞ : pas d'inégalité de ce côté-là."]),
+  interUnion: steps(["Dessine A et B <b>l'un sous l'autre</b> sur une même droite graduée.", "<b>∩ (inter)</b> : garde seulement la partie couverte par A <b>ET</b> B.", "<b>∪ (union)</b> : garde tout ce qui est couvert par A <b>OU</b> B.", "Pour chaque bout du résultat, reprends le crochet de l'intervalle d'où vient ce bout."]),
+  abs: steps(["Écris l'inéquation sous la forme |x − a| : attention, |x + 3| = |x − (−3)| → le centre est <b>−3</b>.", "a est le <b>centre</b>, le nombre de droite est le <b>rayon</b> r.", "|x − a| ≤ r ⇔ x ∈ [a − r ; a + r].", "Avec < : crochets <b>ouverts</b> ]a − r ; a + r[."]),
+  encadr: steps(["10⁻¹ → 1 chiffre après la virgule, 10⁻² → 2 chiffres, 10⁻³ → 3 chiffres.", "Coupe le nombre après ce nombre de chiffres (sans arrondir) : c'est d.", "Ajoute 1 au dernier chiffre : c'est d + 10⁻ⁿ.", "Écris d ≤ x < d + 10⁻ⁿ."]),
+  arrondi: steps(["Dixième = 1 chiffre après la virgule, centième = 2, millième = 3.", "Regarde le chiffre <b>juste après</b>.", "S'il est 5, 6, 7, 8 ou 9 → ajoute 1 au dernier chiffre gardé.", "S'il est 0, 1, 2, 3 ou 4 → on garde tel quel."]),
+  nature: steps(["<b>Simplifie</b> d'abord : √81 = 9, √36 / 2 = 3, √(π²) = π, 12/3 = 4…", "Entier ≥ 0 → <b>ℕ</b>. Entier négatif → <b>ℤ</b>.", "Nombre fini de chiffres après la virgule → <b>𝔻</b>.", "Fraction avec une infinité de décimales (1/3 = 0,333…) → <b>ℚ</b>.", "π, √2, √3, √5… (ni fraction ni décimal) → <b>ℝ</b>."]),
+  parity: steps(["n impair s'écrit <b>2k + 1</b>, n pair s'écrit <b>2k</b>.", "Remplace n et développe.", "Mets sous la forme 2 × (…) → <b>pair</b>, ou 2 × (…) + 1 → <b>impair</b>.", "Raccourcis : pair × n'importe quoi = pair ; impair × impair = impair ; impair + impair = pair ; impair + pair = impair."]),
+};
+
+// Rappel de cours pour les QCM
+const RAPPEL = {
+  ensembles: 'ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ. Décimal = a/10ⁿ ; rationnel = a/b (b ≠ 0) ; √2 et π sont irrationnels. Toujours simplifier avant de classer.',
+  intervalles: 'Crochet tourné vers le nombre = inclus. Côté ∞ toujours ouvert. ∩ = ET (commun), ∪ = OU (tout). |x − a| ≤ r ⇔ x ∈ [a − r ; a + r].',
+  arith: 'a multiple de b ⇔ a = k × b. Pair = 2n, impair = 2n + 1. Premier = exactement 2 diviseurs (1 et lui-même) ; 1 n\'est pas premier, 2 est le seul premier pair.',
+  calcul: '(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b². Produit nul : A × B = 0 ⇔ A = 0 ou B = 0.',
+  fonctions: 'f(antécédent) = image. Image unique, antécédents : 0, 1 ou plusieurs. Image → calcul f(a) ; antécédent → résoudre f(x) = k. A ∈ 𝒞f ⇔ f(x_A) = y_A.',
+  graph: 'f(x) = k → abscisses des intersections de 𝒞f et de y = k. f(x) = g(x) → abscisses des intersections de 𝒞f et 𝒞g. f(x) < g(x) → 𝒞f strictement en dessous de 𝒞g.',
+};
 
 function qGraphImage() {
-  const ys = walk(), i = rnd(0, 10), a = XS[i];
+  const ys = walk(), i = rnd(0, 10), a = XS[i], v = ys[i];
   return {
-    chap: 'fonctions', title: 'Lecture graphique', type: 'input', kind: 'number',
+    chap: 'fonctions', title: 'Lecture graphique', type: 'input', kind: 'number', method: METHOD.image,
     prompt: `Voici la courbe 𝒞f d'une fonction f définie sur [−5 ; 5].<br><b>Lis l'image de ${num(a)} par f.</b>`,
-    graph: graphSVG({ curves: F.curves(ys) }), answer: ys[i], answerText: `f(${num(a)}) = ${num(ys[i])}`,
-    explain: `On part de <b>${num(a)} sur l'axe des abscisses</b>, on va jusqu'à la courbe, puis on lit sur l'<b>axe des ordonnées</b> : f(${num(a)}) = <b>${num(ys[i])}</b>.`,
-    explainGraph: graphSVG({ curves: F.curves(ys), guides: [{ x: a, y: ys[i] }], points: [{ x: a, y: ys[i] }] }),
+    graph: graphSVG({ curves: F.curves(ys) }), answer: v, answerText: `f(${num(a)}) = ${num(v)}`,
+    explain: steps([
+      `On cherche l'<b>image</b> de ${num(a)} : on part donc de x = ${num(a)} sur l'<b>axe des abscisses</b> (horizontal).`,
+      v === 0 ? `La courbe passe exactement sur l'axe des abscisses en x = ${num(a)}.` : `On ${v > 0 ? 'monte' : 'descend'} verticalement jusqu'à la courbe (pointillés roses).`,
+      `On part horizontalement vers l'<b>axe des ordonnées</b> (vertical) : on lit <b>${num(v)}</b>.`,
+      `Conclusion : <b>f(${num(a)}) = ${num(v)}</b>, « l'image de ${num(a)} par f est ${num(v)} ».`,
+    ]),
+    wrongs: XS.map((x, j) => ys[j] === a && x !== v ? { v: x, msg: `Tu as cherché un <b>antécédent</b> de ${num(a)} (en partant de l'axe vertical). Pour une image, on part de l'axe <b>horizontal</b>.` } : null).filter(Boolean),
+    explainGraph: graphSVG({ curves: F.curves(ys), guides: [{ x: a, y: v }], points: [{ x: a, y: v }] }),
   };
 }
 
@@ -221,13 +262,22 @@ function qGraphAntecedents(asEquation) {
   const ys = walk(), k = chooseK(ys);
   const sol = XS.filter((x, i) => ys[i] === k);
   const pts = sol.map(x => ({ x, y: k }));
+  const imgK = XS.includes(k) ? ys[XS.indexOf(k)] : null;
   return {
-    chap: asEquation ? 'graph' : 'fonctions', title: asEquation ? 'Résoudre f(x) = k' : 'Antécédents', type: 'input', kind: 'set',
+    chap: asEquation ? 'graph' : 'fonctions', title: asEquation ? 'Résoudre f(x) = k' : 'Antécédents', type: 'input', kind: 'set', method: METHOD.antec,
     prompt: asEquation
-      ? `Résous graphiquement l'équation <b>f(x) = ${num(k)}</b> sur [−5 ; 5].`
-      : `Détermine graphiquement <b>le(s) antécédent(s) de ${num(k)}</b> par f.`,
-    graph: graphSVG({ curves: F.curves(ys) }), answer: sol, answerText: asEquation ? 'S = ' + numSetStr(sol) : (sol.length ? numSetStr(sol).replace(/[{}]/g, '') : 'aucun antécédent (∅)'),
-    explain: `On trace la droite <b>horizontale y = ${num(k)}</b>. ${sol.length ? `Elle coupe 𝒞f en ${sol.length} point${sol.length > 1 ? 's' : ''} d'abscisse${sol.length > 1 ? 's' : ''} ${sol.map(num).join(' ; ')}. Donc <b>S = ${numSetStr(sol)}</b>.` : `Elle ne coupe pas 𝒞f : <b>S = ∅</b>.`} N'oublie pas de regarder à gauche ET à droite !`,
+      ? `Résous graphiquement l'équation <b>f(x) = ${num(k)}</b> sur [−5 ; 5].<br><small>Sépare les solutions avec ; — écris ∅ s'il n'y en a pas</small>`
+      : `Détermine graphiquement <b>le(s) antécédent(s) de ${num(k)}</b> par f.<br><small>Sépare avec ; — écris ∅ s'il n'y en a pas</small>`,
+    graph: graphSVG({ curves: F.curves(ys) }), answer: sol,
+    answerText: asEquation ? 'S = ' + numSetStr(sol) : (sol.length ? listX(sol) : 'aucun antécédent (∅)'),
+    explain: steps([
+      asEquation ? `Résoudre f(x) = ${num(k)}, c'est chercher les x dont l'image vaut ${num(k)}.` : `Chercher les antécédents de ${num(k)}, c'est chercher les x tels que f(x) = ${num(k)}.`,
+      `On repère ${num(k)} sur l'<b>axe des ordonnées</b> et on trace la droite <b>horizontale y = ${num(k)}</b> (pointillés verts).`,
+      sol.length ? `Elle coupe 𝒞f en <b>${plur(sol.length, 'point')}</b> (en rose). On a bien regardé à gauche ET à droite.` : `Elle ne touche <b>jamais</b> la courbe : aucun x n'a pour image ${num(k)}.`,
+      sol.length ? `On lit leurs abscisses sur l'axe horizontal : <b>${listX(sol)}</b>.` : '',
+      asEquation ? `Conclusion : <b>S = ${numSetStr(sol)}</b>.` : (sol.length ? `Conclusion : ${sol.length > 1 ? 'les antécédents' : "l'antécédent"} de ${num(k)} ${sol.length > 1 ? 'sont' : 'est'} <b>${listX(sol)}</b>.` : `Conclusion : ${num(k)} n'a <b>aucun antécédent</b>.`),
+    ]),
+    imgOfK: imgK,
     explainGraph: graphSVG({ curves: F.curves(ys), hlines: [{ y: k }], points: pts, vguides: pts }),
   };
 }
@@ -235,26 +285,39 @@ function qGraphAntecedents(asEquation) {
 const FLIP_STRICT = { '≥': '>', '>': '≥', '≤': '<', '<': '≤' };
 const OPPOSITE = { '≥': '<', '>': '≤', '≤': '>', '<': '≥' };
 const REVERSE = { '≥': '≤', '>': '<', '≤': '≥', '<': '>' };
-function ineqChoices(v, op) {
+function ineqChoices(v, op, rhs) {
   const good = setStr(solveSet(v, op));
-  const cands = [setStr(solveSet(v, FLIP_STRICT[op])), setStr(solveSet(v, OPPOSITE[op])), setStr(solveSet(v, REVERSE[op]))];
-  // variante : crochets tous inversés
-  cands.push(good.replace(/\[|\]/g, ch => ch === '[' ? ']' : '[').replace(/\[−∞/g, ']−∞').replace(/\+∞\]/g, '+∞['));
-  const opts = [good];
-  for (const c of cands) if (!opts.includes(c) && opts.length < 4) opts.push(c);
-  return { good, opts: shuffle(opts) };
+  const why = {};
+  const add = (s, m) => { if (s !== good && !(s in why)) why[s] = m; };
+  add(setStr(solveSet(v, FLIP_STRICT[op])), `Ta réponse est celle de f(x) ${FLIP_STRICT[op]} ${rhs} : regarde les <b>crochets</b> aux points d'intersection (${op === '≥' || op === '≤' ? 'inégalité large → inclus' : 'inégalité stricte → exclus'}).`);
+  add(setStr(solveSet(v, OPPOSITE[op])), `Ta réponse est celle de f(x) ${OPPOSITE[op]} ${rhs} : tu as pris la partie de la courbe du <b>mauvais côté</b>.`);
+  add(setStr(solveSet(v, REVERSE[op])), `Ta réponse est celle de f(x) ${REVERSE[op]} ${rhs} : tu as inversé « au-dessus » et « en dessous ».`);
+  add(good.replace(/\[|\]/g, ch => ch === '[' ? ']' : '[').replace(/\[−∞/g, ']−∞').replace(/\+∞\]/g, '+∞['), 'Les nombres sont bons mais <b>tous les crochets sont inversés</b>.');
+  const opts = [good, ...Object.keys(why).slice(0, 3)];
+  return { good, opts: shuffle(opts), why };
 }
-const opWord = { '≥': 'au-dessus ou sur', '>': 'strictement au-dessus de', '≤': 'en dessous ou sur', '<': 'strictement en dessous de' };
+const opWord = { '≥': 'au-dessus de (ou sur)', '>': 'strictement au-dessus de', '≤': 'en dessous de (ou sur)', '<': 'strictement en dessous de' };
+const bracketWhy = op => op === '≥' || op === '≤'
+  ? 'Inégalité <b>large</b> (' + op + ') : l\'égalité est permise, donc les points d\'intersection sont <b>inclus</b> → crochets fermés vers eux.'
+  : 'Inégalité <b>stricte</b> (' + op + ') : l\'égalité est interdite, donc les points d\'intersection sont <b>exclus</b> → crochets ouverts.';
 
 function qGraphIneqK() {
   const ys = walk(), k = chooseK(ys, false), op = pick(['≥', '>', '≤', '<']);
-  const v = ys.map(y => y - k), sol = solveSet(v, op), { good, opts } = ineqChoices(v, op);
+  const v = ys.map(y => y - k), sol = solveSet(v, op), { good, opts, why } = ineqChoices(v, op, num(k));
+  const inter = XS.filter((x, i) => ys[i] === k);
   return {
-    chap: 'graph', title: 'Inéquation f(x) ' + op + ' k', type: 'choice', choices: opts, answer: good,
+    chap: 'graph', title: 'Inéquation f(x) ' + op + ' k', type: 'choice', choices: opts, answer: good, why, method: METHOD.ineqK,
     prompt: `Résous graphiquement l'inéquation <b>f(x) ${op} ${num(k)}</b> sur [−5 ; 5].`,
     graph: graphSVG({ curves: F.curves(ys) }), answerText: 'S = ' + good,
-    explain: `On trace la droite y = ${num(k)} et on garde les x où 𝒞f est <b>${opWord[op]}</b> la droite. ${op === '≥' || op === '≤' ? 'Inégalité large → points d\'intersection <b>inclus</b> (crochets fermés).' : 'Inégalité stricte → points d\'intersection <b>exclus</b> (crochets ouverts).'} <b>S = ${good}</b> (en vert sur l'axe).`,
-    explainGraph: graphSVG({ curves: F.curves(ys), hlines: [{ y: k }], solution: sol }),
+    explain: steps([
+      `On trace la droite horizontale <b>y = ${num(k)}</b> (pointillés verts).`,
+      `Elle coupe 𝒞f aux abscisses <b>${listX(inter)}</b>.`,
+      `f(x) ${op} ${num(k)} ⇔ 𝒞f est <b>${opWord[op]}</b> la droite. On repère ces morceaux de courbe et on les projette sur l'axe des abscisses (en vert).`,
+      bracketWhy(op),
+      `Aux bords : la courbe est définie de −5 à 5 (points pleins), donc −5 et 5 sont inclus quand ils vérifient l'inégalité.`,
+      `Conclusion : <b>S = ${good}</b>.`,
+    ]),
+    explainGraph: graphSVG({ curves: F.curves(ys), hlines: [{ y: k }], solution: sol, points: inter.map(x => ({ x, y: k })) }),
   };
 }
 
@@ -275,43 +338,65 @@ function qGraphEqG() {
   const { f, g, d } = pairWalks();
   const sol = XS.filter((x, i) => d[i] === 0);
   const pts = sol.map(x => ({ x, y: f[XS.indexOf(x)] }));
+  const yv = [...new Set(pts.map(p => p.y))].sort((a, b) => a - b);
   return {
-    chap: 'graph', title: 'Résoudre f(x) = g(x)', type: 'input', kind: 'set',
-    prompt: `𝒞f (violet) et 𝒞g (orange) représentent f et g sur [−5 ; 5].<br><b>Résous graphiquement f(x) = g(x).</b>`,
+    chap: 'graph', title: 'Résoudre f(x) = g(x)', type: 'input', kind: 'set', method: METHOD.eqG,
+    prompt: `𝒞f (violet) et 𝒞g (orange) représentent f et g sur [−5 ; 5].<br><b>Résous graphiquement f(x) = g(x).</b><br><small>Sépare les solutions avec ;</small>`,
     graph: graphSVG({ curves: FG(f, g) }), answer: sol, answerText: 'S = ' + numSetStr(sol),
-    explain: `On cherche les points d'intersection de 𝒞f et 𝒞g, puis on lit leurs <b>abscisses</b> (sur l'axe horizontal, pas les y !). <b>S = ${numSetStr(sol)}</b>.`,
+    explain: steps([
+      `f(x) = g(x) signifie que les deux fonctions donnent la <b>même image</b> : les deux courbes sont au même endroit, elles <b>se croisent</b>.`,
+      `On repère les points d'intersection de 𝒞f et 𝒞g : il y en a <b>${sol.length}</b> (en rose).`,
+      `On descend (ou monte) jusqu'à l'axe des abscisses : x = <b>${listX(sol)}</b>.`,
+      `⚠️ On donne les <b>x</b>, pas les y (les ordonnées de ces points sont ${listX(pts.map(p => p.y))} : ce n'est pas la réponse).`,
+      `Conclusion : <b>S = ${numSetStr(sol)}</b>.`,
+    ]),
+    yValues: yv,
     explainGraph: graphSVG({ curves: FG(f, g), points: pts, vguides: pts }),
   };
 }
 
 function qGraphIneqG() {
   const { f, g, d } = pairWalks(), op = pick(['<', '≥', '>', '≤']);
-  const sol = solveSet(d, op), { good, opts } = ineqChoices(d, op);
-  const w = { '≥': 'au-dessus de (ou sur)', '>': 'strictement au-dessus de', '≤': 'en dessous de (ou sur)', '<': 'strictement en dessous de' }[op];
+  const sol = solveSet(d, op), { good, opts, why } = ineqChoices(d, op, 'g(x)');
+  const inter = XS.filter((x, i) => d[i] === 0);
   return {
-    chap: 'graph', title: 'Inéquation f(x) ' + op + ' g(x)', type: 'choice', choices: opts, answer: good,
+    chap: 'graph', title: 'Inéquation f(x) ' + op + ' g(x)', type: 'choice', choices: opts, answer: good, why, method: METHOD.ineqG,
     prompt: `Résous graphiquement l'inéquation <b>f(x) ${op} g(x)</b> sur [−5 ; 5].`,
     graph: graphSVG({ curves: FG(f, g) }), answerText: 'S = ' + good,
-    explain: `On garde les x où 𝒞f (violet) est <b>${w}</b> 𝒞g (orange). ${op === '≥' || op === '≤' ? 'Large → intersections incluses.' : 'Stricte → intersections exclues.'} <b>S = ${good}</b>.`,
-    explainGraph: graphSVG({ curves: FG(f, g), solution: sol }),
+    explain: steps([
+      `Les courbes se croisent aux abscisses <b>${listX(inter)}</b>.`,
+      `f(x) ${op} g(x) ⇔ 𝒞f (violet) est <b>${opWord[op]}</b> 𝒞g (orange).`,
+      `On repère les morceaux où c'est vrai et on les projette sur l'axe des abscisses (en vert).`,
+      bracketWhy(op),
+      `Conclusion : <b>S = ${good}</b>.`,
+    ]),
+    explainGraph: graphSVG({ curves: FG(f, g), solution: sol, points: inter.map(x => ({ x, y: f[XS.indexOf(x)] })) }),
   };
 }
 
 function qCalcImage() {
   const a = pick([1, 2, 3, -1, -2]), b = rnd(-5, 5), c = rnd(-6, 6), x = pick([-3, -2, -1, 1, 2, 3, 4]);
-  const val = a * x * x + b * x + c;
-  const steps = [];
-  if (a) steps.push(`${a === 1 ? '' : a === -1 ? '−' : num(a) + ' × '}${par(x)}²`);
-  if (b) steps.push(`${num(b)} × ${par(x)}`);
-  if (c) steps.push(num(c));
-  const line1 = steps.join(' + ').replace(/\+ −/g, '− ');
-  const ax2 = a * x * x, bx = b * x;
+  const val = a * x * x + b * x + c, x2 = x * x, ax2 = a * x2, bx = b * x;
+  const sub = [];
+  if (a) sub.push(`${a === 1 ? '' : a === -1 ? '−' : num(a) + ' × '}${par(x)}²`);
+  if (b) sub.push(`${num(b)} × ${par(x)}`);
+  if (c) sub.push(num(c));
+  const line1 = sub.join(' + ').replace(/\+ −/g, '− ');
   const line2 = [ax2, bx, c].filter((t, i) => i === 0 || t).map(num).join(' + ').replace(/\+ −/g, '− ');
+  const wrongVal = a * (x < 0 ? -x2 : x2) + b * x + c;
   return {
-    chap: 'fonctions', title: "Calculer une image", type: 'input', kind: 'number',
+    chap: 'fonctions', title: 'Calculer une image', type: 'input', kind: 'number', method: METHOD.calcImage,
     prompt: `f(x) = ${poly(a, b, c)}<br><b>Calcule l'image de ${num(x)} par f.</b>`,
     answer: val, answerText: `f(${num(x)}) = ${num(val)}`,
-    explain: `On remplace x par ${par(x)} :<br>f(${num(x)}) = ${line1}<br>= ${line2}<br>= <b>${num(val)}</b>.${x < 0 ? '<br>⚠️ (' + num(x) + ')² = ' + num(x * x) + ' est positif !' : ''}`,
+    explain: steps([
+      `L'image de ${num(x)}, c'est f(${num(x)}) : on remplace <b>chaque x</b> par ${par(x)}.`,
+      `f(${num(x)}) = ${line1}`,
+      `Puissance d'abord : ${par(x)}² = ${par(x)} × ${par(x)} = <b>${num(x2)}</b>${x < 0 ? ' (moins × moins = plus !)' : ''}.`,
+      `Multiplications : ${a ? `${a === 1 ? '' : num(a) + ' × '}${num(x2)} = ${num(ax2)}` : ''}${a && b ? ' et ' : ''}${b ? `${num(b)} × ${par(x)} = ${num(bx)}` : ''}.`,
+      `On additionne : ${line2} = <b>${num(val)}</b>.`,
+      `Conclusion : <b>f(${num(x)}) = ${num(val)}</b>.`,
+    ]),
+    wrongs: x < 0 && wrongVal !== val ? [{ v: wrongVal, msg: `Tu as calculé ${par(x)}² = ${num(-x2)}. Or ${par(x)}² = ${par(x)} × ${par(x)} = <b>+${x2}</b> : un carré est toujours positif !` }] : [],
   };
 }
 
@@ -319,10 +404,16 @@ function qCalcAntecedentAffine() {
   const a = pick([2, 3, 4, 5, -2, -3]), b = pick([-7, -5, -4, -3, -1, 1, 2, 3, 5, 6]), k = rnd(-9, 9);
   const ans = (k - b) / a;
   return {
-    chap: 'fonctions', title: 'Calculer un antécédent', type: 'input', kind: 'number',
+    chap: 'fonctions', title: 'Calculer un antécédent', type: 'input', kind: 'number', method: METHOD.antecAff,
     prompt: `f(x) = ${poly(0, a, b)}<br><b>Calcule l'antécédent de ${num(k)} par f.</b><br><small>Tu peux répondre avec une fraction, ex : 7/3</small>`,
     answer: ans, answerText: 'x = ' + frac(k - b, a),
-    explain: `On résout f(x) = ${num(k)} :<br>${poly(0, a, b)} = ${num(k)}<br>⇔ ${num(a)}x = ${num(k)} ${b > 0 ? '− ' + num(b) : '+ ' + num(-b)} = ${num(k - b)}<br>⇔ x = ${num(k - b)}/${par(a)} = <b>${frac(k - b, a)}</b>.`,
+    explain: steps([
+      `Chercher l'antécédent de ${num(k)}, c'est résoudre <b>f(x) = ${num(k)}</b> : ${poly(0, a, b)} = ${num(k)}.`,
+      `On passe ${num(b)} de l'autre côté en changeant son signe : ${num(a)}x = ${num(k)} ${b > 0 ? '− ' + num(b) : '+ ' + num(-b)}, donc ${num(a)}x = ${num(k - b)}.`,
+      `On divise par ${num(a)} : x = ${num(k - b)} / ${par(a)} = <b>${frac(k - b, a)}</b>.`,
+      `Vérification : f(${frac(k - b, a)}) = ${num(a)} × ${frac(k - b, a)} ${b > 0 ? '+ ' + num(b) : '− ' + num(-b)} = ${num(k)} ✓`,
+    ]),
+    wrongs: [{ v: (k + b) / a, msg: `Erreur de signe : en passant ${num(b)} de l'autre côté du =, il devient <b>${num(-b)}</b>.` }, { v: a * k + b, msg: `Tu as calculé l'<b>image</b> f(${num(k)}). Ici on cherche l'<b>antécédent</b> : il faut résoudre f(x) = ${num(k)}.` }].filter(w => !near(w.v, ans)),
   };
 }
 
@@ -332,11 +423,17 @@ function qCalcAntecedentSquare() {
   if (r < 0.15) { k = c - rnd(1, 6); sol = []; }
   else if (r < 0.25) { k = c; sol = [0]; }
   else { const s = rnd(1, 6); k = c + s * s; sol = [-s, s]; }
+  const p = k - c;
   return {
-    chap: 'fonctions', title: 'Antécédents (x²)', type: 'input', kind: 'set',
+    chap: 'fonctions', title: 'Antécédents (x²)', type: 'input', kind: 'set', method: METHOD.antecSq,
     prompt: `f(x) = ${poly(1, 0, c)}<br><b>Détermine le(s) antécédent(s) de ${num(k)} par f.</b><br><small>Sépare avec ; — écris ∅ s'il n'y en a pas</small>`,
     answer: sol, answerText: sol.length ? sol.map(num).join(' et ') : 'aucun (∅)',
-    explain: `On résout ${poly(1, 0, c)} = ${num(k)} ⇔ x² = ${num(k - c)}.<br>${k - c > 0 ? `x = √${num(k - c)} ou x = −√${num(k - c)}, soit <b>${num(Math.sqrt(k - c))} et ${num(-Math.sqrt(k - c))}</b>.` : k - c === 0 ? 'x² = 0 ⇔ <b>x = 0</b>.' : 'Un carré est toujours positif ou nul : <b>aucun antécédent</b>.'}`,
+    explain: steps([
+      `On résout f(x) = ${num(k)} : ${poly(1, 0, c)} = ${num(k)}.`,
+      c ? `On isole x² : x² = ${num(k)} ${c > 0 ? '− ' + num(c) : '+ ' + num(-c)} = <b>${num(p)}</b>.` : `Donc x² = <b>${num(p)}</b>.`,
+      p > 0 ? `${num(p)} est positif : il y a <b>deux</b> solutions, x = √${num(p)} = ${num(Math.sqrt(p))} ou x = −√${num(p)} = ${num(-Math.sqrt(p))}.` : p === 0 ? `x² = 0 ⇔ x = 0 : une seule solution.` : `${num(p)} est négatif, or un carré est toujours ≥ 0 : <b>aucune solution</b>.`,
+      `Conclusion : ${sol.length ? `les antécédents de ${num(k)} sont <b>${sol.map(num).join(' et ')}</b>` : `${num(k)} n'a <b>aucun antécédent</b>`}.${p > 0 ? ' N\'oublie pas la solution négative !' : ''}`,
+    ]),
   };
 }
 
@@ -344,11 +441,18 @@ function qPointOnCurve() {
   const a = pick([1, 2, 3, -1, -2]), b = rnd(-4, 4), c = rnd(-5, 5), x = rnd(-3, 3);
   const fx = a * x * x + b * x + c, on = Math.random() < 0.5, y = on ? fx : fx + pick([-3, -2, -1, 1, 2, 3]);
   const good = on ? 'Oui, A ∈ 𝒞f' : 'Non, A ∉ 𝒞f';
+  const sub = [a ? `${a === 1 ? '' : a === -1 ? '−' : num(a) + ' × '}${par(x)}²` : '', b ? `${num(b)} × ${par(x)}` : '', c ? num(c) : ''].filter(Boolean).join(' + ').replace(/\+ −/g, '− ');
   return {
-    chap: 'fonctions', title: 'Point sur une courbe', type: 'choice', choices: ['Oui, A ∈ 𝒞f', 'Non, A ∉ 𝒞f'], answer: good, fixedOrder: true,
+    chap: 'fonctions', title: 'Point sur une courbe', type: 'choice', choices: ['Oui, A ∈ 𝒞f', 'Non, A ∉ 𝒞f'], answer: good, fixedOrder: true, method: METHOD.point,
     prompt: `𝒞f est la courbe de f(x) = ${poly(a, b, c)}.<br><b>Le point A(${num(x)} ; ${num(y)}) appartient-il à 𝒞f ?</b>`,
     answerText: good,
-    explain: `On calcule f(x<sub>A</sub>) = f(${num(x)}) = ${num(fx)}. ${on ? `C'est égal à y<sub>A</sub> = ${num(y)} donc <b>A ∈ 𝒞f</b>.` : `Or y<sub>A</sub> = ${num(y)} ≠ ${num(fx)} donc <b>A ∉ 𝒞f</b>.`}`,
+    why: { [on ? 'Non, A ∉ 𝒞f' : 'Oui, A ∈ 𝒞f']: `Recalcule f(${num(x)}) avec les parenthèses : on trouve ${num(fx)}${on ? ', qui est bien égal à' : ', différent de'} y<sub>A</sub> = ${num(y)}.` },
+    explain: steps([
+      `A ∈ 𝒞f ⇔ <b>f(x<sub>A</sub>) = y<sub>A</sub></b>. Ici x<sub>A</sub> = ${num(x)} et y<sub>A</sub> = ${num(y)}.`,
+      `On calcule f(${num(x)}) = ${sub || '0'} = <b>${num(fx)}</b>.`,
+      on ? `${num(fx)} = y<sub>A</sub> : les coordonnées vérifient l'équation y = f(x).` : `${num(fx)} ≠ ${num(y)} : les coordonnées ne vérifient pas y = f(x).`,
+      `Conclusion : <b>${on ? 'A ∈ 𝒞f' : 'A ∉ 𝒞f'}</b>.`,
+    ]),
   };
 }
 
@@ -358,11 +462,17 @@ function qProductNul() {
   const roots = [{ v: -b / a, t: frac(-b, a) }, { v: -d / c, t: frac(-d, c) }].sort((x, y) => x.v - y.v);
   if (near(roots[0].v, roots[1].v)) roots.pop();
   const sols = roots.map(r => r.v), txt = roots.map(r => r.t);
+  const solve = (p, q) => q === 0 ? `${poly(0, p, 0)} = 0 ⇔ x = 0` : `${poly(0, p, q)} = 0 ⇔ ${num(p)}x = ${num(-q)} ⇔ x = <b>${frac(-q, p)}</b>`;
   return {
-    chap: 'calcul', title: 'Équation produit nul', type: 'input', kind: 'set',
+    chap: 'calcul', title: 'Équation produit nul', type: 'input', kind: 'set', method: METHOD.prodNul,
     prompt: `<b>Résous l'équation ${fac(a, b)}${fac(c, d)} = 0.</b><br><small>Sépare les solutions avec ; (fractions acceptées)</small>`,
     answer: sols, answerText: 'S = {' + txt.join(' ; ') + '}',
-    explain: `Un produit est nul si et seulement si l'un des facteurs est nul :<br>${poly(0, a, b)} = 0 ⇔ x = ${frac(-b, a)}<br>ou ${poly(0, c, d)} = 0 ⇔ x = ${frac(-d, c)}.<br><b>S = {${txt.join(' ; ')}}</b>.`,
+    explain: steps([
+      `C'est un <b>produit</b> égal à 0 : un produit est nul si et seulement si l'un de ses facteurs est nul.`,
+      `1er facteur : ${solve(a, b)}.`,
+      `2e facteur : ${solve(c, d)}.`,
+      `Conclusion : <b>S = {${txt.join(' ; ')}}</b> (il faut les deux solutions !).`,
+    ]),
   };
 }
 
@@ -381,13 +491,21 @@ function randomInterval() {
   ];
   return L[t];
 }
+function boundSteps(iv) {
+  const out = [];
+  if (iv.a === -Infinity) out.push(`À gauche, pas de limite : x peut être aussi petit qu'on veut → <b>]−∞</b> (toujours ouvert).`);
+  else out.push(`À gauche, ${num(iv.a)} est <b>${iv.lc ? 'inclus' : 'exclu'}</b> (${iv.lc ? '≤' : '<'}) → <b>${iv.lc ? '[' : ']'}${num(iv.a)}</b>${iv.lc ? ' (crochet tourné vers le nombre)' : ' (crochet tourné vers l\'extérieur)'}.`);
+  if (iv.b === Infinity) out.push(`À droite, pas de limite : x peut être aussi grand qu'on veut → <b>+∞[</b> (toujours ouvert).`);
+  else out.push(`À droite, ${num(iv.b)} est <b>${iv.rc ? 'inclus' : 'exclu'}</b> (${iv.rc ? '≤' : '<'}) → <b>${num(iv.b)}${iv.rc ? ']' : '['}</b>.`);
+  return out;
+}
 function qIneqToInterval() {
   const [ineq, iv] = randomInterval();
   return {
-    chap: 'intervalles', title: 'Inégalité → intervalle', type: 'input', kind: 'interval',
+    chap: 'intervalles', title: 'Inégalité → intervalle', type: 'input', kind: 'interval', method: METHOD.ineqToInt,
     prompt: `<b>Écris sous forme d'intervalle l'ensemble des réels x tels que :</b><div class="big">${ineq}</div>`,
     answer: [iv], answerText: intervalStr(iv),
-    explain: `${ineq} ⇔ x ∈ <b>${intervalStr(iv)}</b>. Crochet tourné vers le nombre = inclus (≤ ou ≥) ; tourné à l'extérieur = exclu (< ou >). Côté ∞ : toujours ouvert.`,
+    explain: steps([...boundSteps(iv), `Conclusion : ${ineq} ⇔ x ∈ <b>${intervalStr(iv)}</b>.`]),
   };
 }
 function qIntervalToIneq() {
@@ -400,12 +518,12 @@ function qIntervalToIneq() {
     const t = o => o === '≤' ? '<' : '≤';
     list = [ineq, `${A} ${t(o1)} x ${o2} ${B}`, `${A} ${o1} x ${t(o2)} ${B}`, `${A} ${t(o1)} x ${t(o2)} ${B}`];
   } else list = [ineq, swap(ineq), rev(ineq), rev(swap(ineq))];
-  const variants = new Set(list);
-  const opts = shuffle([...variants].slice(0, 4));
+  const opts = shuffle([...new Set(list)].slice(0, 4));
+  const why = {}; opts.forEach(o => { if (o !== ineq) why[o] = rev(o) === ineq || rev(swap(o)) === ineq ? "Tu as inversé le sens : x ∈ [a ; +∞[ veut dire x <b>plus grand</b> que a." : "Regarde bien chaque crochet : tourné vers le nombre → ≤ ; tourné vers l'extérieur → <."; });
   return {
-    chap: 'intervalles', title: 'Intervalle → inégalité', type: 'choice', choices: opts, answer: ineq,
+    chap: 'intervalles', title: 'Intervalle → inégalité', type: 'choice', choices: opts, answer: ineq, why, method: METHOD.intToIneq,
     prompt: `<b>Traduis par une (ou des) inégalité(s) :</b><div class="big">x ∈ ${intervalStr(iv)}</div>`,
-    answerText: ineq, explain: `x ∈ ${intervalStr(iv)} ⇔ <b>${ineq}</b>. [ tourné vers le nombre → ≤ ; ] tourné vers l'extérieur → <.`,
+    answerText: ineq, explain: steps([...boundSteps(iv), `Conclusion : x ∈ ${intervalStr(iv)} ⇔ <b>${ineq}</b>.`]),
   };
 }
 function interOf(A, B) {
@@ -427,14 +545,20 @@ function qInterUnion() {
   const A = { a: p, b: r, lc: Math.random() < 0.5, rc: Math.random() < 0.5 };
   const B = { a: q, b: s, lc: Math.random() < 0.5, rc: Math.random() < 0.5 };
   if (p === -Infinity) A.lc = false; if (s === Infinity) B.rc = false;
-  const inter = Math.random() < 0.55, res = inter ? interOf(A, B) : unionOf(A, B);
+  const inter = Math.random() < 0.55, res = inter ? interOf(A, B) : unionOf(A, B), other = inter ? unionOf(A, B) : interOf(A, B);
+  const from = (v, X, nm) => isFinite(v) ? `${num(v)} vient de ${nm}` : '';
   return {
-    chap: 'intervalles', title: inter ? 'Intersection' : 'Union', type: 'input', kind: 'interval',
+    chap: 'intervalles', title: inter ? 'Intersection' : 'Union', type: 'input', kind: 'interval', method: METHOD.interUnion,
     prompt: `A = ${intervalStr(A)} et B = ${intervalStr(B)}.<br><b>Détermine A ${inter ? '∩' : '∪'} B.</b>`,
     answer: [res], answerText: `A ${inter ? '∩' : '∪'} B = ${intervalStr(res)}`,
-    explain: inter
-      ? `∩ = partie <b>commune</b> (dans A ET dans B). Sur la droite graduée, A et B se chevauchent de ${num(res.a)} à ${num(res.b)}. Les crochets viennent de l'intervalle qui « borde » à chaque bout : <b>${intervalStr(res)}</b>.`
-      : `∪ = on <b>réunit</b> tout (dans A OU dans B). Comme A et B se chevauchent, on va du début de A (${num(res.a)}) à la fin de B (${num(res.b)}) : <b>${intervalStr(res)}</b>.`,
+    otherAnswer: [other], otherMsg: inter ? "Tu as donné l'<b>union</b> (tout réunir). L'intersection ∩, c'est seulement la partie <b>commune</b>." : "Tu as donné l'<b>intersection</b> (partie commune). L'union ∪, c'est <b>tout</b> réunir.",
+    explain: steps([
+      `On dessine A (violet) et B (orange) l'un sous l'autre sur une droite graduée (schéma ci-dessous).`,
+      inter ? `<b>∩ = ET</b> : on garde la partie couverte par A <b>et</b> par B en même temps. Elle commence à ${num(res.a)} (début de B) et finit à ${num(res.b)} (fin de A).`
+        : `<b>∪ = OU</b> : on garde tout ce qui est couvert par A <b>ou</b> par B. Comme ils se chevauchent, ça va de ${num(res.a)} (début de A) à ${num(res.b)} (fin de B).`,
+      `Crochets : on reprend ceux de l'intervalle d'où vient chaque bout${isFinite(res.a) ? ` : ${num(res.a)} ${res.lc ? 'inclus → [' : 'exclu → ]'}` : ''}${isFinite(res.b) ? ` ; ${num(res.b)} ${res.rc ? 'inclus → ]' : 'exclu → ['}` : ''}. Côté ∞ : ouvert.`,
+      `Conclusion : <b>A ${inter ? '∩' : '∪'} B = ${intervalStr(res)}</b> (en vert).`,
+    ]),
     explainGraph: intervalLine(A, B, res),
   };
 }
@@ -460,58 +584,134 @@ function qAbsValue() {
   const a = rnd(-6, 6), r = rnd(1, 5), strict = Math.random() < 0.4;
   const expr = a === 0 ? '|x|' : a > 0 ? `|x − ${a}|` : `|x + ${-a}|`;
   const iv = { a: a - r, b: a + r, lc: !strict, rc: !strict };
+  const ivWrong = { a: -a - r, b: -a + r, lc: !strict, rc: !strict };
   return {
-    chap: 'intervalles', title: 'Valeur absolue', type: 'input', kind: 'interval',
+    chap: 'intervalles', title: 'Valeur absolue', type: 'input', kind: 'interval', method: METHOD.abs,
     prompt: `<b>Résous l'inéquation (réponds par un intervalle) :</b><div class="big">${expr} ${strict ? '<' : '≤'} ${r}</div>`,
     answer: [iv], answerText: intervalStr(iv),
-    explain: `${a < 0 ? `${expr} = |x − (${num(a)})| : attention, le centre est <b>${num(a)}</b> (signe opposé !).<br>` : ''}La distance entre x et ${num(a)} est ${strict ? '<' : '≤'} ${r} : centre <b>${num(a)}</b>, rayon <b>${r}</b>.<br>x ∈ [${num(a)} − ${r} ; ${num(a)} + ${r}] → <b>${intervalStr(iv)}</b>${strict ? ' (ouvert car inégalité stricte)' : ''}.`,
+    otherAnswer: a ? [ivWrong] : null, otherMsg: `Erreur de signe sur le centre : ${expr} = |x − (${num(a)})|, donc le centre est <b>${num(a)}</b>, pas ${num(-a)}.`,
+    explain: steps([
+      a < 0 ? `On écrit ${expr} = |x − (${num(a)})| : le centre est <b>${num(a)}</b> (signe opposé à celui qu'on voit !).` : a === 0 ? `|x| = |x − 0| : le centre est 0.` : `${expr} est de la forme |x − a| avec a = <b>${num(a)}</b>.`,
+      `|x − ${par(a)}| = <b>distance</b> entre x et ${num(a)}. Elle doit être ${strict ? 'strictement inférieure à' : 'inférieure ou égale à'} ${r} : rayon <b>${r}</b>.`,
+      `On part du centre et on va de ${r} à gauche et à droite : ${num(a)} − ${r} = ${num(a - r)} et ${num(a)} + ${r} = ${num(a + r)}.`,
+      strict ? `Inégalité stricte (<) → les bornes sont exclues → crochets <b>ouverts</b>.` : `Inégalité large (≤) → les bornes sont incluses → crochets <b>fermés</b>.`,
+      `Conclusion : <b>x ∈ ${intervalStr(iv)}</b>.`,
+    ]),
   };
 }
 const REALS = [['π', '3,14159265'], ['√2', '1,41421356'], ['√3', '1,73205080'], ['√5', '2,23606797'], ['2/3', '0,66666666'], ['√7', '2,64575131'], ['1/7', '0,14285714']];
+const SUP = ['', '¹', '²', '³'];
 function qEncadrement() {
   const [name, dec] = pick(REALS), n = rnd(1, 3);
   const [ip, fp] = dec.split(',');
   const d = ip + ',' + fp.slice(0, n), lower = Number(d.replace(',', '.')), step = Math.pow(10, -n);
   const f = v => v.toFixed(n).replace('.', ',');
   const good = `${d} ≤ ${name} < ${f(lower + step)}`;
-  const opts = shuffle([good, `${f(lower - step)} ≤ ${name} < ${d}`, `${f(lower)} ≤ ${name} < ${f(lower + 2 * step)}`, n > 1 ? `${ip + ',' + fp.slice(0, n - 1)} ≤ ${name} < ${f(Number((ip + '.' + fp.slice(0, n - 1))) + step * 10)}` : `${ip} ≤ ${name} < ${Number(ip) + 1}`]);
+  const w1 = `${f(lower - step)} ≤ ${name} < ${d}`, w2 = `${f(lower)} ≤ ${name} < ${f(lower + 2 * step)}`;
+  const w3 = n > 1 ? `${ip + ',' + fp.slice(0, n - 1)} ≤ ${name} < ${f(Number((ip + '.' + fp.slice(0, n - 1))) + step * 10)}` : `${ip} ≤ ${name} < ${Number(ip) + 1}`;
+  const why = { [w1]: `${name} ≈ ${dec} est plus grand que ${d} : il n'est pas dans cet encadrement.`, [w2]: `L'écart entre les deux bornes doit être exactement 10⁻${SUP[n]} = ${num(step)}.`, [w3]: `Mauvaise précision : 10⁻${SUP[n]} demande <b>${n}</b> chiffre${n > 1 ? 's' : ''} après la virgule.` };
   return {
-    chap: 'intervalles', title: 'Encadrement décimal', type: 'choice', choices: [...new Set(opts)], answer: good,
-    prompt: `La calculatrice affiche ${name} ≈ ${dec}…<br><b>Donne un encadrement de ${name} à 10⁻${['', '¹', '²', '³'][n]} près.</b>`,
-    answerText: good, explain: `10⁻${['', '¹', '²', '³'][n]} → on garde <b>${n} chiffre${n > 1 ? 's' : ''} après la virgule</b> : d = ${d} et d + 10⁻${['', '¹', '²', '³'][n]} = ${f(lower + step)}. Donc <b>${good}</b>.`,
+    chap: 'intervalles', title: 'Encadrement décimal', type: 'choice', choices: shuffle([...new Set([good, w1, w2, w3])]), answer: good, why, method: METHOD.encadr,
+    prompt: `La calculatrice affiche ${name} ≈ ${dec}…<br><b>Donne un encadrement de ${name} à 10⁻${SUP[n]} près.</b>`,
+    answerText: good, explain: steps([
+      `10⁻${SUP[n]} = ${num(step)} → on travaille avec <b>${n} chiffre${n > 1 ? 's' : ''} après la virgule</b>.`,
+      `On coupe ${dec} après ${n} chiffre${n > 1 ? 's' : ''} (sans arrondir) : d = <b>${d}</b>.`,
+      `On ajoute ${num(step)} : d + 10⁻${SUP[n]} = <b>${f(lower + step)}</b>.`,
+      `Conclusion : <b>${good}</b>.`,
+    ]),
   };
 }
 function qArrondi() {
   const [name, dec] = pick(REALS), n = rnd(1, 4), names = ['', 'dixième', 'centième', 'millième', 'dix-millième'];
   const v = Number(dec.replace(',', '.')), r = Math.round(v * Math.pow(10, n)) / Math.pow(10, n);
-  const next = dec.split(',')[1][n];
+  const fp = dec.split(',')[1], next = fp[n], trunc = Number(dec.split(',')[0] + '.' + fp.slice(0, n));
   return {
-    chap: 'intervalles', title: 'Arrondi', type: 'input', kind: 'number',
+    chap: 'intervalles', title: 'Arrondi', type: 'input', kind: 'number', method: METHOD.arrondi,
     prompt: `${name} ≈ ${dec}…<br><b>Arrondis ${name} au ${names[n]}.</b>`,
     answer: r, answerText: r.toFixed(n).replace('.', ','),
-    explain: `Au ${names[n]} = ${n} chiffre${n > 1 ? 's' : ''} après la virgule. Le chiffre suivant est <b>${next}</b> ${Number(next) >= 5 ? '≥ 5 → on arrondit au-dessus' : '< 5 → on garde'} : <b>${r.toFixed(n).replace('.', ',')}</b>.`,
+    wrongs: near(trunc, r) ? [] : [{ v: trunc, msg: `Tu as seulement <b>coupé</b> le nombre (troncature). Pour arrondir, regarde le chiffre suivant : ${next} ≥ 5 → on ajoute 1.` }],
+    explain: steps([
+      `Au ${names[n]} = <b>${n} chiffre${n > 1 ? 's' : ''}</b> après la virgule : ${dec.split(',')[0]},${fp.slice(0, n)}|${fp.slice(n, n + 3)}…`,
+      `Le chiffre juste après est <b>${next}</b>.`,
+      Number(next) >= 5 ? `${next} ≥ 5 → on ajoute 1 au dernier chiffre gardé.` : `${next} < 5 → on garde le dernier chiffre tel quel.`,
+      `Conclusion : ${name} ≈ <b>${r.toFixed(n).replace('.', ',')}</b>.`,
+    ]),
   };
 }
+const NAT_WHY = {
+  'ℕ': "c'est un entier positif (ou nul)", 'ℤ': "c'est un entier négatif : pas dans ℕ, mais dans ℤ",
+  '𝔻': "il a un nombre fini de chiffres après la virgule, mais ce n'est pas un entier", 'ℚ': "c'est une fraction, mais son écriture décimale est infinie (pas décimal)",
+  'ℝ': "il ne s'écrit pas comme une fraction (irrationnel) : il n'est que dans ℝ",
+};
+const NAT_VAL = { '√81': '√81 = 9', '√(π²)': '√(π²) = π', '√36 / 2': '√36 / 2 = 6 / 2 = 3', '12/3': '12/3 = 4', '15/4': '15/4 = 3,75', '7/20': '7/20 = 0,35', '√16 / (−2)': '√16 / (−2) = 4 / (−2) = −2', '−√25': '−√25 = −5', '−18/6': '−18/6 = −3', '2/3': '2/3 = 0,666…', '1/3': '1/3 = 0,333…', '−1/7': '−1/7 = −0,142857…', '10⁻³': '10⁻³ = 0,001' };
 function qNature() {
   const [x, set] = pick(NATURE);
+  const order = ['ℕ', 'ℤ', '𝔻', 'ℚ', 'ℝ'], after = order.slice(order.indexOf(set)).join(', ');
   return {
-    chap: 'ensembles', title: 'Nature d\'un nombre', type: 'choice', choices: ['ℕ', 'ℤ', '𝔻', 'ℚ', 'ℝ'], answer: set, fixedOrder: true,
+    chap: 'ensembles', title: 'Nature d\'un nombre', type: 'choice', choices: order, answer: set, fixedOrder: true, method: METHOD.nature,
     prompt: `<b>Quel est le plus petit ensemble qui contient :</b><div class="big">${x}</div>`,
-    answerText: set, explain: `${x} ${({ 'ℕ': 'est un entier naturel', 'ℤ': 'est un entier négatif', '𝔻': 'a un nombre fini de chiffres après la virgule', 'ℚ': "s'écrit comme une fraction mais n'est pas décimal", 'ℝ': "n'est pas rationnel (irrationnel)" })[set]} → <b>${set}</b>. Pense à simplifier d'abord (√81 = 9, √(π²) = π…).`,
+    answerText: set,
+    why: Object.fromEntries(order.filter(s => s !== set).map(s => [s, order.indexOf(s) < order.indexOf(set) ? `${x} n'est pas dans ${s} : ${NAT_WHY[set]}.` : `${x} est bien dans ${s}, mais il existe un ensemble <b>plus petit</b> qui le contient : ${set}.`])),
+    explain: steps([
+      NAT_VAL[x] ? `On simplifie : <b>${NAT_VAL[x]}</b>.` : `${x} est déjà sous forme simple.`,
+      `${NAT_WHY[set][0].toUpperCase() + NAT_WHY[set].slice(1)}.`,
+      `Donc le plus petit ensemble est <b>${set}</b> (et il est aussi dans ${after}).`,
+    ]),
   };
 }
 function qParity() {
   const p = pick(PARITY);
   return {
-    chap: 'arith', title: 'Pair ou impair ?', type: 'choice', choices: ['pair', 'impair'], answer: p.r, fixedOrder: true,
+    chap: 'arith', title: 'Pair ou impair ?', type: 'choice', choices: ['pair', 'impair'], answer: p.r, fixedOrder: true, method: METHOD.parity,
     prompt: `n est un entier <b>${p.n}</b>. Le nombre <b>${p.e}</b> est-il pair ou impair ?`,
-    answerText: p.r, explain: p.x + ` (n ${p.n} s'écrit ${p.n === 'impair' ? '2k + 1' : '2k'}).`,
+    answerText: p.r, explain: steps([`n ${p.n} s'écrit <b>${p.n === 'impair' ? '2k + 1' : '2k'}</b> (k entier).`, p.x, `Conclusion : ${p.e} est <b>${p.r}</b>.`]),
+    why: { [p.r === 'pair' ? 'impair' : 'pair']: `Essaie avec un exemple : n = ${p.n === 'impair' ? 3 : 4} → ${p.e.replace(/n/g, `(${p.n === 'impair' ? 3 : 4})`)}. Puis vérifie avec 2k${p.n === 'impair' ? ' + 1' : ''}.` },
   };
 }
 function qQCM(chap) {
   const pool = chap ? QCM.filter(q => q.c === chap) : QCM;
   const q = pick(pool);
-  return { chap: q.c, title: 'QCM', type: 'choice', choices: shuffle(q.o), answer: q.o[q.a], prompt: `<b>${q.q}</b>`, answerText: q.o[q.a], explain: q.e, qcmId: QCM.indexOf(q) };
+  return {
+    chap: q.c, title: 'QCM', type: 'choice', choices: shuffle(q.o), answer: q.o[q.a], prompt: `<b>${q.q}</b>`, answerText: q.o[q.a],
+    method: `<p><b>Rappel du cours :</b> ${RAPPEL[q.c]}</p><p>Astuce QCM : élimine d'abord les réponses impossibles, puis vérifie la bonne avec un exemple.</p>`,
+    explain: steps([q.e, `<b>Rappel :</b> ${RAPPEL[q.c]}`]), qcmId: QCM.indexOf(q),
+  };
+}
+
+// ---------- diagnostic des erreurs ----------
+function diagnose(q, raw) {
+  if (q.type === 'choice') return (q.why && q.why[raw]) || '';
+  if (q.kind === 'number') {
+    const v = parseNum(raw);
+    if (isNaN(v)) return "Je n'ai pas compris ton écriture : écris un nombre comme −3, 2,5 ou 7/2.";
+    const w = (q.wrongs || []).find(w => near(w.v, v));
+    if (w) return w.msg;
+    if (near(v, -q.answer)) return 'Tu as le bon nombre mais <b>le mauvais signe</b> : vérifie tes moins.';
+    return '';
+  }
+  if (q.kind === 'set') {
+    const v = parseNumSet(raw), ans = q.answer.slice().sort((a, b) => a - b);
+    if (!v) return "Je n'ai pas compris : écris les solutions séparées par « ; » (ex : −2 ; 3), ou ∅ s'il n'y en a pas.";
+    if (q.yValues && v.length && v.length === q.yValues.length && v.every((x, i) => near(x, q.yValues[i]))) return 'Tu as donné les <b>ordonnées (y)</b> des points. Les solutions sont les <b>abscisses (x)</b> : lis sur l\'axe horizontal !';
+    if (q.imgOfK !== undefined && q.imgOfK !== null && v.length === 1 && near(v[0], q.imgOfK) && !ans.some(a => near(a, v[0]))) return 'Tu as calculé une <b>image</b> (en partant de l\'axe horizontal). Pour un antécédent, on part de l\'axe <b>vertical</b> (des y).';
+    if (!ans.length) return 'Ici la droite ne touche jamais la courbe : il n\'y a <b>aucune solution</b>, on écrit S = ∅.';
+    if (!v.length) return 'Il y a bien des solutions : regarde où la droite (ou l\'autre courbe) touche la courbe.';
+    const missing = ans.filter(a => !v.some(x => near(x, a))), extra = v.filter(x => !ans.some(a => near(a, x)));
+    if (missing.length && !extra.length) return `Il te manque ${plur(missing.length, 'solution')} : il y a ${ans.length} points d'intersection. Regarde bien à gauche ET à droite.`;
+    if (extra.length && !missing.length) return `Tu as ${plur(extra.length, 'solution')} en trop (${listX(extra)}) : vérifie que chaque x correspond vraiment à un point d'intersection.`;
+    return '';
+  }
+  if (q.kind === 'interval') {
+    const p = parseIntervals(raw);
+    if (!p) return "Je n'ai pas compris ton écriture : utilise les touches, par ex. [−2 ; 5[ ou ]−∞ ; 3].";
+    if (p.some(iv => iv.a > iv.b)) return 'Dans un intervalle, le <b>plus petit</b> nombre se met à gauche.';
+    if (q.otherAnswer && sameIntervals(p, q.otherAnswer)) return q.otherMsg;
+    const ends = l => l.map(iv => [iv.a, iv.b]);
+    const same = p.length === q.answer.length && ends(p).every((e, i) => near(e[0], q.answer[i].a) && near(e[1], q.answer[i].b));
+    if (same) return 'Les nombres sont bons, mais <b>les crochets sont faux</b>. Inclus (≤, ≥) → crochet tourné vers le nombre ; exclu (<, >) ou ∞ → crochet tourné vers l\'extérieur.';
+    return '';
+  }
+  return '';
 }
 
 // ---------- modes ----------
