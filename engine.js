@@ -678,6 +678,192 @@ function qQCM(chap) {
   };
 }
 
+// ---------- nouveaux types d'exercices ----------
+Object.assign(METHOD, {
+  table: steps(["La 1re ligne contient les <b>x</b> (antécédents), la 2e les <b>f(x)</b> (images).", "<b>Image de a</b> : trouve a dans la ligne x et lis la case juste en dessous.", "<b>Antécédents de b</b> : trouve <b>toutes</b> les cases b dans la ligne f(x) et lis les x au-dessus.", "Si b n'apparaît pas, on ne peut pas conclure avec le tableau seul (ici, réponds ∅)."]),
+  zero: steps(["f(x) = 0, c'est f(x) = k avec k = 0 : la droite y = 0 est l'<b>axe des abscisses</b>.", "Repère tous les points où 𝒞f <b>coupe ou touche</b> l'axe horizontal.", "Lis leurs abscisses : ce sont les solutions."]),
+  count: steps(["Trace la droite horizontale y = k.", "Compte les points où elle coupe ou touche 𝒞f (gauche ET droite).", "Nombre de points = nombre de solutions."]),
+  maxmin: steps(["Le <b>maximum</b> est l'ordonnée du point le plus <b>haut</b> de la courbe ; le <b>minimum</b>, celle du point le plus <b>bas</b>.", "C'est une valeur de f(x) : elle se lit sur l'<b>axe des ordonnées</b>.", "On dit « le maximum vaut M, il est atteint en x = … »."]),
+  eqAlg: steps(["Écris f(x) = g(x) avec les expressions.", "Regroupe les x à gauche (on change le signe en changeant de côté).", "Regroupe les nombres à droite.", "Divise par le nombre devant x."]),
+  dist: steps(["La distance entre a et b est <b>|a − b|</b> (ou |b − a|, c'est pareil).", "Calcule la différence, puis enlève le signe moins : une distance est toujours ≥ 0.", "Astuce : sur la droite graduée, compte les unités entre les deux nombres."]),
+  sets: steps(["<b>A ∩ B</b> : les éléments qui sont dans A <b>ET</b> dans B (dans les deux).", "<b>A ∪ B</b> : tous les éléments de A <b>OU</b> de B, sans les écrire deux fois.", "Écris le résultat entre accolades, séparés par « ; »."]),
+  prime: steps(["Un nombre premier a <b>exactement deux</b> diviseurs : 1 et lui-même.", "Teste la divisibilité par 2, 3, 5, 7… (critères : finit par 0/2/4/6/8 ; somme des chiffres multiple de 3 ; finit par 0/5…).", "Il suffit de tester jusqu'à ce que diviseur × diviseur dépasse le nombre.", "Un seul diviseur trouvé (autre que 1 et lui) → pas premier."]),
+  multiple: steps(["a est multiple de b s'il existe un entier k tel que <b>a = k × b</b>.", "Fais la division a ÷ b.", "Résultat entier (reste 0) → oui ; sinon → non."]),
+  develop: steps(["Repère l'identité remarquable : (a + b)², (a − b)² ou (a + b)(a − b).", "(a + b)² = a² + <b>2ab</b> + b² — n'oublie pas le double produit !", "(a − b)² = a² − 2ab + b².", "(a + b)(a − b) = a² − b²."]),
+  eqFrac: steps(["Fais le <b>produit en croix</b> : (ax + b)/p = (cx + d)/q ⇔ q(ax + b) = p(cx + d).", "Développe les deux côtés.", "Regroupe les x d'un côté, les nombres de l'autre.", "Divise par le nombre devant x et simplifie."]),
+});
+
+function valsTable(xs, fx) {
+  return `<table class="tbl vals"><tr><th>x</th>${xs.map(x => `<td>${num(x)}</td>`).join('')}</tr><tr><th>f(x)</th>${fx.map(v => `<td>${num(v)}</td>`).join('')}</tr></table>`;
+}
+function qTableValues() {
+  const xs = [-3, -2, -1, 0, 1, 2, 3];
+  let fx;
+  do { fx = xs.map(() => rnd(-4, 6)); } while (new Set(fx).size > 5);
+  const image = Math.random() < 0.45;
+  if (image) {
+    const i = rnd(0, 6), a = xs[i], v = fx[i];
+    const wr = xs.map((x, j) => fx[j] === a && x !== v ? { v: x, msg: `Tu as lu à l'envers : tu as cherché ${num(a)} dans la ligne f(x). Pour l'<b>image</b> de ${num(a)}, on cherche ${num(a)} dans la ligne <b>x</b>.` } : null).filter(Boolean);
+    return {
+      chap: 'fonctions', title: 'Tableau de valeurs', type: 'input', kind: 'number', method: METHOD.table,
+      prompt: `Voici un tableau de valeurs d'une fonction f :${valsTable(xs, fx)}<b>Quelle est l'image de ${num(a)} par f ?</b>`,
+      answer: v, answerText: `f(${num(a)}) = ${num(v)}`, wrongs: wr,
+      explain: steps([`On cherche l'image de ${num(a)} : on repère <b>${num(a)}</b> dans la ligne des <b>x</b>.`, `On lit la case juste en dessous : <b>${num(v)}</b>.`, `Conclusion : <b>f(${num(a)}) = ${num(v)}</b>.`]),
+    };
+  }
+  const cnt = {}; fx.forEach(v => cnt[v] = (cnt[v] || 0) + 1);
+  const multi = Object.keys(cnt).filter(k => cnt[k] > 1).map(Number);
+  const b = multi.length && Math.random() < 0.75 ? pick(multi) : pick(fx);
+  const sol = xs.filter((x, j) => fx[j] === b);
+  return {
+    chap: 'fonctions', title: 'Tableau de valeurs', type: 'input', kind: 'set', method: METHOD.table,
+    prompt: `Voici un tableau de valeurs d'une fonction f :${valsTable(xs, fx)}<b>D'après le tableau, quel(s) est (sont) le(s) antécédent(s) de ${num(b)} ?</b><br><small>Sépare avec ;</small>`,
+    answer: sol, answerText: listX(sol), imgOfK: xs.includes(b) ? fx[xs.indexOf(b)] : null,
+    explain: steps([`On cherche les antécédents de ${num(b)} : on cherche <b>${num(b)}</b> dans la ligne des <b>f(x)</b>.`, `On le trouve ${sol.length > 1 ? sol.length + ' fois' : 'une fois'} : on lit les x au-dessus : <b>${listX(sol)}</b>.`, `Conclusion : ${sol.length > 1 ? 'les antécédents' : "l'antécédent"} de ${num(b)} ${sol.length > 1 ? 'sont' : 'est'} <b>${listX(sol)}</b>.`]),
+  };
+}
+
+function qGraphZero() {
+  let ys; do { ys = walk(); } while (!ys.includes(0));
+  const sol = XS.filter((x, i) => ys[i] === 0), pts = sol.map(x => ({ x, y: 0 }));
+  return {
+    chap: 'graph', title: 'Résoudre f(x) = 0', type: 'input', kind: 'set', method: METHOD.zero,
+    prompt: `Résous graphiquement l'équation <b>f(x) = 0</b> sur [−5 ; 5].<br><small>Sépare les solutions avec ;</small>`,
+    graph: graphSVG({ curves: F.curves(ys) }), answer: sol, answerText: 'S = ' + numSetStr(sol),
+    explain: steps([`f(x) = 0 : on cherche les points de 𝒞f d'<b>ordonnée 0</b>, c'est-à-dire sur l'<b>axe des abscisses</b>.`, `𝒞f coupe (ou touche) l'axe horizontal en <b>${plur(sol.length, 'point')}</b> (en rose).`, `Leurs abscisses : <b>${listX(sol)}</b>.`, `Conclusion : <b>S = ${numSetStr(sol)}</b>.`]),
+    explainGraph: graphSVG({ curves: F.curves(ys), points: pts }),
+  };
+}
+
+function qGraphCount() {
+  const ys = walk(), k = chooseK(ys);
+  const sol = XS.filter((x, i) => ys[i] === k), n = sol.length;
+  const choices = ['0', '1', '2', '3', '4'];
+  if (n > 4) choices.push(String(n));
+  return {
+    chap: 'graph', title: 'Nombre de solutions', type: 'choice', choices, answer: String(n), fixedOrder: true, method: METHOD.count,
+    prompt: `<b>Combien de solutions l'équation f(x) = ${num(k)} a-t-elle sur [−5 ; 5] ?</b>`,
+    graph: graphSVG({ curves: F.curves(ys) }), answerText: `${plur(n, 'solution')}`,
+    why: Object.fromEntries(choices.filter(c => c !== String(n)).map(c => [c, Number(c) < n ? `Tu en as oublié : la droite y = ${num(k)} touche la courbe ${n} fois. Regarde tout le graphique, de −5 à 5.` : `Il y en a moins : compte seulement les points où la droite y = ${num(k)} touche vraiment la courbe.`])),
+    explain: steps([`On trace la droite horizontale <b>y = ${num(k)}</b>.`, n ? `Elle touche 𝒞f en <b>${plur(n, 'point')}</b>, d'abscisses ${listX(sol)}.` : `Elle ne touche jamais 𝒞f.`, `Conclusion : f(x) = ${num(k)} a <b>${plur(n, 'solution')}</b>.`]),
+    explainGraph: graphSVG({ curves: F.curves(ys), hlines: [{ y: k }], points: sol.map(x => ({ x, y: k })), vguides: sol.map(x => ({ x, y: k })) }),
+  };
+}
+
+function qGraphMaxMin() {
+  const ys = walk(), isMax = Math.random() < 0.5;
+  const v = isMax ? Math.max(...ys) : Math.min(...ys);
+  const at = XS.filter((x, i) => ys[i] === v);
+  const wr = at.filter(x => x !== v).map(x => ({ v: x, msg: `${num(x)} est l'abscisse où le ${isMax ? 'maximum' : 'minimum'} est <b>atteint</b>. Le ${isMax ? 'maximum' : 'minimum'} lui-même est une valeur de f(x), lue sur l'axe <b>vertical</b>.` }));
+  const opp = isMax ? Math.min(...ys) : Math.max(...ys);
+  if (opp !== v) wr.push({ v: opp, msg: `Ça, c'est le <b>${isMax ? 'minimum' : 'maximum'}</b> (point le plus ${isMax ? 'bas' : 'haut'}).` });
+  return {
+    chap: 'fonctions', title: isMax ? 'Maximum' : 'Minimum', type: 'input', kind: 'number', method: METHOD.maxmin,
+    prompt: `<b>Quel est le ${isMax ? 'maximum' : 'minimum'} de f sur [−5 ; 5] ?</b>`,
+    graph: graphSVG({ curves: F.curves(ys) }), answer: v, answerText: `${isMax ? 'max' : 'min'} = ${num(v)} (atteint en x = ${listX(at)})`, wrongs: wr,
+    explain: steps([`On cherche le point le plus <b>${isMax ? 'haut' : 'bas'}</b> de la courbe (en rose).`, `On lit son ordonnée sur l'axe vertical : <b>${num(v)}</b>.`, `Conclusion : le ${isMax ? 'maximum' : 'minimum'} de f est <b>${num(v)}</b>, atteint en x = ${listX(at)}.`]),
+    explainGraph: graphSVG({ curves: F.curves(ys), points: at.map(x => ({ x, y: v })), guides: at.map(x => ({ x, y: v })) }),
+  };
+}
+
+function qEqAlgFG() {
+  let a, b, c, d;
+  do { a = rnd(-4, 5); c = rnd(-4, 5); b = rnd(-8, 8); d = rnd(-8, 8); } while (a === c || a === 0 || c === 0 || b === d);
+  const p = d - b, q = a - c, ans = p / q;
+  return {
+    chap: 'fonctions', title: 'f(x) = g(x) par le calcul', type: 'input', kind: 'number', method: METHOD.eqAlg,
+    prompt: `f(x) = ${poly(0, a, b)} et g(x) = ${poly(0, c, d)}.<br><b>Résous f(x) = g(x) par le calcul.</b><br><small>Fractions acceptées, ex : 5/3</small>`,
+    answer: ans, answerText: 'x = ' + frac(p, q),
+    wrongs: [{ v: (b - d) / q, msg: 'Erreur de signe en passant les nombres de l\'autre côté du = : un nombre qui change de côté change de signe.' }, { v: p / (a + c), msg: `Erreur de signe sur les x : on <b>soustrait</b> ${poly(0, c, 0)} des deux côtés, donc on obtient ${num(a)} − ${par(c)} = ${num(q)}.` }].filter(w => isFinite(w.v) && !near(w.v, ans)),
+    explain: steps([`On écrit : ${poly(0, a, b)} = ${poly(0, c, d)}.`, `On regroupe les x à gauche : ${num(a)}x − ${par(c)}x = ${num(q)}x.`, `On regroupe les nombres à droite : ${num(d)} − ${par(b)} = ${num(p)}.`, `Donc ${num(q)}x = ${num(p)} ⇔ x = ${num(p)}/${par(q)} = <b>${frac(p, q)}</b>.`, `Graphiquement, c'est l'abscisse du point d'intersection des deux droites 𝒞f et 𝒞g.`]),
+  };
+}
+
+function qDistance() {
+  const a = rnd(-9, 9); let b; do { b = rnd(-9, 9); } while (b === a);
+  const d = Math.abs(a - b);
+  return {
+    chap: 'intervalles', title: 'Distance', type: 'input', kind: 'number', method: METHOD.dist,
+    prompt: `<b>Quelle est la distance entre ${num(a)} et ${num(b)} ?</b>`,
+    answer: d, answerText: `|${num(a)} − ${par(b)}| = ${num(d)}`,
+    wrongs: [{ v: Math.abs(a + b), msg: `Attention aux signes : ${num(a)} − ${par(b)} = ${num(a - b)}, pas ${num(a + b)}.` }].filter(w => w.v !== d),
+    explain: steps([`Distance entre a et b = <b>|a − b|</b>.`, `${num(a)} − ${par(b)} = ${num(a - b)}.`, `|${num(a - b)}| = <b>${num(d)}</b> (une distance est toujours positive).`]),
+  };
+}
+
+function qSetsFinite() {
+  const pool = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  const common = pool.slice(0, rnd(1, 3)), A = common.concat(pool.slice(3, 3 + rnd(1, 3))), B = common.concat(pool.slice(6, 6 + rnd(1, 3)));
+  const inter = Math.random() < 0.5;
+  const res = inter ? common : [...new Set(A.concat(B))];
+  const fmt = arr => '{' + arr.slice().sort((x, y) => x - y).join(' ; ') + '}';
+  return {
+    chap: 'intervalles', title: inter ? 'Intersection d\'ensembles' : 'Union d\'ensembles', type: 'input', kind: 'set', method: METHOD.sets,
+    prompt: `A = ${fmt(A)} et B = ${fmt(B)}.<br><b>Détermine A ${inter ? '∩' : '∪'} B.</b><br><small>Sépare avec ;</small>`,
+    answer: res, answerText: fmt(res),
+    explain: steps([inter ? `∩ = <b>ET</b> : on garde les nombres présents dans A <b>et</b> dans B.` : `∪ = <b>OU</b> : on prend tous les nombres de A et de B.`, inter ? `Nombres communs : ${common.sort((x, y) => x - y).join(', ')}.` : `On les écrit une seule fois (${common.join(', ')} ${common.length > 1 ? 'sont' : 'est'} dans les deux).`, `Conclusion : A ${inter ? '∩' : '∪'} B = <b>${fmt(res)}</b>.`]),
+  };
+}
+
+const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
+function qPrime() {
+  const n = Math.random() < 0.45 ? pick(PRIMES.slice(3)) : pick([21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 87, 91, 93, 1, 9, 15, 25, 35, 45, 81]);
+  const isP = PRIMES.includes(n);
+  let dv = 0; for (let d = 2; d < n; d++) if (n % d === 0) { dv = d; break; }
+  const good = isP ? 'Oui, il est premier' : 'Non, il n\'est pas premier';
+  return {
+    chap: 'arith', title: 'Nombre premier ?', type: 'choice', choices: ['Oui, il est premier', 'Non, il n\'est pas premier'], answer: good, fixedOrder: true, method: METHOD.prime,
+    prompt: `<b>Le nombre ${n} est-il premier ?</b>`, answerText: good,
+    why: { [isP ? 'Non, il n\'est pas premier' : 'Oui, il est premier']: isP ? `${n} n'est divisible ni par 2, ni par 3, ni par 5, ni par 7… Il n'a que 1 et ${n} comme diviseurs.` : n === 1 ? '1 n\'a qu\'un seul diviseur (lui-même) : il n\'est pas premier.' : `${n} = ${dv} × ${n / dv} : il a d'autres diviseurs que 1 et ${n}.` },
+    explain: steps(n === 1 ? ['Un nombre premier a exactement <b>deux</b> diviseurs distincts.', '1 n\'en a qu\'un : <b>1 n\'est pas premier</b>.'] : isP
+      ? [`On teste les petits diviseurs : ${n} n'est divisible ni par 2, ni par 3, ni par 5, ni par 7.`, `Comme 11 × 11 = 121 > ${n}, inutile d'aller plus loin.`, `${n} n'a que deux diviseurs, 1 et ${n} : il est <b>premier</b>.`]
+      : [`On teste les petits diviseurs : ${n} est divisible par <b>${dv}</b>${dv === 3 ? ` (somme des chiffres ${String(n).split('').join(' + ')} = ${String(n).split('').reduce((s, c) => s + +c, 0)}, multiple de 3)` : dv === 5 ? ' (il finit par 5)' : ''}.`, `${n} = ${dv} × ${n / dv}.`, `Il a d'autres diviseurs que 1 et lui-même : il <b>n'est pas premier</b>.`]),
+  };
+}
+
+function qMultiple() {
+  const b = pick([3, 4, 6, 7, 8, 9, 11, 12, 13, 15]), k = rnd(3, 15), yes = Math.random() < 0.5;
+  const a = yes ? k * b : k * b + rnd(1, b - 1);
+  const good = yes ? 'Oui' : 'Non';
+  return {
+    chap: 'arith', title: 'Multiple ?', type: 'choice', choices: ['Oui', 'Non'], answer: good, fixedOrder: true, method: METHOD.multiple,
+    prompt: `<b>${a} est-il un multiple de ${b} ?</b>`, answerText: yes ? `Oui : ${a} = ${k} × ${b}` : 'Non',
+    why: { [yes ? 'Non' : 'Oui']: yes ? `${a} ÷ ${b} = ${k} tombe juste : ${a} = ${k} × ${b}.` : `${a} ÷ ${b} ne tombe pas juste : ${k} × ${b} = ${k * b} et ${k + 1} × ${b} = ${(k + 1) * b}.` },
+    explain: steps([`On divise : ${a} ÷ ${b}.`, yes ? `Ça tombe juste : ${a} = <b>${k} × ${b}</b> avec ${k} entier.` : `${k} × ${b} = ${k * b} et ${k + 1} × ${b} = ${(k + 1) * b} : ${a} est entre les deux, il reste ${a - k * b}.`, `Conclusion : <b>${yes ? `oui, ${a} est un multiple de ${b}` : `non, ${a} n'est pas un multiple de ${b}`}</b>.`]),
+  };
+}
+
+function qDevelop() {
+  const a = rnd(2, 9), t = rnd(0, 2);
+  const forms = [
+    [`(x + ${a})²`, `x² + ${2 * a}x + ${a * a}`, ['(a + b)² = a² + 2ab + b²', `x² + 2 × x × ${a} + ${a}²`]],
+    [`(x − ${a})²`, `x² − ${2 * a}x + ${a * a}`, ['(a − b)² = a² − 2ab + b²', `x² − 2 × x × ${a} + ${a}²`]],
+    [`(x + ${a})(x − ${a})`, `x² − ${a * a}`, ['(a + b)(a − b) = a² − b²', `x² − ${a}²`]],
+  ];
+  const [e, good, [rule, mid]] = forms[t];
+  const wrong = [`x² + ${a * a}`, `x² − ${a * a}`, `x² + ${a}x + ${a * a}`, `x² + ${2 * a}x + ${a * a}`, `x² − ${2 * a}x − ${a * a}`, `x² − ${2 * a}x + ${a * a}`].filter(w => w !== good);
+  const opts = shuffle([good, ...shuffle(wrong).slice(0, 3)]);
+  const why = {}; opts.forEach(o => { if (o !== good) why[o] = t < 2 && (o === `x² + ${a * a}` || o === `x² − ${a * a}`) ? `Tu as oublié le <b>double produit</b> 2ab : ${rule}.` : t === 2 ? `${rule} : il ne reste <b>aucun terme en x</b>, et c'est un <b>moins</b>.` : `Applique exactement la formule : ${rule}.`; });
+  return {
+    chap: 'calcul', title: 'Développer', type: 'choice', choices: opts, answer: good, why, method: METHOD.develop,
+    prompt: `<b>Développe et réduis : ${e}</b>`, answerText: good,
+    explain: steps([`On reconnaît : <b>${rule}</b> avec a = x et b = ${a}.`, `${e} = ${mid}`, `= <b>${good}</b>.`]),
+  };
+}
+
+function qEqFrac() {
+  let a, b, c, d, p, q;
+  do { a = rnd(1, 5); b = rnd(-6, 6); c = rnd(1, 5); d = rnd(-6, 6); p = pick([2, 3, 4, 5]); q = pick([2, 3, 4, 5, 6]); } while (p === q || q * a === p * c);
+  const X = q * a - p * c, N = p * d - q * b, ans = N / X;
+  const top = (u, v) => poly(0, u, v);
+  return {
+    chap: 'calcul', title: 'Équation avec fractions', type: 'input', kind: 'number', method: METHOD.eqFrac,
+    prompt: `<b>Résous :</b><div class="big">(${top(a, b)}) / ${p} = (${top(c, d)}) / ${q}</div><small>Fractions acceptées, ex : −23/14</small>`,
+    answer: ans, answerText: 'x = ' + frac(N, X),
+    explain: steps([`Produit en croix : ${q}(${top(a, b)}) = ${p}(${top(c, d)}).`, `On développe : ${top(q * a, q * b)} = ${top(p * c, p * d)}.`, `On regroupe : ${num(q * a)}x − ${par(p * c)}x = ${num(p * d)} − ${par(q * b)}, soit ${num(X)}x = ${num(N)}.`, `x = ${num(N)}/${par(X)} = <b>${frac(N, X)}</b>.`]),
+  };
+}
+
 // ---------- diagnostic des erreurs ----------
 function diagnose(q, raw) {
   if (q.type === 'choice') return (q.why && q.why[raw]) || '';
@@ -718,35 +904,50 @@ function diagnose(q, raw) {
 const MODES = {
   eval: { name: 'Éval blanche', desc: 'Comme demain : QCM + intervalles + 4 exos fonctions', icon: '📝', n: 20, color: '#E84393',
     plan: () => [qQCM, qQCM, qQCM, () => qQCM('fonctions'), () => qQCM('graph'), qNature,
-      qIneqToInterval, qInterUnion, qAbsValue,
-      () => qGraphAntecedents(true), qGraphIneqK, qGraphImage,
-      qGraphEqG, qGraphIneqG, qGraphEqG,
-      qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare,
-      qPointOnCurve, () => qGraphAntecedents(false)] },
-  graph: { name: 'Résolution graphique', desc: 'f(x) = k, f(x) = g(x), inéquations', icon: '📈', n: 10, color: '#6C5CE7', priority: true,
-    pool: [() => qGraphAntecedents(true), qGraphIneqK, qGraphEqG, qGraphIneqG, qGraphEqG] },
-  image: { name: 'Image & antécédent', desc: 'Calculs et lectures graphiques', icon: '🎯', n: 10, color: '#A29BFE', priority: true,
-    pool: [qGraphImage, () => qGraphAntecedents(false), qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve] },
-  intervalles: { name: 'Intervalles & valeur absolue', desc: 'Inégalités, ∩, ∪, |x − a| ≤ r, arrondis', icon: '📏', n: 10, color: '#00B894',
-    pool: [qIneqToInterval, qIntervalToIneq, qInterUnion, qAbsValue, qEncadrement, qArrondi] },
-  qcm: { name: 'QCM tout le programme', desc: 'Nombres, intervalles, arithmétique, fonctions', icon: '✅', n: 15, color: '#0984E3',
-    pool: [qQCM, qQCM, qQCM, qNature, qParity] },
+      () => pick([qIneqToInterval, qIntervalToIneq])(), qInterUnion, qAbsValue,
+      () => pick([() => qGraphAntecedents(true), qGraphZero])(), qGraphIneqK, () => pick([qGraphImage, qGraphCount])(),
+      qGraphEqG, qGraphIneqG, () => pick([qGraphEqG, qEqAlgFG])(),
+      qCalcImage, qCalcAntecedentAffine, () => pick([qCalcAntecedentSquare, qTableValues])(),
+      qPointOnCurve, () => pick([() => qGraphAntecedents(false), qGraphMaxMin])()] },
+  eval2: { name: 'Éval blanche n°2', desc: 'Variante : plus de calculs et de tableaux', icon: '🧾', n: 20, color: '#D63031',
+    plan: () => [() => qQCM('fonctions'), () => qQCM('graph'), () => qQCM('intervalles'), () => qQCM('ensembles'), () => qQCM('arith'), qParity,
+      qAbsValue, qIneqToInterval, qSetsFinite,
+      qGraphZero, qGraphCount, () => qGraphAntecedents(true),
+      qGraphEqG, qGraphIneqG, qEqAlgFG,
+      qTableValues, qCalcImage, qCalcAntecedentAffine,
+      qGraphMaxMin, qPointOnCurve] },
+  fonctions: { name: 'Test fonctions (20 q)', desc: 'Que des fonctions : le cœur de l\'éval', icon: '🔥', n: 20, color: '#6C5CE7', priority: true,
+    pool: [qGraphImage, () => qGraphAntecedents(false), () => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphIneqK, qGraphEqG, qGraphIneqG, qGraphMaxMin, qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qEqAlgFG, () => qQCM('fonctions'), () => qQCM('graph')] },
+  graph: { name: 'Résolution graphique', desc: 'f(x) = k, f(x) = 0, f(x) = g(x), inéquations', icon: '📈', n: 10, color: '#6C5CE7', priority: true,
+    pool: [() => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphIneqK, qGraphEqG, qGraphIneqG, qGraphEqG] },
+  image: { name: 'Image & antécédent', desc: 'Calculs, graphiques et tableaux de valeurs', icon: '🎯', n: 10, color: '#A29BFE', priority: true,
+    pool: [qGraphImage, () => qGraphAntecedents(false), qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qGraphMaxMin] },
+  intervalles: { name: 'Intervalles & valeur absolue', desc: 'Inégalités, ∩, ∪, |x − a| ≤ r, distances, arrondis', icon: '📏', n: 10, color: '#00B894',
+    pool: [qIneqToInterval, qIntervalToIneq, qInterUnion, qAbsValue, qDistance, qSetsFinite, qEncadrement, qArrondi] },
+  nombres: { name: 'Nombres & arithmétique', desc: 'ℕ ℤ 𝔻 ℚ ℝ, pair/impair, premiers, multiples', icon: '🔢', n: 12, color: '#FDA43A',
+    pool: [qNature, qParity, qPrime, qMultiple, () => qQCM('ensembles'), () => qQCM('arith')] },
+  calcul: { name: 'Calcul & équations', desc: 'Développer, produit nul, fractions', icon: '🧮', n: 10, color: '#636E72',
+    pool: [qDevelop, qProductNul, qEqFrac, qEqAlgFG, () => qQCM('calcul')] },
+  qcm: { name: 'QCM tout le programme', desc: `${QCM.length} questions sur tout depuis septembre`, icon: '✅', n: 20, color: '#0984E3',
+    pool: [qQCM, qQCM, qQCM, qQCM, qNature, qParity] },
+  marathon: { name: 'Marathon (40 q)', desc: 'Tout mélangé, pour finir en beauté', icon: '🏃', n: 40, color: '#2D3436',
+    pool: [qQCM, qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphEqG, qGraphIneqK, qGraphIneqG, qGraphMaxMin, qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qEqAlgFG, qIneqToInterval, qIntervalToIneq, qAbsValue, qInterUnion, qDistance, qSetsFinite, qEncadrement, qArrondi, qParity, qNature, qPrime, qMultiple, qDevelop, qProductNul, qEqFrac] },
   express: { name: 'Révision express', desc: '10 questions au hasard', icon: '⚡', n: 10, color: '#FDA43A',
-    pool: [qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphEqG, qGraphIneqK, qCalcImage, qCalcAntecedentAffine, qIneqToInterval, qAbsValue, qInterUnion, qParity, qNature] },
+    pool: [qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphEqG, qGraphIneqK, qTableValues, qCalcImage, qCalcAntecedentAffine, qIneqToInterval, qAbsValue, qInterUnion, qParity, qNature] },
 };
 function chapterPool(chap) {
   const m = {
-    fonctions: [qGraphImage, () => qGraphAntecedents(false), qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, () => qQCM('fonctions')],
-    graph: MODES.graph.pool.concat([() => qQCM('graph')]),
+    fonctions: MODES.image.pool.concat([() => qQCM('fonctions'), () => qQCM('fonctions')]),
+    graph: MODES.graph.pool.concat([() => qQCM('graph'), () => qQCM('graph')]),
     intervalles: MODES.intervalles.pool.concat([() => qQCM('intervalles')]),
-    ensembles: [qNature, qNature, () => qQCM('ensembles')],
-    arith: [qParity, () => qQCM('arith')],
-    calcul: [qProductNul, () => qQCM('calcul')],
+    ensembles: [qNature, qNature, () => qQCM('ensembles'), () => qQCM('ensembles')],
+    arith: [qParity, qPrime, qMultiple, () => qQCM('arith')],
+    calcul: MODES.calcul.pool,
   };
   return m[chap];
 }
 function buildSession(modeId, chap) {
-  if (chap) { const pool = chapterPool(chap); return Array.from({ length: 8 }, () => pick(pool)()); }
+  if (chap) { const pool = chapterPool(chap); return Array.from({ length: 12 }, () => pick(pool)()); }
   const m = MODES[modeId];
   const seenQcm = new Set();
   const make = g => { for (let t = 0; t < 8; t++) { const q = g(); if (q.qcmId === undefined || !seenQcm.has(q.qcmId)) { if (q.qcmId !== undefined) seenQcm.add(q.qcmId); return q; } } return g(); };

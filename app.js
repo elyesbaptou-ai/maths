@@ -157,9 +157,14 @@ function Cards(c) {
 function Train() {
   const el = h(`<div class="page"><header class="plain"><h1>S'entraîner</h1><p class="muted">Exercices générés au hasard : jamais les mêmes !</p></header>
     <button class="mode wide" data-m="eval" style="--c:${MODES.eval.color}"><span class="mi">📝</span><span><b>Éval blanche (comme demain)</b><small>${MODES.eval.desc} · noté sur 20</small></span></button>
-    <h2>Fonctions ⭐</h2><div class="grid2">${modeCard('graph')}${modeCard('image')}</div>
-    <h2>Le reste du programme</h2><div class="grid2">${modeCard('intervalles')}${modeCard('qcm')}</div>
-    <div class="grid2" style="margin-top:12px">${modeCard('express')}<button class="mode" id="mist" style="--c:#d63031"><span class="mi">🔁</span><b>Mes erreurs</b><small>${S.mistakes.length} question${S.mistakes.length > 1 ? 's' : ''} à revoir</small></button></div>
+    <button class="mode wide" data-m="eval2" style="--c:${MODES.eval2.color}"><span class="mi">🧾</span><span><b>Éval blanche n°2</b><small>${MODES.eval2.desc} · noté sur 20</small></span></button>
+    <h2>Fonctions ⭐</h2>
+    <button class="mode wide" data-m="fonctions" style="--c:${MODES.fonctions.color}"><span class="mi">🔥</span><span><b>${MODES.fonctions.name}</b><small>${MODES.fonctions.desc}</small></span></button>
+    <div class="grid2" style="margin-top:12px">${modeCard('graph')}${modeCard('image')}</div>
+    <h2>Le reste du programme</h2><div class="grid2">${modeCard('intervalles')}${modeCard('nombres')}${modeCard('calcul')}${modeCard('qcm')}</div>
+    <h2>Tout mélangé</h2>
+    <div class="grid2">${modeCard('marathon')}${modeCard('express')}</div>
+    <div class="grid2" style="margin-top:12px"><button class="mode" id="mist" style="--c:#d63031"><span class="mi">🔁</span><b>Mes erreurs</b><small>${S.mistakes.length} question${S.mistakes.length > 1 ? 's' : ''} à revoir</small></button></div>
     <div class="tip"><b>Astuce saisie</b> : pour un ensemble de solutions, sépare par « ; » (ex : −2 ; 3). Pour un intervalle, utilise les touches [ ] ; ∞ ∪ sous la zone de réponse.</div>
   </div>`);
   el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => startQuiz(b.dataset.m));
@@ -258,11 +263,11 @@ function Quiz(run) {
 }
 function Result(run) {
   const n = run.qs.length, sc = run.score, note = Math.round(20 * sc / n * 2) / 2;
-  if (run.mode === 'eval') { S.bestEval = Math.max(S.bestEval ?? 0, note); S.evals.push({ d: todayStr(), note }); save(); }
+  if (run.mode === 'eval' || run.mode === 'eval2') { S.bestEval = Math.max(S.bestEval ?? 0, note); S.evals.push({ d: todayStr(), note }); save(); }
   const msg = note >= 16 ? 'Excellent, tu es prêt(e) ! 🎉' : note >= 12 ? 'Bien joué ! Revois tes erreurs 💪' : note >= 8 ? "C'est en progrès, refais une série !" : 'Relis les fiches puis réessaie 📚';
   const wrong = run.results.filter(r => !r.ok);
   const el = h(`<div class="page result">
-    <div class="ring" style="--p:${100 * sc / n}"><div><b>${run.mode === 'eval' ? num(note) + '/20' : sc + '/' + n}</b><small>${run.title}</small></div></div>
+    <div class="ring" style="--p:${100 * sc / n}"><div><b>${run.mode === 'eval' || run.mode === 'eval2' ? num(note) + '/20' : sc + '/' + n}</b><small>${run.title}</small></div></div>
     <h1 class="center">${msg}</h1>
     <p class="center muted">+${sc * 10} XP · ${pct(sc, n)}% de bonnes réponses</p>
     ${wrong.length ? `<h2>À revoir (${wrong.length})</h2><div class="review">${wrong.map(r => `<details><summary>${r.q.title}</summary><div class="qprompt">${r.q.prompt}</div><p>Ta réponse : <s>${r.given}</s><br>Bonne réponse : <b>${r.q.answerText}</b></p>${r.diag ? `<div class="diag">🔎 ${r.diag}</div>` : ''}<div class="fbx">${r.q.explain}</div>${r.q.method ? `<details class="method"><summary>💡 La méthode à retenir</summary>${r.q.method}</details>` : ''}${r.q.explainGraph ? `<div class="gwrap">${r.q.explainGraph}</div>` : ''}</details>`).join('')}</div>` : '<p class="center">Aucune erreur, parfait ! ✨</p>'}
