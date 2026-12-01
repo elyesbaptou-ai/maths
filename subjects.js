@@ -121,7 +121,7 @@ const FR_CH = [
 ${B('def', '<b>Auteur</b> : Guy de Maupassant (1850-1893), écrivain <b>réaliste</b> (proche du naturalisme), maître de la nouvelle.<br><b>Genre</b> : roman réaliste, 1885.<br><b>Lieu / époque</b> : Paris, sous la IIIe République (années 1880).<br><b>Thèmes</b> : <b>l\'arrivisme</b>, l\'ascension sociale, le pouvoir de la presse, l\'argent, la séduction, la corruption politique.')}
 <h3>Résumé</h3>
 <p><b>Georges Duroy</b>, ancien sous-officier en Algérie, pauvre employé aux Chemins de fer du Nord, rencontre son ancien camarade <b>Forestier</b> qui le fait entrer au journal <i>La Vie française</i> (dirigé par <b>M. Walter</b>). Beau garçon, il utilise les <b>femmes</b> pour monter dans la société : <b>Clotilde de Marelle</b> (sa maîtresse ; c'est sa fille <b>Laurine</b> qui le surnomme « Bel-Ami »), <b>Madeleine Forestier</b> (qu'il épouse après la mort de Forestier et qui écrit ses articles), <b>Mme Walter</b>, puis <b>Suzanne Walter</b>, la fille du patron, qu'il « enlève » pour forcer son mariage. Devenu « Du Roy de Cantel », il finit riche et puissant, promis à une carrière politique.</p>
-<h3>📄 La fiche de la prof</h3><div class="prof">
+<h3>La fiche de la prof</h3><div class="prof">
 <p>Bel-Ami s’inscrit dans la veine des romans réalistes du XIXe. Le Paris des années 1880 y est décrit, la IIIe République peine à asseoir un régime politique stable. La presse est soumise aux milieux d’argent et révèle une société corrompue, aux mains d’affairistes et de banquiers véreux. Dans ce contexte, le héros, Georges Duroy, ambitieux, comprend parfaitement le système et saura en jouer. Le roman donne à lire sa fulgurante ascension sociale.</p>
 <h4>Un roman réaliste : le milieu de la presse à la solde d’un pouvoir politique corrompu</h4>
 <p>L’action du roman se déroule  de 1880 à 1883. Il aura donc fallu trois ans à Georges Duroy pour réussir son ascension sociale. Maupassant nous livre donc bien le portrait d’un arriviste, figure dominante de la littérature du XIXe. La société de la IIIe République, corrompue et politiquement peu stable, permet l’émergence d’arrivistes comme Duroy.Le roman montre la collusion entre politique et affaires.  La Vie française, le journal auquel Duroy collabore, est présenté comme entièrement à la solde de l’homme d’affaires Walter, il n’a été fondé que pour soutenir ses « opérations de bourse et entreprises de toute sorte ». La « bande à Walter » est en fait constituée de députés intéressés par toutes les spéculations lancées par le directeur, tous ne pensent qu’à s’enrichir et ce sont eux qui dictent les articles de fond du journal. Ainsi, cette presse sans aucune déontologie manipule l’opinion publique. L’exemple de ces combinaisons frauduleuses est montré dans le roman avec l’affaire du Maroc, inspirée de faits s’étant déroulés dans la réalité en Tunisie. On y voit Duroy, émissaire de Walter, mener une campagne de dénigrement vis-à-vis de la politique coloniale du gouvernement. Cela a pour effet de faire tomber le ministère et de faire chuter à la bourse le cours des valeurs marocaines. Walter et sa bande ont manigancé leur coup en rachetant tout l’emprunt du Maroc pour pouvoir gagner ensuite beaucoup d’argent. Walter en effet s’enrichit considérablement, achète l’hôtel particulier du faubourg Saint-Honoré et son acolyte, le député Laroche-Mathieu gagne un ministère. On voit ainsi une société d’intrigants qui combinent l’argent, la presse et la politique pour conquérir place et fortune.</p>
@@ -187,7 +187,7 @@ ${B('ex', '<b>Problématique type</b> : « La réussite sociale de Duroy permet 
 ${B('def', '<b>Auteur</b> : Jean-Claude Grumberg (né en 1939), dramaturge ; son père a été déporté.<br><b>Genre</b> : un <b>conte</b> (« Il était une fois… »), court récit publié en 2019 (adapté en film d\'animation en 2024).<br><b>Contexte</b> : la <b>Seconde Guerre mondiale</b> et la <b>Shoah</b> (génocide des Juifs par les nazis).<br><b>Thèmes</b> : la déportation, l\'humanité au milieu de la barbarie, l\'amour maternel, l\'espoir.')}
 <h3>Résumé</h3>
 <p>Dans un grand bois vivent une <b>pauvre bûcheronne</b> et un pauvre bûcheron. Elle regarde passer les <b>trains</b> (qui vont à <b>Auschwitz</b>) et croit qu'ils transportent des « marchandises ». Un jour, d'un wagon de déportés, un <b>père</b> jette l'un de ses jumeaux, une petite fille (<b>Rose</b>), enveloppée dans un <b>châle de prière</b>. La bûcheronne recueille l'enfant : c'est pour elle « la plus précieuse des marchandises ». Le <b>bûcheron</b> la rejette d'abord (c'est une enfant de « sans-cœur »), puis change : il tue les miliciens venus la chercher et le paie de sa vie. <b>L'homme à la tête cassée</b> aide aussi la bûcheronne. Le père, lui, survit au camp, où il est employé comme <b>coiffeur</b>.</p>
-<h3>📄 La fiche de la prof</h3><div class="prof">
+<h3>La fiche de la prof</h3><div class="prof">
 <p>J-C. Grumberg s’inspire du conte pour son récit La plus précieuse des marchandises (2019). Il en reprend les codes narratifs (cadre de la forêt, personnages archétypaux, morale implicite) tout en les détournant pour traiter un sujet historique tragique. L’histoire est celle d’un bébé jeté d’un train de déportés à destination d’Auschwitz et recueilli par un couple de bûcherons. Ainsi, Grumberg, avec ce récit en forme de conte prolonge-t-il ce que l’on a nommé la littérature de la Shoah, des textes rédigés au lendemain de la Seconde Guerre mondiale et témoignant des expériences vécues par des déportés ayant survécu aux camps de la mort.</p>
 <h4>Un conte pour dire l’horreur</h4>
 <p>Plutôt que de décrire l’horreur de la déportation, avec l’acheminement en train des déportés, leur arrivée  dans les camps, Grumberg préfère recourir à des images, des allusions, des détours narratifs. Il n’évoque jamais explicitement Auschwitz ni les chambres à gaz mais parle d’un « endroit dont on ne revient pas », « un lieu où l’on se transforme en fumée ». Le père des jumeaux qui survit au camp est employé comme coiffeur, il a la charge de raser les nouveaux arrivants et de ce fait participe au processus de mise à mort voulue par les nazis avec les Sonderkommandos.</p>
@@ -384,7 +384,7 @@ ${B('def', '<b>Proposition subordonnée relative</b> : introduite par un <b>pron
     ],
   },
   {
-    id: 'fr-figures', short: 'Figures de style', icon: '✎', color: '#E84393',
+    id: 'fr-figures', short: 'Figures de style', icon: 'FS', color: '#E84393',
     title: 'Les figures de style',
     html: `
 <h3>Les figures d'analogie (rapprocher)</h3>
@@ -440,7 +440,7 @@ ${B('warn', '<b>Méthode</b> : on ne se contente jamais de nommer une figure. To
 // ================= HISTOIRE-GÉO =================
 const HG_CH = [
   {
-    id: 'hg-period', short: 'Périodisation', icon: '⏳', color: '#B7791F',
+    id: 'hg-period', short: 'Périodisation', icon: 'Pé', color: '#B7791F',
     title: 'Histoire : la périodisation (pourquoi découper le temps ?)',
     html: `
 <p><b>Problématique</b> : pourquoi le découpage du temps utilisé en France ne va-t-il pas de soi ?</p>
@@ -585,7 +585,7 @@ ${B('ex', '<b>Statue d\'Auguste de Prima Porta</b> : général victorieux (<i>im
     ],
   },
   {
-    id: 'hg-medit', short: 'Méditerranée médiévale', icon: '✠', color: '#8E44AD',
+    id: 'hg-medit', short: 'Méditerranée médiévale', icon: 'Mé', color: '#8E44AD',
     title: 'Histoire : la Méditerranée médiévale, carrefour de trois civilisations',
     html: `
 <p><b>Problématique</b> : pourquoi les 3 civilisations de la Méditerranée aux XIIe-XIIIe s. entretiennent-elles des relations aussi paradoxales ?</p>
@@ -636,7 +636,7 @@ ${B('def', '<b>Croisade</b> : expédition militaire et religieuse des chrétiens
     ],
   },
   {
-    id: 'hg-risques', short: 'Risques', icon: '🌋', color: '#E67E22',
+    id: 'hg-risques', short: 'Risques', icon: 'Ri', color: '#E67E22',
     title: 'Géographie : les sociétés face aux risques',
     html: `
 <p><b>Problématique</b> : les sociétés peuvent-elles s'adapter à des risques toujours plus nombreux et violents ?</p>
@@ -680,7 +680,7 @@ ${B('def', '<b>Aléa</b> : phénomène dangereux qui peut se produire.<br><b>Enj
     ],
   },
   {
-    id: 'hg-methodes', short: 'Méthodes HG', icon: '✓', color: '#27AE60',
+    id: 'hg-methodes', short: 'Méthodes HG', icon: 'Mt', color: '#27AE60',
     title: 'Méthodes : étude de document, croquis, question problématisée',
     html: `
 <h3>1. L'étude critique de document(s)</h3>
@@ -753,7 +753,7 @@ ${B('prop', 'Une mesure est <b>compatible</b> avec une valeur de référence si 
     ],
   },
   {
-    id: 'pc-especes', short: 'Espèces chimiques', icon: '⚗', color: '#44BD32',
+    id: 'pc-especes', short: 'Espèces chimiques', icon: 'Es', color: '#44BD32',
     title: 'Chapitre 1 : identification des espèces chimiques',
     html: `
 <h3>1. Corps purs et mélanges</h3>
@@ -801,7 +801,7 @@ ${B('prop', 'Une mesure est <b>compatible</b> avec une valeur de référence si 
     ],
   },
   {
-    id: 'pc-son', short: 'Le son', icon: '♪', color: '#9C88FF',
+    id: 'pc-son', short: 'Le son', icon: 'Son', color: '#9C88FF',
     title: 'Chapitre 2 : émission et perception d\'un son',
     html: `
 <h3>1. Émission et propagation</h3>
@@ -844,7 +844,7 @@ ${B('prop', '<b>v = d / Δt</b>. <b>Écho</b> : le son fait l\'aller-retour, don
     ],
   },
   {
-    id: 'pc-noyau', short: 'Noyau de l\'atome', icon: '⚛', color: '#E1B12C',
+    id: 'pc-noyau', short: 'Noyau de l\'atome', icon: 'At', color: '#E1B12C',
     title: 'Chapitre 3 : le noyau de l\'atome',
     html: `
 <h3>1. Histoire</h3>
@@ -886,7 +886,7 @@ ${B('def', 'Notation <b><sup>A</sup><sub>Z</sub>X</b> : <b>Z</b> = numéro atomi
     ],
   },
   {
-    id: 'pc-solutions', short: 'Solutions aqueuses', icon: '💧', color: '#00A8FF',
+    id: 'pc-solutions', short: 'Solutions aqueuses', icon: 'Sol', color: '#00A8FF',
     title: 'Chapitre 4 : les solutions aqueuses',
     html: `
 <h3>1. Vocabulaire</h3>
@@ -922,15 +922,271 @@ ${B('ex', 'Diluer 10 fois pour obtenir 100,0 mL : prélever V<sub>mère</sub> = 
   },
 ];
 
-const SUBJECTS = [
-  { id: 'maths', name: 'Maths', icon: '∑', color: '#6C5CE7', special: true },
-  { id: 'fr', name: 'Français', icon: '✒️', color: '#E17055', chapters: FR_CH },
-  { id: 'hg', name: 'Histoire-Géo', icon: '🌍', color: '#B7791F', chapters: HG_CH },
-  { id: 'pc', name: 'Physique-Chimie', icon: '🧪', color: '#0097E6', chapters: PC_CH },
-  { id: 'ses', name: 'SES', icon: '📊', color: '#00B894', chapters: SES_CH },
-  { id: 'svt', name: 'SVT', icon: '🧬', color: '#4CAF50', chapters: [] },
-  { id: 'emc', name: 'EMC', icon: '⚖️', color: '#5F7A8A', chapters: [] },
-  { id: 'en', name: 'Anglais', icon: '🇬🇧', color: '#3867D6', chapters: [] },
-  { id: 'es', name: 'Espagnol', icon: '🇪🇸', color: '#EB3B5A', chapters: [] },
+// ================= SNT (d'après le padlet de la prof) =================
+const SNT_CH = [
+  {
+    id: 'snt-perso', short: 'Données personnelles', icon: 'RGPD', color: '#5B6EE1',
+    title: 'Thème 1 · Activité 1 : les données personnelles, le RGPD et les métadonnées',
+    videos: [{ id: 'aHxv_2BMJfw', t: 'Vidéo de l\'activité 1', d: 'padlet SNT', by: 'Padlet de la classe' }, { id: 'iMD3pWAFXEY', t: 'Vidéo de l\'activité 1', d: 'padlet SNT', by: 'Padlet de la classe' }],
+    html: `
+<h3>1. Données personnelles et open data</h3>
+${B('def', '<b>Donnée personnelle</b> : toute information qui permet d\'identifier une personne, directement (nom, photo) ou indirectement (adresse IP, numéro de téléphone, date de naissance + ville…).<br><b>Open data</b> (données ouvertes) : données publiques mises à disposition de tous, librement réutilisables (ex : <i>data.gouv.fr</i>). Elles ne doivent pas permettre d\'identifier des personnes.')}
+<h3>2. Le RGPD</h3>
+<p>Le <b>Règlement général sur la protection des données</b> s'applique dans l'Union européenne depuis <b>2018</b>. En France, c'est la <b>CNIL</b> qui le fait respecter.</p>
+<ul><li><b>Consentement</b> : on doit pouvoir accepter ou refuser la collecte de ses données (case non pré-cochée, refus aussi simple que l'acceptation).</li>
+<li><b>Droit d'accès</b> : savoir quelles données un organisme possède sur nous et en obtenir une copie.</li>
+<li><b>Droit de rectification</b> et <b>droit d'opposition</b> : contrôler ce qui est fait des données.</li>
+<li><b>Droit à l'effacement</b> (« droit à l'oubli ») : se faire « oublier ».</li>
+<li><b>Portabilité</b> : récupérer ses données pour les emporter ailleurs.</li></ul>
+<h3>3. TP : exercer son droit d'accès</h3>
+${B('ex', '<b>Le droit d\'accès permet de</b> : savoir si l\'organisme traite nos données ; en obtenir une <b>copie</b> ; connaître les <b>finalités</b> (pourquoi elles sont utilisées), les <b>destinataires</b>, la <b>durée de conservation</b>. Il ne permet pas d\'obtenir les données des autres utilisateurs.')}
+<ul><li>Où trouver à qui écrire : rubriques « Politique de confidentialité », « Vie privée », « Données personnelles », « Mentions légales » (formulaire, e-mail ou courrier).</li>
+<li>Demander les données <b>en langage clair</b>, pour pouvoir les comprendre (pas de codes techniques).</li>
+<li>Délai de réponse normal : <b>1 mois</b>.</li>
+<li>L'organisme ne peut <b>pas</b> exiger automatiquement une pièce d'identité : seulement s'il a un <b>doute raisonnable</b> sur l'identité.</li>
+<li>Garder une <b>copie</b> de la demande (preuve de la date). Sans réponse : relancer, puis <b>réclamation auprès de la CNIL</b>.</li></ul>
+<h3>4. Les métadonnées</h3>
+${B('def', '<b>Métadonnées</b> : « données sur les données » d\'un fichier : auteur, date de création et de modification, taille, logiciel utilisé, pour une photo l\'appareil et parfois la <b>position GPS</b>…<br>On les voit avec un clic droit sur le fichier → <b>Propriétés</b>.')}
+<p>Elles servent à classer et retrouver les fichiers. On peut les <b>modifier ou supprimer</b> (« Supprimer les propriétés et les informations personnelles ») pour protéger sa vie privée avant de partager un fichier.</p>`,
+    cards: [
+      ['Donnée personnelle', 'Information qui permet d\'identifier une personne, directement ou indirectement'],
+      ['RGPD', 'Règlement général sur la protection des données (UE, 2018)'],
+      ['Qui fait respecter le RGPD en France ?', 'La CNIL'],
+      ['Droit à l\'oubli', 'Droit à l\'effacement de ses données'],
+      ['Ce que donne le droit d\'accès', 'Savoir si nos données sont traitées, en avoir une copie, connaître finalités, destinataires et durée de conservation'],
+      ['Délai de réponse à une demande d\'accès', '1 mois'],
+      ['Pas de réponse après relance ?', 'Réclamation auprès de la CNIL, en gardant les preuves'],
+      ['Métadonnées', 'Données qui décrivent un fichier (auteur, dates, taille, GPS…)'],
+      ['Open data', 'Données publiques librement réutilisables'],
+    ],
+    qcm: [
+      { q: 'Laquelle est une donnée personnelle ?', o: ['Une adresse e-mail', 'La température moyenne à Paris', 'Le prix d\'un ticket de métro', 'Le nombre d\'habitants d\'une ville'], a: 0, e: 'Elle permet d\'identifier une personne.' },
+      { q: 'En France, l\'autorité qui fait respecter le RGPD est :', o: ['la CNIL', 'l\'Arcep', 'l\'ADEME', 'le CERN'], a: 0, e: 'Commission nationale de l\'informatique et des libertés.' },
+      { q: 'Le RGPD s\'applique depuis :', o: ['2018', '1969', '1993', '2030'], a: 0, e: 'Dans toute l\'Union européenne.' },
+      { q: 'Le droit d\'accès NE permet PAS :', o: ['d\'obtenir les données des autres utilisateurs', 'd\'obtenir une copie de ses données', 'de connaître les destinataires', 'de connaître la durée de conservation'], a: 0, e: 'On n\'accède qu\'à ses propres données.' },
+      { q: 'Pour une demande simple, l\'organisme doit répondre en :', o: ['1 mois', '24 heures', '7 jours', '1 an'], a: 0, e: 'Délai normal du RGPD.' },
+      { q: 'Un organisme peut-il exiger automatiquement une copie de la carte d\'identité ?', o: ['Non, seulement en cas de doute raisonnable sur l\'identité', 'Oui, toujours', 'Oui, avec la photo', 'Seulement pour les mineurs'], a: 0, e: 'Il ne doit demander que ce qui est nécessaire.' },
+      { q: 'Noa n\'a pas de réponse après un mois et une relance. Il doit :', o: ['faire une réclamation auprès de la CNIL avec ses preuves', 'publier les données de l\'entreprise', 'abandonner', 'demander les mots de passe des autres'], a: 0, e: 'Démarche citoyenne et responsable.' },
+      { q: 'Les métadonnées d\'une photo peuvent révéler :', o: ['le lieu de la prise de vue (GPS)', 'les pensées du photographe', 'le mot de passe du téléphone', 'rien du tout'], a: 0, e: 'D\'où l\'intérêt de les supprimer avant de partager.' },
+      { q: 'Où voit-on les métadonnées d\'un fichier ?', o: ['Clic droit → Propriétés', 'Dans la corbeille', 'Dans le nom du fichier uniquement', 'On ne peut pas les voir'], a: 0, e: 'Onglet Détails des propriétés.' },
+      { q: 'Le « droit à l\'oubli » correspond au droit :', o: ['à l\'effacement', 'd\'accès', 'de portabilité', 'de vote'], a: 0, e: 'Faire supprimer ses données.' },
+    ],
+  },
+  {
+    id: 'snt-traitement', short: 'Traitement des données', icon: 'CSV', color: '#2E9E8F',
+    title: 'Thème 1 · Activité 2 : le traitement des données',
+    videos: [{ id: 'IJJgcZ2DEs0', t: 'MOOC SNT : Données, comment les manipuler', d: 'padlet SNT', by: 'Padlet de la classe' }],
+    html: `
+<h3>1. Les formats de données</h3>
+<p>Les données sont codées en <b>bits</b> (0 ou 1). Elles sont structurées et stockées dans un fichier dont l'<b>extension</b> indique le <b>format</b>, c'est-à-dire la façon dont les données sont codées (et donc quel logiciel peut l'ouvrir).</p>
+<table class="tbl"><tr><th>Catégorie</th><th>Formats</th></tr>
+<tr><td>Image</td><td>PNG, JPEG, GIF, BMP</td></tr>
+<tr><td>Son</td><td>MP3, WAV, WMA</td></tr>
+<tr><td>Vidéo</td><td>MPEG, WEBM, AVI, MP4</td></tr>
+<tr><td>Page</td><td>PDF, HTML, PHP</td></tr>
+<tr><td>Texte</td><td>TXT, ODT, DOC</td></tr>
+<tr><td>Exécutable</td><td>EXE, BAT, BIN</td></tr>
+<tr><td>Archive</td><td>ZIP, RAR</td></tr></table>
+${B('def', '<b>Interopérabilité</b> : capacité d\'un système à fonctionner avec d\'autres systèmes, sans restriction d\'accès. Des formats standards permettent d\'échanger des données entre programmes.')}
+<h3>2. Représenter les données</h3>
+<p>Les données sont rangées dans des <b>tables</b> (tableaux) ou des listes. Un <b>tableur</b> (Excel, LibreOffice Calc) permet de les structurer, les traiter et les représenter : courbes, histogrammes (barres), diagrammes circulaires, nuages de points…</p>
+<h3>3. Manipuler une table : l'exemple de data.gouv.fr</h3>
+<ul><li>Fichier « temps de parole des hommes et des femmes à la télévision et à la radio » au format <b>CSV</b> (valeurs séparées par un <b>séparateur</b>, ici la virgule).</li>
+<li>Ouvert directement, tout est dans une seule colonne : il faut l'<b>importer</b> (Données → À partir du texte) en précisant le séparateur.</li></ul>
+${B('def', '<b>Descripteur</b> : mot ou groupe de mots qui caractérise une information de la table (c\'est l\'en-tête d\'une colonne : chaîne, année, heure, taux d\'expression des femmes…). Chaque ligne est un <b>objet</b> (un enregistrement), chaque colonne un descripteur, chaque case une <b>valeur</b>.')}
+<p>L'outil <b>Filtrer</b> (et <b>Trier</b>) permet de ne garder que certaines lignes ou de classer les valeurs, par exemple pour trouver les 3 meilleurs et les 3 plus mauvais scores.</p>`,
+    cards: [
+      ['Extension d\'un fichier', 'Indique son format, donc la façon dont les données sont codées'],
+      ['Interopérabilité', 'Capacité de systèmes différents à fonctionner ensemble et à échanger des données'],
+      ['Descripteur', 'En-tête de colonne qui caractérise une information de la table'],
+      ['CSV', 'Format texte de table : valeurs séparées par un séparateur (virgule, point-virgule)'],
+      ['Tableur', 'Logiciel pour structurer, traiter et représenter des données (Excel, Calc)'],
+      ['Filtrer', 'Ne garder que les lignes qui respectent une condition'],
+      ['Formats d\'image', 'PNG, JPEG, GIF, BMP'],
+      ['Formats d\'archive', 'ZIP, RAR'],
+    ],
+    qcm: [
+      { q: 'MP3 est un format de :', o: ['son', 'image', 'vidéo', 'archive'], a: 0, e: 'Comme WAV et WMA.' },
+      { q: 'ZIP est un format :', o: ['d\'archive', 'd\'image', 'exécutable', 'de son'], a: 0, e: 'Comme RAR : il regroupe et compresse des fichiers.' },
+      { q: 'L\'extension d\'un fichier indique :', o: ['son format', 'son auteur', 'sa date de création', 'son mot de passe'], a: 0, e: 'Elle dit comment les données sont codées.' },
+      { q: 'L\'interopérabilité, c\'est :', o: ['la capacité de systèmes différents à fonctionner ensemble', 'la vitesse d\'Internet', 'le chiffrement des données', 'la suppression des métadonnées'], a: 0, e: 'Grâce à des formats standards.' },
+      { q: 'Dans une table de données, un descripteur est :', o: ['l\'en-tête d\'une colonne', 'une ligne', 'une case vide', 'le nom du fichier'], a: 0, e: 'Ex : « chaîne », « année », « heure ».' },
+      { q: 'Dans un fichier CSV, les valeurs sont :', o: ['séparées par un séparateur (virgule…)', 'dessinées', 'compressées en ZIP', 'chiffrées'], a: 0, e: 'CSV = Comma-Separated Values.' },
+      { q: 'Pour ne garder que les lignes d\'une chaîne de télé, on utilise :', o: ['un filtre', 'une archive', 'les métadonnées', 'une extension'], a: 0, e: 'Outil Filtrer du tableur.' },
+      { q: 'Les données informatiques sont codées en :', o: ['bits (0 ou 1)', 'lettres', 'couleurs', 'décimales'], a: 0, e: 'Le bit est un chiffre binaire.' },
+    ],
+  },
+  {
+    id: 'snt-cloud', short: 'Le cloud', icon: 'NET', color: '#3D8BD9',
+    title: 'Thème 1 · Activité 3 : le cloud (avec la correction)',
+    videos: [{ id: '5YawCCUxa_E', t: 'Qu\'est-ce que le cloud ?', d: 'padlet SNT', by: 'Padlet de la classe' }, { id: 'iiHxCX76bYU', t: 'L\'impact des clouds sur l\'environnement (RTS)', d: 'padlet SNT', by: 'Padlet de la classe' }],
+    html: `
+<h3>1. Qu'est-ce que le cloud ?</h3>
+${B('def', '<b>Cloud</b> = « nuage » en anglais : des ressources informatiques accessibles <b>par un réseau</b> (stockage, logiciels, puissance de calcul). Les données ne sont pas dans un nuage immatériel : elles sont sur des <b>supports physiques</b> (disques, SSD), dans des <b>serveurs</b> regroupés dans des <b>centres de données</b> (data centers).')}
+<ul><li><b>Avantages</b> : accéder à ses fichiers depuis plusieurs appareils, les partager en choisissant les droits (lecture ou modification).</li>
+<li><b>Limites</b> : l'accès dépend du réseau et du service ; pannes, erreurs ou suppressions restent possibles → garder une <b>sauvegarde indépendante</b>.</li></ul>
+<h3>2. Comparer les offres gratuites (nov. 2026)</h3>
+<table class="tbl"><tr><th></th><th>Google Drive</th><th>OneDrive</th><th>Proton Drive</th></tr>
+<tr><td>Gratuit</td><td>15 Go (partagés avec Gmail/Photos)</td><td>5 Go</td><td>5 Go</td></tr>
+<tr><td>Édition en ligne</td><td>Docs, Sheets, Slides</td><td>Word, Excel, PowerPoint web</td><td>Proton Docs et Sheets</td></tr>
+<tr><td>Confidentialité</td><td>chiffrement</td><td>chiffrement</td><td>chiffrement <b>de bout en bout</b></td></tr></table>
+<p>Tous permettent le partage par lien et l'accès web, ordinateur et mobile. Les quotas peuvent changer.</p>
+<h3>3. Synchronisation, partage, sauvegarde</h3>
+<ul><li><b>Synchronisation</b> : répercute les modifications entre appareils (documents, photos, vidéos, notes, contacts, agendas, courriels…). Hors connexion, les changements partent après reconnexion ; si deux copies sont modifiées, il peut y avoir des <b>conflits</b>.</li>
+<li><b>Partage</b> : fixe qui peut <b>lire</b> ou <b>modifier</b>. <b>Coédition</b> : modifier un document à plusieurs en même temps.</li></ul>
+${B('warn', 'La synchronisation <b>ne remplace pas une sauvegarde</b> : une erreur ou une suppression se propage sur tous les appareils. Une sauvegarde garde une <b>copie indépendante</b>, récupérable après un incident.')}
+<h3>4. Consommation des centres de données</h3>
+<table class="tbl"><tr><th>Année</th><th>Électricité</th><th>Part mondiale</th></tr>
+<tr><td>2024</td><td>≈ 415 TWh</td><td>≈ 1,5 %</td></tr>
+<tr><td>2025</td><td>≈ 485 TWh</td><td>—</td></tr>
+<tr><td>2030 (projection)</td><td>≈ 950 TWh</td><td>≈ 3 %</td></tr></table>
+${B('ex', 'De 2025 à 2030 : hausse de 950 − 485 = <b>465 TWh</b> ; facteur 950 / 485 ≈ <b>1,96</b> ; hausse ≈ <b>96 %</b>. On ne peut pas prolonger cette évolution mécaniquement (jusqu\'en 2049 par exemple) : une projection repose sur des hypothèses. 1 TWh = 1 milliard de kWh. Ces chiffres ne concernent que les data centers, pas tout le numérique (appareils, réseaux).')}
+<p>Les deux grands postes de consommation : les <b>équipements informatiques</b> (serveurs, stockage, réseau) et le <b>refroidissement</b>.</p>
+<h3>5. Réduire son impact</h3>
+<ul><li>Faire durer ses appareils (réparer, acheter reconditionné) : la fabrication pèse lourd.</li>
+<li>Baisser la qualité vidéo, désactiver la lecture automatique, préférer l'audio.</li>
+<li>Préférer Ethernet ou Wi-Fi, limiter les transferts et synchronisations inutiles.</li>
+<li>Éviter les doublons inutiles, éteindre les équipements.</li></ul>
+<p>Outil : <a href="https://impactco2.fr/outils/usagenumerique" target="_blank" rel="noopener">simulateur Impact CO2</a>.</p>`,
+    cards: [
+      ['Où sont réellement les données du cloud ?', 'Sur des disques dans des serveurs, regroupés dans des centres de données'],
+      ['Avantages du cloud', 'Accès depuis plusieurs appareils, partage avec des droits choisis'],
+      ['Synchronisation vs sauvegarde', 'La synchro répercute aussi les erreurs ; la sauvegarde garde une copie indépendante'],
+      ['Chiffrement de bout en bout', 'Seuls l\'expéditeur et le destinataire peuvent lire les données (Proton Drive)'],
+      ['Conso des data centers en 2024', '≈ 415 TWh, environ 1,5 % de l\'électricité mondiale'],
+      ['Projection 2030', '≈ 950 TWh, environ 3 %'],
+      ['2 grands postes de consommation d\'un data center', 'Les équipements informatiques et le refroidissement'],
+      ['1 TWh', '1 milliard de kWh'],
+    ],
+    qcm: [
+      { q: 'Les données stockées « dans le cloud » se trouvent :', o: ['sur des disques dans des centres de données', 'dans les nuages du ciel', 'uniquement sur ton téléphone', 'nulle part'], a: 0, e: 'Le nuage est une image : ce sont des serveurs physiques.' },
+      { q: 'Pourquoi la synchronisation ne remplace-t-elle pas une sauvegarde ?', o: ['Une suppression se propage sur tous les appareils', 'Elle est trop lente', 'Elle est payante', 'Elle ne marche que sur ordinateur'], a: 0, e: 'Seule une copie indépendante permet de récupérer après un incident.' },
+      { q: 'Quel service propose le chiffrement de bout en bout ?', o: ['Proton Drive', 'Google Drive', 'OneDrive', 'aucun'], a: 0, e: 'D\'après le tableau de l\'activité.' },
+      { q: 'Espace gratuit de Google Drive :', o: ['15 Go partagés avec Gmail et Photos', '5 Go', '1 To', 'illimité'], a: 0, e: 'OneDrive et Proton Drive : 5 Go.' },
+      { q: 'Consommation des data centers en 2030 (projection) :', o: ['≈ 950 TWh', '≈ 415 TWh', '≈ 485 TWh', '≈ 50 TWh'], a: 0, e: 'Environ 3 % de l\'électricité mondiale.' },
+      { q: 'De 485 à 950 TWh, le facteur multiplicatif est environ :', o: ['1,96', '0,51', '465', '96'], a: 0, e: '950 / 485 ≈ 1,96 (soit +96 %).' },
+      { q: 'Les deux grands postes de consommation d\'un data center :', o: ['équipements informatiques et refroidissement', 'éclairage et chauffage', 'ascenseurs et parkings', 'imprimantes et écrans'], a: 0, e: 'Il faut évacuer la chaleur des serveurs.' },
+      { q: 'Quel geste réduit l\'impact du numérique ?', o: ['Garder son téléphone plus longtemps', 'Regarder les vidéos en 4K partout', 'Activer la lecture automatique', 'Multiplier les copies inutiles'], a: 0, e: 'La fabrication des appareils pèse beaucoup.' },
+      { q: 'Peut-on prolonger la hausse 2025-2030 jusqu\'en 2049 ?', o: ['Non, une projection repose sur des hypothèses qui changent', 'Oui, c\'est certain', 'Oui, il suffit de multiplier par 2', 'Non, car les data centers fermeront'], a: 0, e: 'Une projection n\'est pas une certitude.' },
+    ],
+  },
+  {
+    id: 'snt-internet', short: 'Internet : histoire', icon: 'WWW', color: '#C2410C',
+    title: 'Thème 2 · Activité 1 : Internet, les repères historiques',
+    html: `
+<p><b>Problématique</b> : comment est-on passé de quelques ordinateurs reliés à un réseau mondial utilisé par des milliards de personnes ?</p>
+<h3>1. Les origines</h3>
+<ul><li>Fin des années 1960 : des chercheurs américains veulent faire communiquer des ordinateurs éloignés. Projet <b>ARPANET</b>, financé par une agence du ministère de la Défense des <b>États-Unis</b>.</li>
+<li><b>1969</b> : première communication sur ARPANET, entre <b>universités et centres de recherche</b> (UCLA et Stanford).</li>
+<li><b>1971</b> : en France, le projet <b>Cyclades</b> (Louis Pouzin) contribue aux recherches sur les réseaux.</li>
+<li><b>1983</b> : ARPANET adopte les protocoles <b>TCP/IP</b>.</li></ul>
+${B('def', '<b>Protocole</b> : ensemble de règles de communication communes. Grâce à TCP/IP, des réseaux <b>différents</b> peuvent s\'interconnecter : c\'est le « réseau des réseaux », <b>Internet</b>.')}
+<h3>2. Internet n'est pas le Web</h3>
+<ul><li><b>Internet</b> : le réseau qui relie les machines (câbles, routeurs, protocole IP).</li>
+<li><b>Le Web</b> (World Wide Web) : un <b>service</b> d'Internet, des pages reliées par des <b>liens hypertextes</b> (le courrier électronique est un autre service).</li>
+<li>Le Web est inventé par <b>Tim Berners-Lee</b> en <b>1989</b> au <b>CERN</b> (Genève). En <b>1993</b>, le CERN met le Web dans le <b>domaine public</b> (libre et gratuit), ce qui facilite sa diffusion.</li></ul>
+<h3>3. Frise</h3>
+<table class="tbl"><tr><th>Date</th><th>Événement</th></tr>
+<tr><td>1969</td><td>1re communication sur ARPANET</td></tr>
+<tr><td>1971</td><td>Projet Cyclades (France)</td></tr>
+<tr><td>1983</td><td>ARPANET passe à TCP/IP</td></tr>
+<tr><td>1989</td><td>Invention du Web (Tim Berners-Lee, CERN)</td></tr>
+<tr><td>1993</td><td>Le Web passe dans le domaine public</td></tr></table>
+<p>Ressources du padlet : <a href="https://www.radiofrance.fr/franceculture/arpanet-l-ancetre-d-internet-a-50-ans-1234941" target="_blank" rel="noopener">Arpanet a 50 ans (France Culture)</a> · <a href="https://home.cern/fr/science/computing/birth-web/" target="_blank" rel="noopener">La naissance du Web (CERN)</a> · <a href="https://ressources.numeres.net/id-57" target="_blank" rel="noopener">vidéo d'introduction</a> · <a href="https://numeres.net/9782206103389/res/9782206103389-ht5-snt-03/index.html" target="_blank" rel="noopener">Je teste mes connaissances</a>.</p>`,
+    cards: [
+      ['ARPANET', 'Ancêtre d\'Internet, projet américain financé par la Défense (1969)'],
+      ['Cyclades', 'Projet français de réseau lancé en 1971'],
+      ['TCP/IP', 'Protocoles adoptés par ARPANET en 1983 : règles communes pour relier des réseaux différents'],
+      ['Protocole', 'Ensemble de règles de communication communes'],
+      ['Internet vs Web', 'Internet = le réseau ; le Web = un service d\'Internet (pages et liens)'],
+      ['Inventeur du Web', 'Tim Berners-Lee, 1989, au CERN'],
+      ['1993', 'Le CERN met le Web dans le domaine public'],
+    ],
+    qcm: [
+      { q: 'La première communication sur ARPANET a lieu en :', o: ['1969', '1983', '1989', '1993'], a: 0, e: 'Entre universités américaines (UCLA, Stanford).' },
+      { q: 'ARPANET a été développé :', o: ['aux États-Unis', 'en France', 'en Suisse', 'au Japon'], a: 0, e: 'Financé par le ministère de la Défense américain.' },
+      { q: 'ARPANET adopte TCP/IP en :', o: ['1983', '1969', '1971', '2001'], a: 0, e: 'Le 1er janvier 1983.' },
+      { q: 'Qui a inventé le Web ?', o: ['Tim Berners-Lee', 'Bill Gates', 'Louis Pouzin', 'Steve Jobs'], a: 0, e: 'En 1989, au CERN.' },
+      { q: 'Le Web a été inventé :', o: ['au CERN', 'à la NASA', 'chez Google', 'à l\'ARPA'], a: 0, e: 'Le CERN, à Genève.' },
+      { q: 'Quelle décision de 1993 a facilité la diffusion du Web ?', o: ['Le CERN l\'a mis dans le domaine public', 'Il est devenu payant', 'Il a été interdit en Europe', 'Il a fusionné avec ARPANET'], a: 0, e: 'Libre et gratuit pour tous.' },
+      { q: 'Le Web est :', o: ['un service qui utilise Internet', 'un autre nom d\'Internet', 'un câble sous-marin', 'un protocole de 1969'], a: 0, e: 'Internet est le réseau ; le Web, les e-mails… sont des services.' },
+      { q: 'Pourquoi des règles communes (protocoles) sont-elles indispensables ?', o: ['Pour que des réseaux différents puissent communiquer', 'Pour rendre Internet payant', 'Pour accélérer les ordinateurs', 'Pour supprimer les virus'], a: 0, e: 'TCP/IP permet l\'interconnexion des réseaux.' },
+      { q: 'Le projet français Cyclades date de :', o: ['1971', '1989', '1999', '1959'], a: 0, e: 'Il a contribué aux recherches sur les réseaux.' },
+    ],
+  },
+  {
+    id: 'snt-python', short: 'Python', icon: 'PY', color: '#3776AB',
+    title: 'Parcours d\'apprentissage Python',
+    html: `
+<p>Un <b>algorithme</b> est une suite d'instructions précises pour réaliser une tâche. Un <b>programme</b> est sa traduction dans un langage que l'ordinateur exécute, ici <b>Python 3</b>. Pour t'entraîner sans rien installer : <a href="https://basthon.fr/" target="_blank" rel="noopener">Basthon</a> (bac à sable du padlet).</p>
+<h3>1. Afficher et stocker</h3>
+<pre class="code">print("Bonjour")          # affiche un message
+nb_photos = 12            # affectation : nom = valeur
+nb_photos = nb_photos + 3 # mise à jour : 15</pre>
+<p>Choisir des noms clairs (sans espace ni accent, ne commençant pas par un chiffre).</p>
+<h3>2. Calculer et demander</h3>
+<table class="tbl"><tr><th>Opération</th><th>Python</th><th>Exemple</th></tr>
+<tr><td>+ − ×</td><td><code>+ - *</code></td><td><code>3 * 4</code> → 12</td></tr>
+<tr><td>Division</td><td><code>/</code></td><td><code>7 / 2</code> → 3.5</td></tr>
+<tr><td>Quotient entier</td><td><code>//</code></td><td><code>125 // 60</code> → 2</td></tr>
+<tr><td>Reste</td><td><code>%</code></td><td><code>125 % 60</code> → 5</td></tr>
+<tr><td>Puissance</td><td><code>**</code></td><td><code>2 ** 3</code> → 8</td></tr></table>
+<pre class="code">age = int(input("Ton âge ? "))  # input() renvoie du TEXTE, int() le change en nombre</pre>
+<h3>3. Conditions</h3>
+<pre class="code">if lum &lt; 100:
+    print("sombre")
+elif lum &lt; 500:
+    print("normal")
+else:
+    print("lumineux")</pre>
+<p>Une comparaison (<code>&lt; &gt; &lt;= &gt;= == !=</code>) donne un <b>booléen</b> : <code>True</code> ou <code>False</code>. On combine avec <code>and</code>, <code>or</code>, <code>not</code>. Attention : <code>=</code> affecte, <code>==</code> compare. Le bloc est défini par l'<b>indentation</b> (4 espaces) après les <b>:</b>.</p>
+<h3>4. Boucles</h3>
+<pre class="code">total = 0                 # initialiser avant la boucle
+for numero in range(3):   # numero vaut 0, 1, 2
+    total = total + 5
+print(total)              # 15
+
+compteur = 3
+while compteur &gt; 0:       # condition testée avant chaque tour
+    compteur = compteur - 1</pre>
+${B('warn', '<b>Pièges</b> : oublier les <b>:</b>, mauvaise indentation, oublier <code>int()</code> autour d\'<code>input()</code>, <code>range(3)</code> s\'arrête à <b>2</b>, une boucle <code>while</code> dont la condition reste vraie ne s\'arrête jamais.')}`,
+    cards: [
+      ['Algorithme', 'Suite d\'instructions précises pour réaliser une tâche'],
+      ['print()', 'Affiche un message ou une valeur'],
+      ['input()', 'Demande une saisie ; renvoie toujours du texte'],
+      ['int()', 'Transforme un texte en nombre entier'],
+      ['= et ==', '= affecte une valeur ; == compare deux valeurs'],
+      ['range(3)', 'Donne 0, 1, 2'],
+      ['17 // 5 et 17 % 5', '3 (quotient) et 2 (reste)'],
+      ['Booléen', 'Valeur True ou False (résultat d\'une comparaison)'],
+      ['Bloc en Python', 'Défini par l\'indentation après les deux-points'],
+    ],
+    qcm: [
+      { q: 'Que vaut <code>17 // 5</code> ?', o: ['3', '2', '3.4', '85'], a: 0, e: '// donne le quotient entier.' },
+      { q: 'Que vaut <code>17 % 5</code> ?', o: ['2', '3', '3.4', '0'], a: 0, e: '% donne le reste : 17 = 5 × 3 + 2.' },
+      { q: '<code>range(4)</code> fournit :', o: ['0, 1, 2, 3', '1, 2, 3, 4', '0, 1, 2, 3, 4', '4'], a: 0, e: 'On commence à 0 et on s\'arrête avant 4.' },
+      { q: 'Pourquoi écrire <code>int(input(...))</code> ?', o: ['input() renvoie du texte, int() le convertit en nombre', 'Pour afficher plus vite', 'Pour arrondir', 'Ce n\'est jamais utile'], a: 0, e: 'Sinon "3" + "4" donnerait "34".' },
+      { q: 'Après <code>x = 5</code> puis <code>x = x + 2</code>, x vaut :', o: ['7', '5', '2', '52'], a: 0, e: 'On remplace x par 5 + 2.' },
+      { q: 'Quel symbole compare deux valeurs ?', o: ['==', '=', ':', '//'], a: 0, e: '= sert à affecter.' },
+      { q: '<code>3 &gt; 5</code> vaut :', o: ['False', 'True', '-2', 'une erreur'], a: 0, e: 'Une comparaison donne un booléen.' },
+      { q: 'Avec <code>total = 0</code> puis <code>for i in range(3): total = total + 4</code>, total vaut :', o: ['12', '4', '0', '16'], a: 0, e: '3 tours de +4.' },
+      { q: 'En Python, un bloc (if, for, while) est délimité par :', o: ['l\'indentation après les deux-points', 'des accolades', 'des parenthèses', 'le mot end'], a: 0, e: '4 espaces par niveau.' },
+      { q: 'Que fait <code>elif</code> ?', o: ['Teste une autre condition si la précédente est fausse', 'Termine le programme', 'Répète une instruction', 'Affiche un texte'], a: 0, e: 'Contraction de « else if ».' },
+    ],
+  },
 ];
-const SUBJ_CHAPTERS = SUBJECTS.flatMap(s => (s.chapters || []).map(c => Object.assign(c, { subj: s.id })));
+
+const SUBJECTS = [
+  { id: 'maths', name: 'Maths', icon: 'sigma', color: '#4F46E5', special: true },
+  { id: 'fr', name: 'Français', icon: 'book', color: '#B4533A', chapters: FR_CH },
+  { id: 'hg', name: 'Histoire-Géo', icon: 'globe', color: '#8A6A1C', chapters: HG_CH },
+  { id: 'pc', name: 'Physique-Chimie', icon: 'flask', color: '#1F7A8C', chapters: PC_CH },
+  { id: 'ses', name: 'SES', icon: 'chart', color: '#2F7D4F', chapters: SES_CH },
+  { id: 'snt', name: 'SNT', icon: 'monitor', color: '#3B5BA9', chapters: SNT_CH },
+  { id: 'svt', name: 'SVT', icon: 'leaf', color: '#4D7C2A', chapters: [] },
+  { id: 'emc', name: 'EMC', icon: 'scale', color: '#5F6B7A', chapters: [] },
+  { id: 'en', name: 'Anglais', icon: 'lang', color: '#2F5D9E', chapters: [] },
+  { id: 'es', name: 'Espagnol', icon: 'lang', color: '#B23A48', chapters: [] },
+];
+const SUBJ_CHAPTERS = SUBJECTS.flatMap(s => (s.chapters || []).map(c => Object.assign(c, { subj: s.id, color: s.color })));
+CHAPTERS.forEach(c => { c.color = SUBJECTS[0].color; });
