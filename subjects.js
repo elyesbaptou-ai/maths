@@ -276,37 +276,81 @@ ${B('warn', 'Complète cette fiche avec ce que ton professeur a dit en cours (pa
   },
   {
     id: 'fr-alamo', short: 'Fort Alamo', icon: 'FA', color: '#A29BFE',
-    title: 'Fiche livre : Fort Alamo, Fabcaro (2024)',
+    title: 'Fiche livre : Fort Alamo, Fabrice Caro (Fabcaro), 2024',
     html: `
-<h3>L'essentiel</h3>
-${B('def', '<b>Auteur</b> : <b>Fabcaro</b> (Fabrice Caro, né en 1973), auteur de bandes dessinées (<i>Zaï zaï zaï zaï</i>, scénariste d\'<i>Astérix</i>) et romancier (<i>Le Discours</i>, <i>Broadway</i>, <i>Samouraï</i>).<br><b>Genre</b> : roman, Gallimard, 2024.<br><b>Ton</b> : humour <b>absurde</b>, autodérision, <b>sarcasme</b>, mélancolie.')}
-<h3>Ce qu'il faut retenir</h3>
+<h3>Carte d'identité du livre</h3>
+${B('def', '<b>Auteur</b> : <b>Fabrice Caro</b>, dit <b>Fabcaro</b> (né en 1973). Auteur de BD (<i>Zaï zaï zaï zaï</i>, scénariste d\'<i>Astérix</i>) et romancier (<i>Le Discours</i>, <i>Broadway</i>, <i>Samouraï</i>, <i>Journal d\'un scénario</i>).<br><b>Genre</b> : roman, <b>comédie noire</b> mêlée de mélancolie.<br><b>Parution</b> : Gallimard, collection Sygne, <b>3 octobre 2024</b> (rentrée littéraire), environ 190 pages. En poche chez <b>Folio</b> depuis février 2026.')}
+<h3>Résumé</h3>
+<p><b>Le point de départ.</b> Cyril, le narrateur, est un père de famille et professeur dans un lycée. Au supermarché, un homme lui passe devant à la caisse. Agacé, Cyril lui souhaite intérieurement le pire. Quelques instants plus tard, l'homme s'effondre, foudroyé (un AVC). Cyril s'en veut, et se demande s'il n'y est pas pour quelque chose.</p>
+<p><b>Une série inquiétante.</b> D'autres incidents suivent : le chien du voisin, qui aboyait sans cesse, meurt ; un automobiliste pressé qui l'a doublé finit dans le fossé ; une collègue désagréable du lycée meurt à son tour. Tous ont un point commun : ils avaient agacé Cyril. Il finit par se croire doté d'un <b>pouvoir terrible</b> : faire mourir ceux qui l'énervent. Ce doute le plonge dans une <b>angoisse existentielle</b>.</p>
+<p><b>En toile de fond, le deuil.</b> Cyril vient de perdre sa <b>mère</b>. Avec son frère <b>Laurent</b>, il doit vider la <b>maison de son enfance</b>, mais il repousse sans cesse le moment : c'est un champion de la procrastination. Approchent aussi les <b>fêtes de Noël</b> : les cadeaux, le repas chez son frère et sa belle-sœur… et la peur de « tuer » quelqu'un d'autre, sa belle-sœur par exemple.</p>
+${B('warn', 'La fin n\'est pas racontée ici : appuie-toi sur ta lecture et sur ce qui a été vu en classe.')}
+<h3>Les personnages</h3>
 <ul>
-<li>Un <b>narrateur à la 1re personne</b>, anti-héros ordinaire, qui commente sa vie avec ironie.</li>
-<li>Le <b>quotidien banal</b> (famille, travail, couple) devient comique par l'exagération et les situations absurdes.</li>
-<li>Le titre renvoie au <b>fort Alamo</b> (siège célèbre au Texas en 1836) : l'image d'un homme assiégé, qui résiste comme il peut.</li>
-<li>Derrière le rire : l'angoisse, la solitude, la difficulté à communiquer.</li>
+<li><b>Cyril</b> : narrateur, professeur, marié, deux enfants. Un anti-héros ordinaire, râleur et lâche, au regard <b>sarcastique</b> sur le monde.</li>
+<li><b>Laurent</b> : son frère, avec qui il doit vider la maison familiale.</li>
+<li><b>La belle-sœur</b> : chez qui a lieu le repas de Noël, et que Cyril a peur de « tuer ».</li>
+<li><b>La mère</b> : morte avant le début du roman, présente à travers les souvenirs et la maison d'enfance.</li>
+<li><b>Les « victimes »</b> : le resquilleur du supermarché, le chien du voisin, le conducteur pressé, une collègue du lycée. Ce sont des figures des petites contrariétés de la vie quotidienne.</li>
 </ul>
-${B('warn', 'Fiche courte : complète-la avec le résumé et les passages étudiés en classe.')}
-<h3>Les outils de l'humour</h3>
-<ul><li><b>L'absurde</b> : des situations illogiques racontées sérieusement.</li>
-<li><b>L'ironie</b> : dire le contraire de ce qu'on pense.</li>
-<li><b>L'hyperbole</b> : l'exagération.</li>
-<li><b>Le décalage</b> entre la gravité du ton et la banalité de la situation.</li></ul>`,
+<h3>Narration et construction</h3>
+<ul>
+<li>Récit à la <b>1re personne</b> : on est dans la tête de Cyril, on partage ses pensées, ses mauvaises pensées et sa culpabilité.</li>
+<li>Pas de découpage en chapitres : le texte se lit <b>d'une seule traite</b>, comme un long monologue intérieur.</li>
+<li>Un <b>fil fantastique</b> (le pouvoir est-il réel ou n'est-ce qu'une suite de coïncidences ?) qui rappelle le doute du récit fantastique, à rapprocher par exemple du <i>Veston ensorcelé</i> de Buzzati.</li>
+</ul>
+<h3>Les thèmes</h3>
+<ul>
+<li><b>La culpabilité</b> et la responsabilité : peut-on être coupable d'une pensée ?</li>
+<li><b>Le deuil</b> et la <b>nostalgie de l'enfance</b> : vider la maison, c'est dire adieu à son passé.</li>
+<li><b>Les irritations du quotidien</b> : files d'attente, voisins, conducteurs, hiérarchie, cadeaux de Noël… une satire de la vie de la classe moyenne.</li>
+<li><b>La famille</b> : les repas de fêtes, les relations entre frères.</li>
+<li><b>L'angoisse</b> et la solitude derrière le rire.</li>
+</ul>
+<h3>Le titre : pistes d'interprétation</h3>
+<p>Le roman n'explique pas directement son titre ; c'est à toi de l'interpréter. Le <b>fort Alamo</b> (Texas, 1836) est le symbole d'un siège désespéré. On peut y voir :</p>
+<ul><li>un homme <b>assiégé</b> par le monde extérieur et ses agacements, qui se défend comme il peut ;</li>
+<li>la <b>maison d'enfance</b> comme dernier refuge, le « fort » qu'on n'arrive pas à abandonner ;</li>
+<li>un clin d'œil aux <b>westerns</b> et aux jeux d'enfants, en lien avec la nostalgie.</li></ul>
+<h3>Le style et l'humour</h3>
+<ul><li><b>L'absurde</b> : une idée folle (tuer par la pensée) traitée avec le plus grand sérieux.</li>
+<li><b>Le sarcasme qui se retourne contre le narrateur</b> : en se moquant des autres, Cyril révèle ses propres défauts et fragilités.</li>
+<li><b>L'ironie</b> et l'<b>autodérision</b>.</li>
+<li><b>L'hyperbole</b> : l'exagération des petits malheurs.</li>
+<li>Le <b>mélange des registres</b> : comique et tragique (la mort, le deuil) dans la même scène.</li>
+<li>Une écriture simple et fluide, proche de l'oral.</li></ul>
+${B('ex', '<b>Problématique possible</b> : comment Fabcaro fait-il rire avec la mort et le deuil ?<br><b>I.</b> Un comique de l\'absurde né du quotidien (situations banales qui dérapent, pouvoir imaginaire).<br><b>II.</b> Un narrateur sarcastique qui se démasque lui-même (lâcheté, mauvaise foi, culpabilité).<br><b>III.</b> Un rire mélancolique : derrière l\'humour, le deuil, l\'enfance perdue et l\'angoisse.')}
+<h3>La réception</h3>
+<p>Le livre a été plutôt bien accueilli : les lecteurs saluent l'humour et la justesse du regard. Certains critiques le trouvent toutefois plus triste que les précédents romans de l'auteur, et jugent le dernier tiers un peu répétitif.</p>`,
     cards: [
       ['Vrai nom de Fabcaro', 'Fabrice Caro'],
-      ['Date de Fort Alamo', '2024 (Gallimard)'],
-      ['Ton de Fabcaro', 'Humour absurde, sarcasme, autodérision, mélancolie'],
+      ['Éditeur et date', 'Gallimard, octobre 2024 (Folio en 2026)'],
+      ['Narrateur', 'Cyril, professeur et père de famille, à la 1re personne'],
+      ['Scène de départ', 'Un resquilleur au supermarché s\'effondre juste après que Cyril lui a souhaité le pire'],
+      ['Le « pouvoir » de Cyril', 'Il se croit capable de faire mourir ceux qui l\'agacent'],
+      ['Frère de Cyril', 'Laurent, avec qui il doit vider la maison de leur mère'],
+      ['Deuil dans le roman', 'La mort récente de la mère de Cyril'],
+      ['Période de l\'action', 'Avant et pendant les fêtes de Noël'],
+      ['Ton de Fabcaro', 'Comédie noire : absurde, sarcasme, autodérision, mélancolie'],
       ['Ironie', 'Dire le contraire de ce qu\'on pense pour se moquer'],
       ['Absurde', 'Situation illogique racontée comme si elle était normale'],
       ['Le fort Alamo historique', 'Siège au Texas (1836) : symbole d\'une résistance désespérée'],
     ],
     qcm: [
       { q: 'Fabcaro est :', o: ['Fabrice Caro, auteur de BD et romancier', 'un peintre espagnol', 'un philosophe des Lumières', 'un chanteur de rumba'], a: 0, e: 'Auteur de <i>Zaï zaï zaï zaï</i>, du <i>Discours</i>, de <i>Fort Alamo</i>…' },
-      { q: 'Le ton de Fort Alamo est surtout :', o: ['humoristique et absurde', 'épique et guerrier', 'tragique et en vers', 'scientifique'], a: 0, e: 'Humour absurde, sarcasme et autodérision.' },
+      { q: 'Le ton de Fort Alamo est surtout :', o: ['une comédie noire et mélancolique', 'épique et guerrier', 'tragique et en vers', 'scientifique'], a: 0, e: 'Humour absurde et sarcasme, mêlés au deuil.' },
       { q: 'Dire le contraire de ce que l\'on pense pour se moquer, c\'est :', o: ['l\'ironie', 'la litote', 'l\'anaphore', 'la comparaison'], a: 0, e: 'Procédé clé de l\'humour de Fabcaro.' },
-      { q: 'Fort Alamo est paru en :', o: ['2024', '2016', '1885', '2019'], a: 0, e: 'Gallimard, 2024.' },
+      { q: 'Fort Alamo est paru en :', o: ['2024', '2016', '1885', '2019'], a: 0, e: 'Gallimard, octobre 2024.' },
       { q: 'Le titre évoque :', o: ['un siège célèbre, l\'image d\'un homme assiégé', 'une plage', 'un roi de France', 'un tableau'], a: 0, e: 'Le fort Alamo (Texas, 1836) : résistance désespérée.' },
+      { q: 'Où commence l\'histoire ?', o: ['à la caisse d\'un supermarché', 'dans une tranchée', 'sur un bateau', 'au tribunal'], a: 0, e: 'Un homme passe devant Cyril, qui lui souhaite le pire ; l\'homme s\'effondre.' },
+      { q: 'Que croit Cyril ?', o: ['qu\'il fait mourir ceux qui l\'agacent', 'qu\'il est immortel', 'qu\'il lit dans les pensées', 'qu\'il voyage dans le temps'], a: 0, e: 'Une suite de morts le persuade qu\'il a un pouvoir terrible.' },
+      { q: 'Quel deuil Cyril traverse-t-il ?', o: ['la mort de sa mère', 'la mort de sa femme', 'la mort de son fils', 'aucun'], a: 0, e: 'Il doit vider la maison d\'enfance avec son frère Laurent.' },
+      { q: 'Comment s\'appelle le frère de Cyril ?', o: ['Laurent', 'Georges', 'Fabrice', 'Davy'], a: 0, e: 'Ils doivent vider ensemble la maison de leur mère.' },
+      { q: 'Le roman est raconté :', o: ['à la 1re personne par Cyril', 'à la 3e personne par un narrateur omniscient', 'sous forme de lettres', 'en vers'], a: 0, e: 'On partage les pensées et la culpabilité du narrateur.' },
+      { q: 'Qu\'est-ce que Cyril repousse sans cesse ?', o: ['vider la maison de sa mère', 'passer son permis', 'déménager à l\'étranger', 'écrire un roman'], a: 0, e: 'Il est un champion de la procrastination.' },
+      { q: 'À quelle période de l\'année se passe le roman ?', o: ['à l\'approche de Noël', 'en plein été', 'à la rentrée de septembre', 'à Pâques'], a: 0, e: 'Cadeaux, repas de famille chez le frère et la belle-sœur.' },
+      { q: 'Le sarcasme de Cyril finit surtout par :', o: ['révéler ses propres défauts', 'le rendre héroïque', 'faire de lui un saint', 'n\'avoir aucun effet'], a: 0, e: 'Le rire se retourne contre le narrateur.' },
+      { q: 'Mêler le comique et la mort dans une même scène, c\'est :', o: ['un mélange des registres', 'une rime', 'une didascalie', 'un alexandrin'], a: 0, e: 'Comédie noire : on rit de choses graves.' },
     ],
   },
   {
