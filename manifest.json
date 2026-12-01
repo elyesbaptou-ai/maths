@@ -5,8 +5,8 @@
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#6C5CE7",
-  "theme_color": "#6C5CE7",
+  "background_color": "#F5F4F1",
+  "theme_color": "#F5F4F1",
   "description": "Toutes les matières de la Seconde C : fiches de cours, cartes mémo et QCM.",
   "orientation": "portrait",
   "icons": [

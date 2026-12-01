@@ -366,7 +366,7 @@ function qGraphEqG() {
       `f(x) = g(x) signifie que les deux fonctions donnent la <b>même image</b> : les deux courbes sont au même endroit, elles <b>se croisent</b>.`,
       `On repère les points d'intersection de 𝒞f et 𝒞g : il y en a <b>${sol.length}</b> (en rose).`,
       `On descend (ou monte) jusqu'à l'axe des abscisses : x = <b>${listX(sol)}</b>.`,
-      `⚠️ On donne les <b>x</b>, pas les y (les ordonnées de ces points sont ${listX(pts.map(p => p.y))} : ce n'est pas la réponse).`,
+      `On donne les <b>x</b>, pas les y (les ordonnées de ces points sont ${listX(pts.map(p => p.y))} : ce n'est pas la réponse).`,
       `Conclusion : <b>S = ${numSetStr(sol)}</b>.`,
     ]),
     yValues: yv,
@@ -893,7 +893,7 @@ Object.assign(METHOD, {
   hIntToAbs: steps(["Le <b>centre</b> est le milieu : c = (a + b)/2.", "Le <b>rayon</b> est la moitié de la longueur : r = (b − a)/2.", "x ∈ [a ; b] ⇔ |x − c| ≤ r."]),
   hInterUnion: steps(["Dessine les intervalles sur une même droite graduée.", "∩ : partie commune — si elle n'existe pas, c'est <b>∅</b>.", "∪ : si les intervalles ne se touchent pas, la réponse reste en <b>deux morceaux</b> reliés par ∪.", "Attention aux crochets à chaque bout."]),
   hTyped: steps(["Trace la droite (ou repère l'autre courbe) et les points d'intersection.", "Repère les morceaux où l'inégalité est vraie, de gauche à droite.", "Écris chaque morceau en intervalle : crochets fermés si ≥ ou ≤, ouverts si > ou < (aux intersections) ; bords −5 et 5 fermés.", "Relie les morceaux par ∪. Un point isolé s'écrit {a}."]),
-  hFactor: steps(["Mets tout d'un côté pour avoir « … = 0 ».", "<b>Factorise</b> : facteur commun (x² − 5x = x(x − 5)) ou identité a² − b² = (a − b)(a + b).", "Applique la règle du produit nul.", "⚠️ Ne divise jamais par x : tu perdrais la solution x = 0 !"]),
+  hFactor: steps(["Mets tout d'un côté pour avoir « … = 0 ».", "<b>Factorise</b> : facteur commun (x² − 5x = x(x − 5)) ou identité a² − b² = (a − b)(a + b).", "Applique la règle du produit nul.", "Ne divise jamais par x : tu perdrais la solution x = 0 !"]),
   hTrue: steps(["Pour montrer que c'est <b>toujours vrai</b> : écris n = 2k ou 2k + 1, ou trois entiers consécutifs n, n + 1, n + 2, et calcule.", "Pour montrer que c'est <b>faux</b> : un seul <b>contre-exemple</b> suffit.", "Teste toujours avec quelques valeurs : n = 0, 1, 2, 3, 4."]),
 });
 
@@ -1062,7 +1062,7 @@ function qHardGraphTyped() {
 function qHardFactor() {
   const t = rnd(0, 2);
   let prompt, sol, stepsArr;
-  if (t === 0) { const a = pick([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]); prompt = `x² = ${num(a)}x`; sol = [0, a]; stepsArr = [`On met tout à gauche : x² − ${par(a)}x = 0.`, `Facteur commun x : x(x − ${par(a)}) = 0.`, `Produit nul : x = 0 ou x = ${num(a)}.`, `⚠️ Si on divisait par x, on perdrait la solution 0 !`]; }
+  if (t === 0) { const a = pick([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]); prompt = `x² = ${num(a)}x`; sol = [0, a]; stepsArr = [`On met tout à gauche : x² − ${par(a)}x = 0.`, `Facteur commun x : x(x − ${par(a)}) = 0.`, `Produit nul : x = 0 ou x = ${num(a)}.`, `Si on divisait par x, on perdrait la solution 0 !`]; }
   else if (t === 1) { const a = rnd(2, 9); prompt = `x² − ${a * a} = 0`; sol = [-a, a]; stepsArr = [`On reconnaît a² − b² avec b = ${a} : x² − ${a}² = (x − ${a})(x + ${a}).`, `Produit nul : x − ${a} = 0 ou x + ${a} = 0.`, `x = ${a} ou x = −${a}.`]; }
   else { const p = rnd(-4, 4), b = rnd(1, 5); prompt = `(x ${p >= 0 ? '+' : '−'} ${Math.abs(p)})² − ${b * b} = 0`; sol = [-p - b, -p + b]; stepsArr = [`a² − b² = (a − b)(a + b) avec a = x ${p >= 0 ? '+' : '−'} ${Math.abs(p)} et b = ${b}.`, `(x ${p >= 0 ? '+' : '−'} ${Math.abs(p)} − ${b})(x ${p >= 0 ? '+' : '−'} ${Math.abs(p)} + ${b}) = 0, soit (${poly(0, 1, p - b)})(${poly(0, 1, p + b)}) = 0.`, `Produit nul : x = ${num(b - p)} ou x = ${num(-p - b)}.`]; }
   sol = [...new Set(sol)].sort((x, y) => x - y);
@@ -1187,46 +1187,46 @@ function qEqQuotient() {
 
 // ---------- modes ----------
 const MODES = {
-  eval: { name: 'Éval blanche', desc: 'Comme demain : QCM + intervalles + 4 exos fonctions', icon: '📝', n: 20, color: '#E84393',
+  eval: { name: 'Éval blanche', desc: 'Comme demain : QCM + intervalles + 4 exos fonctions', icon: 'clipboard', n: 20, color: '#E84393',
     plan: () => [qQCM, qQCM, qQCM, () => qQCM('fonctions'), () => qQCM('graph'), qNature,
       () => pick([qIneqToInterval, qIntervalToIneq])(), qInterUnion, qAbsValue,
       () => pick([() => qGraphAntecedents(true), qGraphZero])(), qGraphIneqK, () => pick([qGraphImage, qGraphCount])(),
       qGraphEqG, qGraphIneqG, () => pick([qGraphEqG, qEqAlgFG])(),
       qCalcImage, qCalcAntecedentAffine, () => pick([qCalcAntecedentSquare, qTableValues])(),
       qPointOnCurve, () => pick([() => qGraphAntecedents(false), qGraphMaxMin])()] },
-  eval2: { name: 'Éval blanche n°2', desc: 'Variante : plus de calculs et de tableaux', icon: '🧾', n: 20, color: '#D63031',
+  eval2: { name: 'Éval blanche n°2', desc: 'Variante : plus de calculs et de tableaux', icon: 'clipboard', n: 20, color: '#D63031',
     plan: () => [() => qQCM('fonctions'), () => qQCM('graph'), () => qQCM('intervalles'), () => qQCM('ensembles'), () => qQCM('arith'), qParity,
       qAbsValue, qIneqToInterval, qSetsFinite,
       qGraphZero, qGraphCount, () => qGraphAntecedents(true),
       qGraphEqG, qGraphIneqG, qEqAlgFG,
       qTableValues, qCalcImage, qCalcAntecedentAffine,
       qGraphMaxMin, qPointOnCurve] },
-  fonctions: { name: 'Test fonctions (20 q)', desc: 'Que des fonctions : le cœur de l\'éval', icon: '🔥', n: 20, color: '#6C5CE7', priority: true,
+  fonctions: { name: 'Test fonctions (20 q)', desc: 'Que des fonctions : le cœur de l\'éval', icon: 'fn', n: 20, color: '#6C5CE7', priority: true,
     pool: [qGraphImage, () => qGraphAntecedents(false), () => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphIneqK, qGraphEqG, qGraphIneqG, qGraphMaxMin, qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qEqAlgFG, () => qQCM('fonctions'), () => qQCM('graph')] },
-  graph: { name: 'Résolution graphique', desc: 'f(x) = k, f(x) = 0, f(x) = g(x), inéquations', icon: '📈', n: 10, color: '#6C5CE7', priority: true,
+  graph: { name: 'Résolution graphique', desc: 'f(x) = k, f(x) = 0, f(x) = g(x), inéquations', icon: 'line', n: 10, color: '#6C5CE7', priority: true,
     pool: [() => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphIneqK, qGraphEqG, qGraphIneqG, qGraphEqG] },
-  image: { name: 'Image & antécédent', desc: 'Calculs, graphiques et tableaux de valeurs', icon: '🎯', n: 10, color: '#A29BFE', priority: true,
+  image: { name: 'Image & antécédent', desc: 'Calculs, graphiques et tableaux de valeurs', icon: 'target', n: 10, color: '#A29BFE', priority: true,
     pool: [qGraphImage, () => qGraphAntecedents(false), qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qGraphMaxMin] },
-  intervalles: { name: 'Intervalles & valeur absolue', desc: 'Inégalités, ∩, ∪, |x − a| ≤ r, distances, arrondis', icon: '📏', n: 10, color: '#00B894',
+  intervalles: { name: 'Intervalles & valeur absolue', desc: 'Inégalités, ∩, ∪, |x − a| ≤ r, distances, arrondis', icon: 'ruler', n: 10, color: '#00B894',
     pool: [qIneqToInterval, qIntervalToIneq, qInterUnion, qAbsValue, qDistance, qSetsFinite, qEncadrement, qArrondi] },
-  nombres: { name: 'Nombres & arithmétique', desc: 'ℕ ℤ 𝔻 ℚ ℝ, pair/impair, premiers, multiples', icon: '🔢', n: 12, color: '#FDA43A',
+  nombres: { name: 'Nombres & arithmétique', desc: 'ℕ ℤ 𝔻 ℚ ℝ, pair/impair, premiers, multiples', icon: 'hash', n: 12, color: '#FDA43A',
     pool: [qNature, qParity, qPrime, qMultiple, () => qQCM('ensembles'), () => qQCM('arith')] },
-  calcul: { name: 'Calcul & équations', desc: 'Développer, 1er degré, produit nul, quotient, valeurs interdites', icon: '🧮', n: 12, color: '#636E72',
+  calcul: { name: 'Calcul & équations', desc: 'Développer, 1er degré, produit nul, quotient, valeurs interdites', icon: 'calc', n: 12, color: '#636E72',
     pool: [qDevelop, qProductNul, qEqFrac, qEqAlgFG, qEqLin, qValInterdite, qEqQuotient, qEqQuotient, qHardFactor, () => qQCM('calcul')] },
-  qcm: { name: 'QCM tout le programme', desc: `${QCM.length} questions sur tout depuis septembre`, icon: '✅', n: 20, color: '#0984E3',
+  qcm: { name: 'QCM tout le programme', desc: `${QCM.length} questions sur tout depuis septembre`, icon: 'check', n: 20, color: '#0984E3',
     pool: [qQCM, qQCM, qQCM, qQCM, qNature, qParity] },
-  marathon: { name: 'Marathon (40 q)', desc: 'Tout mélangé, pour finir en beauté', icon: '🏃', n: 40, color: '#2D3436',
+  marathon: { name: 'Marathon (40 q)', desc: 'Tout mélangé, pour finir en beauté', icon: 'flag', n: 40, color: '#2D3436',
     pool: [qQCM, qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphEqG, qGraphIneqK, qGraphIneqG, qGraphMaxMin, qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qEqAlgFG, qIneqToInterval, qIntervalToIneq, qAbsValue, qInterUnion, qDistance, qSetsFinite, qEncadrement, qArrondi, qParity, qNature, qPrime, qMultiple, qDevelop, qProductNul, qEqFrac, qEqLin, qValInterdite, qEqQuotient, qHardImageFrac, qHardGraphTyped, qHardTrueFalse, qHardFactor, qHardInterUnion] },
-  hard: { name: 'Niveau difficile 🧠', desc: 'Fractions, paramètres, factorisation, vrai/faux, inéquations à écrire', icon: '🧠', n: 15, color: '#2D3436',
+  hard: { name: 'Niveau difficile', desc: 'Fractions, paramètres, factorisation, vrai/faux, inéquations à écrire', icon: 'peak', n: 15, color: '#2D3436',
     pool: [qHardImageFrac, qHardQuadShift, qHardRational, qHardParam, qHardAbsCoef, qHardIntToAbs, qHardInterUnion, qHardGraphTyped, qHardGraphTyped, qHardFactor, qHardTrueFalse, qHardTrueFalse, qEqFrac, qEqAlgFG] },
-  evalhard: { name: 'Éval blanche difficile', desc: "Même organisation que l'éval, en plus dur", icon: '🏆', n: 20, color: '#8E44AD',
+  evalhard: { name: 'Éval blanche difficile', desc: "Même organisation que l'éval, en plus dur", icon: 'award', n: 20, color: '#8E44AD',
     plan: () => [qHardTrueFalse, qHardTrueFalse, () => qQCM('fonctions'), () => qQCM('graph'), () => qQCM('intervalles'), qNature,
       qHardAbsCoef, qHardIntToAbs, qHardInterUnion,
       qHardGraphTyped, qHardGraphTyped, qGraphCount,
       qGraphEqG, qHardGraphTyped, qEqAlgFG,
       qHardImageFrac, qHardQuadShift, qHardRational,
       qHardParam, qHardFactor] },
-  express: { name: 'Révision express', desc: '10 questions au hasard', icon: '⚡', n: 10, color: '#FDA43A',
+  express: { name: 'Révision express', desc: '10 questions au hasard', icon: 'timer', n: 10, color: '#FDA43A',
     pool: [qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphEqG, qGraphIneqK, qTableValues, qCalcImage, qCalcAntecedentAffine, qIneqToInterval, qAbsValue, qInterUnion, qParity, qNature] },
 };
 function chapterPool(chap) {

@@ -27,7 +27,7 @@ const CHAPTERS = [
 <li><i>x</i> = la <b>variable</b> ; c'est un <b>antécédent</b> de f(x).</li>
 <li><b>f(x)</b> = l'<b>image</b> de x par f. On note f : x ↦ f(x).</li>
 </ul>
-<div class="box warn">⚠️ Un nombre a <b>une seule image</b>. Mais un nombre peut avoir <b>0, 1 ou plusieurs antécédents</b>.</div>
+<div class="box warn">Un nombre a <b>une seule image</b>. Mais un nombre peut avoir <b>0, 1 ou plusieurs antécédents</b>.</div>
 
 <h3>2. Calculer une image</h3>
 <p>On <b>remplace x</b> par le nombre (entre parenthèses s'il est négatif !).</p>
@@ -49,7 +49,7 @@ const CHAPTERS = [
 <li><b>Image de a</b> : on part de <b>a sur l'axe des abscisses</b> (horizontal), on va jusqu'à la courbe, on lit sur l'<b>axe des ordonnées</b>. Ici f(−1) = 2.</li>
 <li><b>Antécédents de b</b> : on part de <b>b sur l'axe des ordonnées</b>, on va horizontalement vers la courbe (<b>à gauche ET à droite</b> !), on lit les abscisses. Ici les antécédents de 1 sont −2, 0 et 4 (trois antécédents !).</li>
 </ul>
-<div class="box warn">⚠️ Image → se lit sur l'axe <b>vertical</b> (ordonnées). Antécédent → se lit sur l'axe <b>horizontal</b> (abscisses).</div>
+<div class="box warn">Image → se lit sur l'axe <b>vertical</b> (ordonnées). Antécédent → se lit sur l'axe <b>horizontal</b> (abscisses).</div>
 
 <h3>6. Bonus : variations</h3>
 <ul>
@@ -104,7 +104,7 @@ const CHAPTERS = [
 <li>Aux bords du domaine (ex. −5 et 5) : on regarde si la courbe est définie en ce point (en général oui → fermé).</li>
 <li>Plusieurs morceaux → on les relie par <b>∪</b>.</li>
 </ul>
-<div class="box warn">⚠️ Pièges : 1) les solutions sont des <b>x</b> (abscisses), jamais des y ! 2) Équation → <b>S = {…}</b> avec des accolades. Inéquation → <b>intervalles</b>. 3) Pas de point d'intersection → <b>S = ∅</b>.</div>`,
+<div class="box warn">Pièges : 1) les solutions sont des <b>x</b> (abscisses), jamais des y ! 2) Équation → <b>S = {…}</b> avec des accolades. Inéquation → <b>intervalles</b>. 3) Pas de point d'intersection → <b>S = ∅</b>.</div>`,
     cards: [
       ['Solutions de f(x) = k ?', "Abscisses des points d'intersection de 𝒞f et de la droite y = k."],
       ['Solutions de f(x) = g(x) ?', "Abscisses des points d'intersection de 𝒞f et 𝒞g."],
@@ -139,7 +139,7 @@ const CHAPTERS = [
 <tr><td>]−∞ ; a]</td><td>x ≤ a</td></tr>
 <tr><td>]−∞ ; a[</td><td>x &lt; a</td></tr>
 </table>
-<div class="box warn">⚠️ Du côté de <b>+∞</b> ou <b>−∞</b>, le crochet est <b>toujours ouvert</b>. ℝ = ]−∞ ; +∞[.</div>
+<div class="box warn">Du côté de <b>+∞</b> ou <b>−∞</b>, le crochet est <b>toujours ouvert</b>. ℝ = ]−∞ ; +∞[.</div>
 <div class="box ex"><b>Éval précédente.</b> 2 ≤ x ≤ 7 → [2 ; 7] ; x ≥ −2 → [−2 ; +∞[ ; 9 &lt; x ≤ 11 → ]9 ; 11] ; x &lt; 9 → ]−∞ ; 9[.<br>Et [−8 ; −5] ⇔ −8 ≤ x ≤ −5 (le plus petit à gauche !).</div>
 
 <h3>2. Intersection ∩ et union ∪</h3>
@@ -216,7 +216,7 @@ const CHAPTERS = [
 <tr><td>−3,4</td><td>−3,4</td><td>𝔻</td></tr>
 <tr><td>0</td><td>0</td><td>ℕ</td></tr>
 </table>
-<div class="box warn">⚠️ Si un nombre est dans ℕ, il est aussi dans ℤ, 𝔻, ℚ et ℝ (on met ∈ partout à droite). Ex : 3 ∈ ℕ donc 3 ∈ 𝔻 aussi !</div>`,
+<div class="box warn">Si un nombre est dans ℕ, il est aussi dans ℤ, 𝔻, ℚ et ℝ (on met ∈ partout à droite). Ex : 3 ∈ ℕ donc 3 ∈ 𝔻 aussi !</div>`,
     cards: [
       ['Ordre des inclusions ?', 'ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ'],
       ['Forme d\'un nombre décimal ?', 'a / 10ⁿ avec a ∈ ℤ et n ∈ ℕ.'],
@@ -247,7 +247,7 @@ const CHAPTERS = [
 <h3>3. Nombres premiers</h3>
 <div class="box def">Un <b>nombre premier</b> est un entier naturel qui a <b>exactement deux diviseurs distincts</b> : 1 et lui-même.</div>
 <ul>
-<li>⚠️ <b>1 n'est pas premier</b> (un seul diviseur).</li>
+<li><b>1 n'est pas premier</b> (un seul diviseur).</li>
 <li><b>2</b> est le <b>seul nombre premier pair</b>.</li>
 <li>Premiers &lt; 50 : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.</li>
 <li>Tout entier ≥ 2 est premier ou <b>produit de nombres premiers</b> : 60 = 2² × 3 × 5.</li>

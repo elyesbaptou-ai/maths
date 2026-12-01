@@ -25,6 +25,39 @@ let stack = []; // écrans empilés (chapitre, quiz…)
 let subj = null; // matière ouverte (null = accueil Seconde C)
 const findChap = id => CHAPTERS.find(c => c.id === id) || SUBJ_CHAPTERS.find(c => c.id === id);
 
+// ---------- icônes (un seul jeu, en traits) ----------
+const ICONS = {
+  sigma: '<path d="M18 7V5H6l6 7-6 7h12v-2"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5.4 9.4A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.6L14 9V3"/><path d="M7.5 15h9"/>',
+  chart: '<path d="M4 20V11M10 20V5M16 20v-6M3 20h18"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  leaf: '<path d="M5 20c0-9 5-14.5 15-15.5C19 14 13.5 19.5 5 20z"/><path d="M5 20l8-8"/>',
+  scale: '<path d="M12 4v16M8 20h8M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/>',
+  lang: '<path d="M4 5h8M8 3v2M6 5c0 4 2 7 6 9M10 5c-1 4-3 7-6 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/>',
+  clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+  fn: '<path d="M3 3v18h18"/><path d="M6 16c3 0 4-9 7-9s3 6 6 6"/>',
+  line: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  ruler: '<path d="M3 16L16 3l5 5L8 21z"/><path d="M7.5 11.5l2 2M10.5 8.5l2 2M13.5 5.5l2 2"/>',
+  hash: '<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',
+  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+  check: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  peak: '<path d="M3 20l6-10 4 6 2-3 6 7z"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+  redo: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  inbox: '<path d="M3 13h5l1 3h6l1-3h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/>',
+  flame: '<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-3 2-4 2.5-6 1 1 1.5 2 2.5 2 0-2-1-4 0-6z"/>',
+  play: '<path d="M7 4l12 8-12 8z"/>',
+  ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  ko: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+};
+const icon = n => `<svg class="icn" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+
 function h(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
 
 // ---------- navigation ----------
@@ -75,9 +108,9 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const subjOn = s => s.special || (s.chapters && s.chapters.length);
 function SubjectsHome() {
   const el = h(`<div class="page">
-    <header class="hero"><div class="hello">Mes révisions</div><h1>Seconde C</h1><p class="herop">Choisis une matière : fiches de cours, cartes mémo et QCM.</p></header>
-    <section><div class="subjgrid">${SUBJECTS.map(s => `<button class="subj${subjOn(s) ? '' : ' off'}" data-s="${s.id}" style="--c:${s.color}"><span class="si">${s.icon}</span><b>${s.name}</b><small>${s.special ? 'Fonctions, calcul, éval blanche…' : subjOn(s) ? s.chapters.length + ' chapitres' : "Pas disponible pour l'instant"}</small></button>`).join('')}</div></section>
-    <section><h2>Ton avis 💬</h2><div class="fbk" id="fbk"></div></section>
+    <header class="hero"><h1>Seconde C</h1><p class="herop">${SUBJECTS.filter(subjOn).length} matières · ${SUBJ_CHAPTERS.length + CHAPTERS.length} chapitres · fiches de cours, cartes mémo et QCM corrigés.</p></header>
+    <section><div class="subjgrid">${SUBJECTS.map(s => `<button class="subj${subjOn(s) ? '' : ' off'}" data-s="${s.id}"><span class="ic" style="--c:${s.color}">${icon(s.icon)}</span><b>${s.name}</b><small>${s.special ? `${CHAPTERS.length} chapitres · exercices` : subjOn(s) ? s.chapters.length + ' chapitres' : "Pas disponible pour l'instant"}</small></button>`).join('')}</div></section>
+    <section><h2>Une remarque sur le site ?</h2><div class="fbk" id="fbk"></div></section>
   </div>`);
   el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => openSubject(b.dataset.s));
   FeedbackForm(el.querySelector('#fbk'));
@@ -110,7 +143,7 @@ function FeedbackForm(box) {
       try {
         await sendFeedback(name, msg);
         try { localStorage.setItem(FB_KEY, String(Date.now())); } catch {}
-        box.innerHTML = `<p class="fok">✓ Merci ${esc(name)}, ton message a bien été envoyé !</p><button class="btn ghost full" id="fbagain">Envoyer un autre message</button>`;
+        box.innerHTML = `<p class="fok">Merci ${esc(name)}, ton message a bien été envoyé !</p><button class="btn ghost full" id="fbagain">Envoyer un autre message</button>`;
         box.querySelector('#fbagain').onclick = stepMsg;
       } catch (e) {
         send.disabled = false; send.textContent = 'Envoyer';
@@ -135,15 +168,15 @@ function SubjectPage(id) {
   const s = SUBJECTS.find(x => x.id === id);
   if (!subjOn(s)) {
     const el = h(`<div class="page sub"><div class="topbar"><button class="back">‹ Matières</button><span>${s.name}</span><span></span></div>
-      <header class="chhead"><span class="ic xl" style="background:${s.color}">${s.icon}</span><h1>${s.name}</h1></header>
-      <div class="empty"><div>📭</div><b>Aucun cours pour l'instant</b><p class="muted">Les cours arrivent bientôt.</p></div></div>`);
+      <header class="chhead"><span class="ic xl" style="--c:${s.color}">${icon(s.icon)}</span><h1>${s.name}</h1></header>
+      <div class="empty">${icon('inbox')}<b>Aucun cours pour l'instant</b><p class="muted">Les cours arrivent bientôt.</p></div></div>`);
     el.querySelector('.back').onclick = goSubjects;
     return el;
   }
   const el = h(`<div class="page sub"><div class="topbar"><button class="back">‹ Matières</button><span>${s.name}</span><span></span></div>
-    <header class="chhead"><span class="ic xl" style="background:${s.color}">${s.icon}</span><h1>${s.name}</h1></header>
-    <div class="list big">${s.chapters.map(c => { const st = chapStat(c.id); return `<button class="item" data-c="${c.id}"><span class="ic" style="background:${c.color}">${c.icon}</span><span class="grow"><b>${c.short}</b><small class="muted">${c.title}</small><div class="bar"><i style="width:${pct(st.c, st.a)}%;background:${c.color}"></i></div></span><span class="chev">›</span></button>`; }).join('')}</div>
-    <section><button class="btn full" id="all" style="background:${s.color}">QCM sur toute la matière · 15 questions</button></section>
+    <header class="chhead"><span class="ic xl" style="--c:${s.color}">${icon(s.icon)}</span><h1>${s.name}</h1></header>
+    <div class="list big">${s.chapters.map(c => { const st = chapStat(c.id); return `<button class="item" data-c="${c.id}"><span class="ic" style="--c:${c.color}">${c.icon}</span><span class="grow"><b>${c.short}</b><small class="muted">${c.title}</small><div class="bar"><i style="width:${pct(st.c, st.a)}%;background:${c.color}"></i></div></span><span class="chev">›</span></button>`; }).join('')}</div>
+    <section><button class="btn full" id="all">QCM sur toute la matière · 15 questions</button></section>
   </div>`);
   el.querySelector('.back').onclick = goSubjects;
   el.querySelector('#all').onclick = () => startQuiz('subj:' + s.id);
@@ -167,7 +200,7 @@ function Home() {
     <header class="hero">
       <button class="backlink" id="toSubj">‹ Matières</button>
       <div class="row between"><div><div class="hello">Maths 2nde</div><h1>Révise ton éval</h1></div>
-      <div class="flame" title="Série de jours">🔥 ${st}</div></div>
+      <div class="flame" title="Jours de révision d'affilée">${icon('flame')}${st} j</div></div>
       <div class="evalcard">
         <div class="eyebrow">Évaluation ${evalTxt}</div>
         <ul class="checklist">
@@ -183,19 +216,19 @@ function Home() {
     <section>
       <div class="stats3">
         <div><b>${S.xp}</b><span>XP</span></div>
-        <div><b>${pct(S.correct, S.answered)}%</b><span>réussite</span></div>
+        <div><b>${pct(S.correct, S.answered)} %</b><span>réussite sur ${S.answered} rép.</span></div>
         <div><b>${S.bestEval === null ? '—' : S.bestEval + '/20'}</b><span>meilleure éval</span></div>
       </div>
     </section>
-    <section><h2>Priorité : les fonctions ⭐</h2>
+    <section><h2>Priorité de l'éval : les fonctions</h2>
       <div class="grid2">
         ${modeCard('graph')}${modeCard('image')}
       </div>
     </section>
     <section><h2>Progression par chapitre</h2>
-      <div class="list">${CHAPTERS.map(c => { const s = chapStat(c.id); return `<button class="item" data-c="${c.id}"><span class="ic" style="background:${c.color}">${c.icon}</span><span class="grow"><b>${c.short}</b>${c.priority ? ' <em class="tag">priorité</em>' : ''}<div class="bar"><i style="width:${pct(s.c, s.a)}%;background:${c.color}"></i></div></span><span class="muted">${s.a ? pct(s.c, s.a) + '%' : 'à faire'}</span></button>`; }).join('')}</div>
+      <div class="list">${CHAPTERS.map(c => { const s = chapStat(c.id); return `<button class="item" data-c="${c.id}"><span class="ic" style="--c:${c.color}">${c.icon}</span><span class="grow"><b>${c.short}</b>${c.priority ? ' <em class="tag">priorité</em>' : ''}<div class="bar"><i style="width:${pct(s.c, s.a)}%;background:${c.color}"></i></div></span><span class="muted">${s.a ? pct(s.c, s.a) + '%' : 'à faire'}</span></button>`; }).join('')}</div>
     </section>
-    <section><button class="btn ghost full" id="express">⚡ Révision express (10 questions)</button></section>
+    <section><button class="btn ghost full" id="express">${icon('timer')}Révision express · 10 questions</button></section>
   </div>`);
   el.querySelector('#toSubj').onclick = goSubjects;
   el.querySelector('#goEval').onclick = () => startQuiz('eval');
@@ -206,13 +239,13 @@ function Home() {
 }
 function modeCard(id) {
   const m = MODES[id];
-  return `<button class="mode" data-m="${id}" style="--c:${m.color}"><span class="mi">${m.icon}</span><b>${m.name}</b><small>${m.desc}</small></button>`;
+  return `<button class="mode" data-m="${id}" style="--c:${m.color}"><span class="mi">${icon(m.icon)}</span><b>${m.name}</b><small>${m.desc}</small></button>`;
 }
 
 // ---------- cours ----------
 function Cours() {
   const el = h(`<div class="page"><header class="plain"><h1>Cours</h1><p class="muted">Fiches, cartes mémo et vidéos d'Yvan Monka</p></header>
-    <div class="list big">${CHAPTERS.map((c, i) => `<button class="item" data-c="${c.id}"><span class="ic" style="background:${c.color}">${c.icon}</span><span class="grow"><small class="muted">Chapitre ${i + 1}</small><b>${c.title}</b>${c.priority ? '<em class="tag">priorité éval</em>' : ''}</span><span class="chev">›</span></button>`).join('')}</div></div>`);
+    <div class="list big">${CHAPTERS.map((c, i) => `<button class="item" data-c="${c.id}"><span class="ic" style="--c:${c.color}">${c.icon}</span><span class="grow"><small class="muted">Chapitre ${i + 1}</small><b>${c.title}</b>${c.priority ? '<em class="tag">priorité éval</em>' : ''}</span><span class="chev">›</span></button>`).join('')}</div></div>`);
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => push(() => Chapter(b.dataset.c)));
   return el;
 }
@@ -223,10 +256,10 @@ function Chapter(id) {
   if (!segs.some(x => x[0] === chapTab)) chapTab = 'fiche';
   const el = h(`<div class="page sub">
     <div class="topbar" style="--c:${c.color}"><button class="back">‹ Retour</button><span>${c.short}</span><span></span></div>
-    <header class="chhead" style="--c:${c.color}"><span class="ic xl" style="background:${c.color}">${c.icon}</span><h1>${c.title}</h1></header>
+    <header class="chhead" style="--c:${c.color}"><span class="ic xl" style="--c:${c.color}">${c.icon}</span><h1>${c.title}</h1></header>
     <div class="seg">${segs.map(([k, l]) => `<button data-k="${k}" class="${chapTab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div id="cbody"></div>
-    <div class="sticky"><button class="btn full" id="train" style="background:${c.color}">${c.subj ? 'QCM sur ce chapitre' : "S'entraîner sur ce chapitre"}</button></div>
+    <div class="sticky"><button class="btn full" id="train">${c.subj ? 'QCM sur ce chapitre' : "S'entraîner sur ce chapitre"}</button></div>
   </div>`);
   el.querySelector('.back').onclick = () => pop();
   el.querySelector('#train').onclick = () => startQuiz(null, id);
@@ -236,7 +269,7 @@ function Chapter(id) {
     body.innerHTML = `<article class="course">${c.html}</article>`;
     body.querySelectorAll('.demo-graph').forEach(d => d.innerHTML = demoGraph(d.dataset.demo));
   } else if (chapTab === 'cartes') body.appendChild(Cards(c));
-  else body.innerHTML = `<div class="videos">${c.videos.map(v => `<a class="video" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""><span><b>${v.t}</b><small>Yvan Monka · ${v.d}</small></span></a>`).join('')}</div>`;
+  else body.innerHTML = `<div class="videos">${c.videos.map(v => `<a class="video" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""><span><b>${v.t}</b><small>${v.by || 'Yvan Monka'} · ${v.d}</small></span></a>`).join('')}</div>`;
   return el;
 }
 function demoGraph(k) {
@@ -251,7 +284,7 @@ function Cards(c) {
   const deck = shuffle(c.cards);
   const el = h(`<div class="cards"><div class="cardwrap"><div class="flip"><div class="face front"></div><div class="face back"></div></div></div>
     <p class="muted center" id="cnt"></p>
-    <div class="row gap"><button class="btn ghost grow" id="again">À revoir</button><button class="btn grow" id="know" style="background:${c.color}">Je savais ✓</button></div></div>`);
+    <div class="row gap"><button class="btn ghost grow" id="again">À revoir</button><button class="btn grow" id="know">Je savais</button></div></div>`);
   const flip = el.querySelector('.flip');
   const show = () => {
     const [q, a] = deck[i];
@@ -271,18 +304,18 @@ function Cards(c) {
 // ---------- entraînement ----------
 function Train() {
   const el = h(`<div class="page"><header class="plain"><h1>S'entraîner</h1><p class="muted">Exercices générés au hasard : jamais les mêmes !</p></header>
-    <button class="mode wide" data-m="eval" style="--c:${MODES.eval.color}"><span class="mi">📝</span><span><b>Éval blanche (comme demain)</b><small>${MODES.eval.desc} · noté sur 20</small></span></button>
-    <button class="mode wide" data-m="eval2" style="--c:${MODES.eval2.color}"><span class="mi">🧾</span><span><b>Éval blanche n°2</b><small>${MODES.eval2.desc} · noté sur 20</small></span></button>
-    <h2>Fonctions ⭐</h2>
-    <button class="mode wide" data-m="fonctions" style="--c:${MODES.fonctions.color}"><span class="mi">🔥</span><span><b>${MODES.fonctions.name}</b><small>${MODES.fonctions.desc}</small></span></button>
+    <button class="mode wide" data-m="eval"><span class="mi">${icon('clipboard')}</span><span><b>Éval blanche (comme demain)</b><small>${MODES.eval.desc} · noté sur 20</small></span></button>
+    <button class="mode wide" data-m="eval2"><span class="mi">${icon('clipboard')}</span><span><b>Éval blanche n°2</b><small>${MODES.eval2.desc} · noté sur 20</small></span></button>
+    <h2>Fonctions (priorité)</h2>
+    <button class="mode wide" data-m="fonctions"><span class="mi">${icon('fn')}</span><span><b>${MODES.fonctions.name}</b><small>${MODES.fonctions.desc}</small></span></button>
     <div class="grid2" style="margin-top:12px">${modeCard('graph')}${modeCard('image')}</div>
     <h2>Le reste du programme</h2><div class="grid2">${modeCard('intervalles')}${modeCard('nombres')}${modeCard('calcul')}${modeCard('qcm')}</div>
-    <h2>Pour aller plus loin 🧠</h2>
-    <button class="mode wide" data-m="evalhard" style="--c:${MODES.evalhard.color}"><span class="mi">🏆</span><span><b>${MODES.evalhard.name}</b><small>${MODES.evalhard.desc} · noté sur 20</small></span></button>
-    <button class="mode wide" data-m="hard" style="--c:${MODES.hard.color};margin-top:12px"><span class="mi">🧠</span><span><b>${MODES.hard.name}</b><small>${MODES.hard.desc}</small></span></button>
+    <h2>Pour aller plus loin</h2>
+    <button class="mode wide" data-m="evalhard"><span class="mi">${icon('award')}</span><span><b>${MODES.evalhard.name}</b><small>${MODES.evalhard.desc} · noté sur 20</small></span></button>
+    <button class="mode wide" data-m="hard"><span class="mi">${icon('peak')}</span><span><b>${MODES.hard.name}</b><small>${MODES.hard.desc}</small></span></button>
     <h2>Tout mélangé</h2>
     <div class="grid2">${modeCard('marathon')}${modeCard('express')}</div>
-    <div class="grid2" style="margin-top:12px"><button class="mode" id="mist" style="--c:#d63031"><span class="mi">🔁</span><b>Mes erreurs</b><small>${S.mistakes.length} question${S.mistakes.length > 1 ? 's' : ''} à revoir</small></button></div>
+    <div class="grid2" style="margin-top:12px"><button class="mode" id="mist"><span class="mi">${icon('redo')}</span><b>Mes erreurs</b><small>${S.mistakes.length} question${S.mistakes.length > 1 ? 's' : ''} à revoir</small></button></div>
     <div class="tip"><b>Astuce saisie</b> : pour un ensemble de solutions, sépare par « ; » (ex : −2 ; 3). Pour un intervalle, utilise les touches [ ] ; ∞ ∪ sous la zone de réponse.</div>
   </div>`);
   el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => startQuiz(b.dataset.m));
@@ -298,7 +331,7 @@ function startQuiz(mode, chap, replace) {
   else if (sub) qs = subjSession(sub.chapters, 15);
   else if (chap && findChap(chap).subj) qs = subjSession([findChap(chap)], 10);
   else qs = buildSession(mode, chap);
-  if (!qs.length) { alert("Bravo, tu n'as plus aucune erreur à revoir ! 🎉"); if (replace) popTo(stack.length - 1); return; }
+  if (!qs.length) { alert("Bravo, tu n'as plus aucune erreur à revoir."); if (replace) popTo(stack.length - 1); return; }
   const title = chap ? findChap(chap).short : mode === 'mistakes' ? 'Mes erreurs' : sub ? sub.name : MODES[mode].name;
   const run = { mode, chap, qs, i: 0, score: 0, results: [], title };
   quizDirty = false;
@@ -307,12 +340,12 @@ function startQuiz(mode, chap, replace) {
 function Quiz(run) {
   const q = run.qs[run.i];
   const el = h(`<div class="page quiz">
-    <div class="qtop"><button class="x" aria-label="Quitter">✕</button><div class="bar grow"><i style="width:${100 * run.i / run.qs.length}%"></i></div><span class="muted">${run.i + 1}/${run.qs.length}</span></div>
+    <div class="qtop"><button class="x" aria-label="Quitter la série">${icon('x')}</button><div class="bar grow"><i style="width:${100 * run.i / run.qs.length}%"></i></div><span class="muted">${run.i + 1}/${run.qs.length}</span></div>
     <div class="qcard">
-      <div class="qtag${q.hard ? ' hard' : ''}">${q.hard ? '🧠 ' : ''}${q.title}</div>
+      <div class="qtag${q.hard ? ' hard' : ''}">${q.hard ? 'Difficile · ' : ''}${q.title}</div>
       <div class="qprompt">${q.prompt}</div>
       ${q.graph ? `<div class="gwrap">${q.graph}</div>` : ''}
-      ${q.method ? `<details class="method"><summary>💡 Méthode : comment faire ?</summary>${q.method}</details>` : ''}
+      ${q.method ? `<details class="method"><summary>Méthode : comment faire ?</summary>${q.method}</details>` : ''}
       <div id="ans"></div>
     </div>
     <div id="fb"></div>
@@ -334,13 +367,13 @@ function Quiz(run) {
     markToday(); save();
     const fb = el.querySelector('#fb');
     fb.innerHTML = `<div class="feedback ${ok ? 'ok' : 'ko'}">
-      <div class="fbh">${ok ? '✓ Bravo !' : '✗ Pas tout à fait'}</div>
+      <div class="fbh">${ok ? icon('ok') + 'Bonne réponse' : icon('ko') + 'Pas tout à fait'}</div>
       ${ok ? '' : `<div class="fbans">Bonne réponse : <b>${q.answerText}</b></div>`}
-      ${!ok && diag ? `<div class="diag">🔎 <b>Ton erreur :</b> ${diag}</div>` : ''}
-      <div class="fbt">📖 Correction détaillée</div>
+      ${!ok && diag ? `<div class="diag"><b>Ton erreur :</b> ${diag}</div>` : ''}
+      <div class="fbt">Correction détaillée</div>
       <div class="fbx">${q.explain}</div>
       ${q.explainGraph ? `<div class="gwrap">${q.explainGraph}</div>` : ''}
-      ${!ok && q.method ? `<details class="method" open><summary>💡 La méthode à retenir</summary>${q.method}</details>` : ''}
+      ${!ok && q.method ? `<details class="method" open><summary>La méthode à retenir</summary>${q.method}</details>` : ''}
       <button class="btn full" id="next">${run.i + 1 < run.qs.length ? 'Continuer' : 'Voir mon résultat'}</button></div>`;
     fb.querySelector('#next').onclick = () => {
       run.i++;
@@ -370,7 +403,7 @@ function Quiz(run) {
     const inp = ans.querySelector('#inp'), rb = ans.querySelector('#rb');
     const showRead = () => {
       const r = readBack(q, inp.value);
-      rb.innerHTML = r === '' ? '' : r === null ? '⚠️ Écriture non reconnue — utilise les touches ci-dessous' : 'Je lis : <b>' + r + '</b>';
+      rb.innerHTML = r === '' ? '' : r === null ? 'Écriture non reconnue — utilise les touches ci-dessous' : 'Je lis : <b>' + r + '</b>';
       rb.className = 'readback' + (r === null ? ' warn' : '');
     };
     inp.oninput = showRead;
@@ -400,13 +433,13 @@ function Quiz(run) {
 function Result(run) {
   const n = run.qs.length, sc = run.score, note = Math.round(20 * sc / n * 2) / 2;
   if (['eval', 'eval2', 'evalhard'].includes(run.mode)) { S.bestEval = Math.max(S.bestEval ?? 0, note); S.evals.push({ d: todayStr(), note }); save(); }
-  const msg = note >= 16 ? 'Excellent, tu es prêt(e) ! 🎉' : note >= 12 ? 'Bien joué ! Revois tes erreurs 💪' : note >= 8 ? "C'est en progrès, refais une série !" : 'Relis les fiches puis réessaie 📚';
+  const msg = note >= 16 ? 'Excellent, tu es prêt(e).' : note >= 12 ? 'Bien joué. Revois tes erreurs.' : note >= 8 ? "C'est en progrès, refais une série." : 'Relis les fiches puis réessaie.';
   const wrong = run.results.filter(r => !r.ok);
   const el = h(`<div class="page result">
     <div class="ring" style="--p:${100 * sc / n}"><div><b>${['eval', 'eval2', 'evalhard'].includes(run.mode) ? num(note) + '/20' : sc + '/' + n}</b><small>${run.title}</small></div></div>
     <h1 class="center">${msg}</h1>
     <p class="center muted">+${sc * 10} XP · ${pct(sc, n)}% de bonnes réponses</p>
-    ${wrong.length ? `<h2>À revoir (${wrong.length})</h2><div class="review">${wrong.map(r => `<details><summary>${r.q.title}</summary><div class="qprompt">${r.q.prompt}</div><p>Ta réponse : <s>${r.given}</s><br>Bonne réponse : <b>${r.q.answerText}</b></p>${r.diag ? `<div class="diag">🔎 ${r.diag}</div>` : ''}<div class="fbx">${r.q.explain}</div>${r.q.method ? `<details class="method"><summary>💡 La méthode à retenir</summary>${r.q.method}</details>` : ''}${r.q.explainGraph ? `<div class="gwrap">${r.q.explainGraph}</div>` : ''}</details>`).join('')}</div>` : '<p class="center">Aucune erreur, parfait ! ✨</p>'}
+    ${wrong.length ? `<h2>À revoir (${wrong.length})</h2><div class="review">${wrong.map(r => `<details><summary>${r.q.title}</summary><div class="qprompt">${r.q.prompt}</div><p>Ta réponse : <s>${r.given}</s><br>Bonne réponse : <b>${r.q.answerText}</b></p>${r.diag ? `<div class="diag">${r.diag}</div>` : ''}<div class="fbx">${r.q.explain}</div>${r.q.method ? `<details class="method"><summary>La méthode à retenir</summary>${r.q.method}</details>` : ''}${r.q.explainGraph ? `<div class="gwrap">${r.q.explainGraph}</div>` : ''}</details>`).join('')}</div>` : '<p class="center">Aucune erreur, parfait.</p>'}
     <div class="row gap"><button class="btn ghost grow" id="home">Accueil</button><button class="btn grow" id="again">Recommencer</button></div>
   </div>`);
   el.querySelector('#home').onclick = () => { tab = 'home'; popTo(0); };
@@ -419,13 +452,13 @@ function Profil() {
   const known = Object.entries(S.cards).filter(([k, v]) => v && CHAPTERS.some(c => k.startsWith(c.id + ':'))).length, total = CHAPTERS.reduce((s, c) => s + c.cards.length, 0);
   const el = h(`<div class="page"><header class="plain"><h1>Profil</h1></header>
     <div class="profile"><div class="avatar">∑</div><div><b>Niveau ${level()}</b><div class="bar"><i style="width:${(S.xp % 200) / 2}%"></i></div><small class="muted">${S.xp} XP · ${200 - S.xp % 200} XP avant le niveau ${level() + 1}</small></div></div>
-    <div class="stats3"><div><b>🔥 ${streak()}</b><span>jours de suite</span></div><div><b>${S.answered}</b><span>questions</span></div><div><b>${known}/${total}</b><span>cartes sues</span></div></div>
+    <div class="stats3"><div><b>${streak()}</b><span>jours de suite</span></div><div><b>${S.answered}</b><span>questions</span></div><div><b>${known}/${total}</b><span>cartes sues</span></div></div>
     <h2>Réussite par chapitre</h2>
-    <div class="list">${CHAPTERS.map(c => { const s = chapStat(c.id); return `<div class="item"><span class="ic" style="background:${c.color}">${c.icon}</span><span class="grow"><b>${c.short}</b><div class="bar"><i style="width:${pct(s.c, s.a)}%;background:${c.color}"></i></div></span><span class="muted">${s.c}/${s.a}</span></div>`; }).join('')}</div>
+    <div class="list">${CHAPTERS.map(c => { const s = chapStat(c.id); return `<div class="item"><span class="ic" style="--c:${c.color}">${c.icon}</span><span class="grow"><b>${c.short}</b><div class="bar"><i style="width:${pct(s.c, s.a)}%;background:${c.color}"></i></div></span><span class="muted">${s.c}/${s.a}</span></div>`; }).join('')}</div>
     <h2>Éval blanches</h2>
     <div class="list">${S.evals.length ? S.evals.slice(-6).reverse().map(e => `<div class="item"><span class="grow">${e.d.split('-').reverse().join('/')}</span><b>${num(e.note)}/20</b></div>`).join('') : '<p class="muted">Pas encore d\'éval blanche.</p>'}</div>
     <h2>Badges</h2>
-    <div class="badges">${badges().map(b => `<div class="badge ${b.ok ? 'on' : ''}"><span>${b.i}</span><small>${b.t}</small></div>`).join('')}</div>
+    <div class="badges">${badges().map(b => `<div class="badge ${b.ok ? 'on' : ''}"><span>${icon(b.i)}</span><small>${b.t}</small></div>`).join('')}</div>
     <button class="btn ghost full danger" id="reset">Réinitialiser ma progression</button>
   </div>`);
   el.querySelector('#reset').onclick = () => { if (confirm('Tout effacer ?')) { S = fresh(); save(); render(); } };
@@ -434,12 +467,12 @@ function Profil() {
 function badges() {
   const g = chapStat('graph'), f = chapStat('fonctions');
   return [
-    { i: '🚀', t: 'Première série', ok: S.answered >= 1 },
-    { i: '📈', t: '10 exos graphiques', ok: g.c >= 10 },
-    { i: '🎯', t: '10 images/antéc.', ok: f.c >= 10 },
-    { i: '📝', t: 'Éval ≥ 10/20', ok: (S.bestEval ?? 0) >= 10 },
-    { i: '🏆', t: 'Éval ≥ 16/20', ok: (S.bestEval ?? 0) >= 16 },
-    { i: '💯', t: '100 questions', ok: S.answered >= 100 },
+    { i: 'play', t: 'Première série', ok: S.answered >= 1 },
+    { i: 'line', t: '10 exos graphiques', ok: g.c >= 10 },
+    { i: 'target', t: '10 images/antéc.', ok: f.c >= 10 },
+    { i: 'clipboard', t: 'Éval ≥ 10/20', ok: (S.bestEval ?? 0) >= 10 },
+    { i: 'award', t: 'Éval ≥ 16/20', ok: (S.bestEval ?? 0) >= 16 },
+    { i: 'ok', t: '100 questions', ok: S.answered >= 100 },
   ];
 }
 
