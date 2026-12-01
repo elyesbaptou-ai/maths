@@ -279,3 +279,27 @@ button, a, input, summary { touch-action: manipulation; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 .page > section { margin-top: 14px; }
+
+/* graphiques (SES) : bleu = demande, orange = offre ; couleurs validées clair/sombre */
+:root { --cd: #2B59D9; --co: #C76A12; --bc: #2F7D4F; }
+@media (prefers-color-scheme: dark) { :root { --cd: #5F80E8; --co: #C87A2A; --bc: #4FA273; } }
+.chart { margin: 14px 0; padding: 10px 8px 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart figcaption { font-size: 13px; color: var(--muted); line-height: 1.4; padding: 6px 4px 0; text-wrap: balance; }
+.chart figcaption span { display: block; font-size: 12px; opacity: .85; }
+.sd-axis { stroke: var(--axis); stroke-width: 1.4; }
+.sd-axhead { fill: var(--axis); }
+.sd-d { stroke: var(--cd); stroke-width: 2.5; stroke-linecap: round; }
+.sd-o { stroke: var(--co); stroke-width: 2.5; stroke-linecap: round; }
+.sd-d.dash, .sd-o.dash { stroke-dasharray: 6 5; }
+.sd-lab { font-size: 11.5px; font-weight: 650; fill: var(--text); }
+.sd-guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.sd-gap { stroke: var(--text); stroke-width: 4; stroke-linecap: round; opacity: .55; }
+.sd-pt { fill: var(--text); stroke: var(--card); stroke-width: 2; }
+.sd-ax { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.sd-note { font-size: 10.5px; fill: var(--text); }
+.sd-arrow { stroke: var(--text); stroke-width: 1.6; }
+.sd-head { fill: var(--text); }
+.bc-bar { fill: var(--bc); }
+.bc-l { font-size: 11.5px; fill: var(--text); }
+.bc-v { font-size: 11.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
