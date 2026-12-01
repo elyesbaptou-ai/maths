@@ -306,3 +306,7 @@ button, a, input, summary { touch-action: manipulation; }
 .item.agenda { align-items: center; }
 .item .when { display: block; font-size: 12px; font-weight: 650; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
 .btn.sm { padding: 8px 12px; min-height: 36px; font-size: 14px; border-radius: 10px; flex: none; }
+.foot { margin-top: 28px; text-align: center; }
+.foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; text-decoration: none; padding: 10px 14px; border-radius: 10px; }
+.foot a:active { background: var(--sunk); }
+.foot .icn { width: 16px; height: 16px; }
