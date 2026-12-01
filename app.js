@@ -106,13 +106,41 @@ const WEBHOOK = 'https://discord.com/api/webhooks/1577371258251911399/ahVFssaB8a
 const FB_KEY = 'secondec_fb_last', FB_WAIT = 60e3;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const subjOn = s => s.special || (s.chapters && s.chapters.length);
+
+// ---------- agenda (évals, devoirs) : agenda.json, rempli depuis admin.html ----------
+let AGENDA = [];
+function loadAgenda() {
+  fetch('agenda.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(a => {
+    AGENDA = Array.isArray(a) ? a : [];
+    if (!subj && !stack.length) render();
+  }).catch(() => {});
+}
+const subjOfChap = id => CHAPTERS.some(c => c.id === id) ? 'maths' : (SUBJ_CHAPTERS.find(c => c.id === id) || {}).subj;
+function whenLabel(d) {
+  const day = new Date(d + 'T12:00:00'), diff = Math.round((day - new Date(todayStr() + 'T12:00:00')) / 864e5);
+  if (diff === 0) return "aujourd'hui";
+  if (diff === 1) return 'demain';
+  const s = day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  return diff <= 7 ? `${s} · dans ${diff} jours` : s;
+}
+function AgendaSection() {
+  const up = AGENDA.filter(x => x.date >= todayStr()).sort((a, b) => a.date.localeCompare(b.date));
+  if (!up.length) return '';
+  return `<section><h2>À venir</h2><div class="list">${up.map(x => {
+    const s = SUBJECTS.find(v => v.id === x.subj) || {}, c = x.chap && findChap(x.chap);
+    return `<div class="item agenda"><span class="ic" style="--c:${s.color || 'var(--accent)'}">${icon(s.icon || 'clipboard')}</span><span class="grow"><small class="when">${esc(x.type || '')} · ${whenLabel(x.date)}</small><b>${esc(s.name || '')}${x.title ? ' · ' + esc(x.title) : ''}</b>${x.note ? `<small class="muted">${esc(x.note)}</small>` : ''}</span>${c ? `<button class="btn ghost sm" data-go="${esc(x.chap)}">Réviser</button>` : ''}</div>`;
+  }).join('')}</div></section>`;
+}
+
 function SubjectsHome() {
   const el = h(`<div class="page">
     <header class="hero"><h1>Seconde C</h1><p class="herop">${SUBJECTS.filter(subjOn).length} matières · ${SUBJ_CHAPTERS.length + CHAPTERS.length} chapitres · fiches de cours, cartes mémo et QCM corrigés.</p></header>
+    ${AgendaSection()}
     <section><div class="subjgrid">${SUBJECTS.map(s => `<button class="subj${subjOn(s) ? '' : ' off'}" data-s="${s.id}"><span class="ic" style="--c:${s.color}">${icon(s.icon)}</span><b>${s.name}</b><small>${s.special ? `${CHAPTERS.length} chapitres · exercices` : subjOn(s) ? s.chapters.length + ' chapitres' : "Pas disponible pour l'instant"}</small></button>`).join('')}</div></section>
     <section><h2>Une remarque sur le site ?</h2><div class="fbk" id="fbk"></div></section>
   </div>`);
   el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => openSubject(b.dataset.s));
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const id = b.dataset.go; openSubject(subjOfChap(id)); chapTab = 'fiche'; push(() => Chapter(id)); });
   FeedbackForm(el.querySelector('#fbk'));
   return el;
 }
@@ -477,4 +505,5 @@ function badges() {
 }
 
 render();
+loadAgenda();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
