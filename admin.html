@@ -28,6 +28,13 @@
   .ent .grow small { display: block; color: var(--muted); font-size: 13px; }
   .del { color: var(--bad); font-weight: 600; font-size: 14px; padding: 8px 10px; }
   [hidden] { display: none !important; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px; cursor: pointer; background: var(--card); min-height: 38px; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .grp { margin-top: 6px; }
+  .grp small { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; font-weight: 650; margin: 8px 0 6px; }
 </style>
 </head>
 <body>
@@ -60,8 +67,8 @@
         <div class="fld"><label for="type">Type</label><select class="fin" id="type"><option>DST</option><option>Évaluation</option><option>Devoir</option><option>Oral</option><option>Autre</option></select></div>
         <div class="fld"><label for="date">Date</label><input class="fin" id="date" type="date"></div>
       </div>
-      <div class="fld"><label for="subj">Matière</label><select class="fin" id="subj"></select></div>
-      <div class="fld"><label for="chap">Chapitre à réviser</label><select class="fin" id="chap"></select></div>
+      <div class="fld"><label>Matières <span class="muted" style="font-weight:400">(coche-en une ou plusieurs)</span></label><div class="chips" id="subjs"></div></div>
+      <div class="fld" id="chapwrap" hidden><label>Chapitres à réviser <span class="muted" style="font-weight:400">(facultatif)</span></label><div id="chaps"></div></div>
       <div class="fld"><label for="title">Intitulé</label><input class="fin" id="title" maxlength="80" placeholder="ex : chapitres 1 à 3, exercices p. 112"></div>
       <div class="fld"><label for="note">Note (facultatif)</label><input class="fin" id="note" maxlength="160" placeholder="ex : calculatrice autorisée"></div>
       <button class="btn full" id="add">Ajouter et publier</button>
@@ -93,14 +100,21 @@ const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/
 const b64enc = s => { const b = new TextEncoder().encode(s); let r = ''; for (const x of b) r += String.fromCharCode(x); return btoa(r); };
 const status = (el, msg, kind = '') => { el.textContent = msg; el.className = 'status ' + kind; };
 
-// listes déroulantes
+// cases à cocher : matières puis chapitres des matières cochées
 const allChaps = s => s.special ? CHAPTERS : (s.chapters || []);
-$('subj').innerHTML = SUBJECTS.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+const arr = v => [].concat(v || []).filter(Boolean);
+const chip = (name, value, label, checked) => `<label class="chip"><input type="checkbox" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${esc(label)}</span></label>`;
+const checked = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+$('subjs').innerHTML = SUBJECTS.map(s => chip('subj', s.id, s.name, false)).join('');
 function fillChaps() {
-  const s = SUBJECTS.find(v => v.id === $('subj').value);
-  $('chap').innerHTML = '<option value="">Aucun chapitre précis</option>' + allChaps(s).map(c => `<option value="${c.id}">${esc(c.short || c.title)}</option>`).join('');
+  const keep = new Set(checked('chap')), subs = checked('subj');
+  $('chapwrap').hidden = !subs.length;
+  $('chaps').innerHTML = subs.map(id => {
+    const s = SUBJECTS.find(v => v.id === id), list = allChaps(s);
+    return `<div class="grp"><small>${esc(s.name)}</small><div class="chips">${list.length ? list.map(c => chip('chap', c.id, c.short || c.title, keep.has(c.id))).join('') : '<span class="muted" style="font-size:14px">Pas encore de chapitres</span>'}</div></div>`;
+  }).join('');
 }
-$('subj').onchange = fillChaps; fillChaps();
+$('subjs').onchange = fillChaps;
 $('date').min = today(); $('date').value = today();
 
 async function connect(t, keep) {
@@ -140,12 +154,13 @@ function draw() {
   const t = today(), sorted = [...items].sort((a, b) => a.date.localeCompare(b.date));
   $('purge').hidden = !items.some(x => x.date < t);
   $('list').innerHTML = sorted.length ? sorted.map(x => {
-    const s = SUBJECTS.find(v => v.id === x.subj) || {}, c = x.chap && [...CHAPTERS, ...SUBJ_CHAPTERS].find(v => v.id === x.chap);
-    return `<div class="ent${x.date < t ? ' past' : ''}"><span class="grow"><b>${esc(x.type)} · ${esc(s.name || x.subj)}${x.title ? ' · ' + esc(x.title) : ''}</b><small>${new Date(x.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${c ? ' · révise : ' + esc(c.short || c.title) : ''}${x.note ? ' · ' + esc(x.note) : ''}${x.date < t ? ' · passé' : ''}</small></span><button class="del" data-id="${esc(x.id)}">Supprimer</button></div>`;
+    const names = arr(x.subj).map(id => (SUBJECTS.find(v => v.id === id) || { name: id }).name).join(' + ');
+    const chs = arr(x.chap).map(id => [...CHAPTERS, ...SUBJ_CHAPTERS].find(v => v.id === id)).filter(Boolean).map(c => c.short || c.title);
+    return `<div class="ent${x.date < t ? ' past' : ''}"><span class="grow"><b>${esc(x.type)} · ${esc(names)}${x.title ? ' · ' + esc(x.title) : ''}</b><small>${new Date(x.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${chs.length ? ' · révise : ' + esc(chs.join(', ')) : ''}${x.note ? ' · ' + esc(x.note) : ''}${x.date < t ? ' · passé' : ''}</small></span><button class="del" data-id="${esc(x.id)}">Supprimer</button></div>`;
   }).join('') : '<p class="muted">Rien pour l\'instant.</p>';
   $('list').querySelectorAll('[data-id]').forEach(b => b.onclick = async () => {
     const x = items.find(v => v.id === b.dataset.id);
-    try { await save(items.filter(v => v.id !== x.id), `Agenda : retire ${x.type} ${x.subj} du ${x.date}`); } catch (e) { alert(e.message); }
+    try { await save(items.filter(v => v.id !== x.id), `Agenda : retire ${x.type} ${arr(x.subj).join('+')} du ${x.date}`); } catch (e) { alert(e.message); }
   });
 }
 
@@ -154,12 +169,14 @@ $('tok').onkeydown = e => { if (e.key === 'Enter') $('connect').click(); };
 $('logout').onclick = () => { store.clear(); token = ''; $('panel').hidden = true; $('login').hidden = false; status($('lstat'), 'Déconnecté.'); };
 $('add').onclick = async () => {
   if (busy) return;
-  const x = { id: Date.now().toString(36), type: $('type').value, subj: $('subj').value, chap: $('chap').value || null, date: $('date').value, title: $('title').value.trim(), note: $('note').value.trim() };
+  const x = { id: Date.now().toString(36), type: $('type').value, subj: checked('subj'), chap: checked('chap'), date: $('date').value, title: $('title').value.trim(), note: $('note').value.trim() };
+  if (!x.subj.length) return status($('astat'), 'Coche au moins une matière.', 'err');
   if (!x.date) return status($('astat'), 'Choisis une date.', 'err');
   status($('astat'), 'Publication…');
   try {
-    await save([...items, x], `Agenda : ajoute ${x.type} ${x.subj} du ${x.date}`);
+    await save([...items, x], `Agenda : ajoute ${x.type} ${x.subj.join('+')} du ${x.date}`);
     $('title').value = ''; $('note').value = '';
+    document.querySelectorAll('#subjs input').forEach(i => { i.checked = false; }); fillChaps();
     status($('astat'), 'Publié. Le site sera à jour dans une minute environ.', 'ok');
   } catch (e) { status($('astat'), e.message, 'err'); }
 };

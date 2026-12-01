@@ -127,8 +127,10 @@ function AgendaSection() {
   const up = AGENDA.filter(x => x.date >= todayStr()).sort((a, b) => a.date.localeCompare(b.date));
   if (!up.length) return '';
   return `<section><h2>À venir</h2><div class="list">${up.map(x => {
-    const s = SUBJECTS.find(v => v.id === x.subj) || {}, c = x.chap && findChap(x.chap);
-    return `<div class="item agenda"><span class="ic" style="--c:${s.color || 'var(--accent)'}">${icon(s.icon || 'clipboard')}</span><span class="grow"><small class="when">${esc(x.type || '')} · ${whenLabel(x.date)}</small><b>${esc(s.name || '')}${x.title ? ' · ' + esc(x.title) : ''}</b>${x.note ? `<small class="muted">${esc(x.note)}</small>` : ''}</span>${c ? `<button class="btn ghost sm" data-go="${esc(x.chap)}">Réviser</button>` : ''}</div>`;
+    const subs = [].concat(x.subj || []).map(id => SUBJECTS.find(v => v.id === id)).filter(Boolean);
+    const chs = [].concat(x.chap || []).map(findChap).filter(Boolean);
+    const one = subs.length === 1 ? subs[0] : {};
+    return `<div class="item agenda"><span class="ic" style="--c:${one.color || 'var(--accent)'}">${icon(one.icon || 'clipboard')}</span><span class="grow"><small class="when">${esc(x.type || '')} · ${whenLabel(x.date)}</small><b>${esc(subs.map(s => s.name).join(' + '))}${x.title ? ' · ' + esc(x.title) : ''}</b>${x.note ? `<small class="muted">${esc(x.note)}</small>` : ''}${chs.length ? `<span class="revise">${chs.map(c => `<button class="chipbtn" data-go="${esc(c.id)}">Réviser : ${esc(c.short)}</button>`).join('')}</span>` : ''}</span></div>`;
   }).join('')}</div></section>`;
 }
 
