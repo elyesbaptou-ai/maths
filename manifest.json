@@ -1,13 +1,13 @@
 {
-  "name": "Maths 2nde — Révise ton éval",
-  "short_name": "Maths 2nde",
+  "name": "Seconde C — Révisions",
+  "short_name": "Seconde C",
   "lang": "fr",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "background_color": "#6C5CE7",
   "theme_color": "#6C5CE7",
-  "description": "Fonctions, résolution graphique, intervalles, nombres : cours, cartes mémo, vidéos et exercices.",
+  "description": "Toutes les matières de la Seconde C : fiches de cours, cartes mémo et QCM.",
   "orientation": "portrait",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },

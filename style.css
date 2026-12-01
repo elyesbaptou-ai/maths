@@ -212,3 +212,28 @@ button, a, input, summary { touch-action: manipulation; }
 .readback.warn { color: #d97706; }
 
 .qtag.hard { color: #8E44AD; background: rgba(142, 68, 173, .14); }
+
+/* Seconde C : matières */
+.herop { margin: 6px 0 0; opacity: .9; }
+.backlink { color: #fff; opacity: .9; font-weight: 600; padding: 0 0 8px; }
+.subjgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+@media (min-width: 520px) { .subjgrid { grid-template-columns: repeat(3, 1fr); } }
+.subj { background: var(--card); border-radius: var(--r); padding: 14px; text-align: left; display: flex; flex-direction: column; gap: 4px; border-top: 4px solid var(--c); min-height: 112px; transition: transform .1s; }
+.subj:active { transform: scale(.97); }
+.subj .si { font-size: 26px; line-height: 1.2; }
+.subj b { font-size: 16px; }
+.subj small { color: var(--muted); font-size: 13px; }
+.subj.off { opacity: .55; border-top-color: var(--line); }
+.subj.off small { font-weight: 600; }
+.fbk { background: var(--card); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.fl { font-weight: 600; line-height: 1.4; }
+.fin { font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; width: 100%; resize: vertical; }
+.fin:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.fmsg { margin: 0; color: var(--bad); font-size: 14px; min-height: 0; }
+.fmsg:empty { display: none; }
+.fok { margin: 0; color: var(--good); font-weight: 700; }
+.btn:disabled { opacity: .6; }
+.empty { background: var(--card); border-radius: var(--r); padding: 36px 20px; text-align: center; margin-top: 10px; }
+.empty div { font-size: 44px; }
+.empty b { display: block; font-size: 19px; margin: 8px 0 4px; }
+.item small.muted { display: block; font-size: 13px; line-height: 1.3; margin: 2px 0 4px; }
