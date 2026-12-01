@@ -1176,6 +1176,217 @@ ${B('warn', '<b>Pièges</b> : oublier les <b>:</b>, mauvaise indentation, oublie
   },
 ];
 
+// ================= SVT (d'après svtformysteries.wordpress.com, articles 2C 2026-2027) =================
+const SVT_CH = [
+  {
+    id: 'svt-microbiote', short: 'Microbiotes & santé', icon: 'Mi', color: '',
+    title: 'Chapitre 1 : microbiotes et santé',
+    html: `
+<h3>1. Définitions</h3>
+${B('def', '<b>Microbiote</b> : ensemble des micro-organismes (bactéries, archées, champignons/levures, protozoaires) et des virus qui vivent <b>sur et dans</b> le corps humain. On en connaît 7 en 2026 : intestinal (le plus important), buccal, cutané (peau), pulmonaire, génital (vaginal, utérin), mammaire, cérébral.<br><b>Dysbiose</b> : composition déséquilibrée, altérée du microbiote. Elle est <b>corrélée</b> à des maladies (diabète de type 2, obésité, maladies cardiovasculaires, neurodégénératives, dépression, certains cancers…).')}
+<h3>2. Un microbiote qui varie</h3>
+<ul><li><b>Selon l'endroit du corps</b> : chaque zone a ses espèces (<i>E. coli</i> dans l'intestin, <i>Staphylococcus</i> sur la peau). Sur la peau, les replis humides (aisselle) et les zones sèches (front) n'ont pas les mêmes bactéries : chaque espèce a sa <b>niche écologique</b> (humidité, température, pH…).</li>
+<li><b>Selon l'individu</b> : il est <b>unique</b>, comme une empreinte digitale. Sur environ 400 espèces par personne, seul ⅓ est commun d'une personne à l'autre ; il existe un socle de 15 à 20 espèces présentes chez tous.</li>
+<li><b>En nombre</b> : 420 g de bactéries dans le côlon × 9,2 × 10¹⁰ bactéries/g ≈ <b>38 × 10¹² bactéries</b>, du même ordre que nos 30 × 10¹² cellules humaines.</li>
+<li><b>Selon l'âge</b> : il se met en place à la <b>naissance</b>. Voie basse → bactéries vaginales de la mère (<i>Lactobacillus</i>) ; césarienne → bactéries de la peau (staphylocoques). Nourrisson : beaucoup de <i>Bifidobacterium</i> (lait) ; vers 3 ans, avec la diversification alimentaire, il ressemble à celui de l'adulte.</li>
+<li><b>Selon l'alimentation</b> : changer de régime (carné ↔ végétarien) modifie la diversité en <b>quelques jours</b>, de façon <b>réversible</b>. Les <b>antibiotiques</b> réduisent la diversité et peuvent provoquer une dysbiose.</li></ul>
+<h3>3. Les rôles du microbiote intestinal</h3>
+${B('ex', '<b>Nutrition (souris axéniques = sans microbes)</b> : une souris qui reçoit le microbiote d\'une personne obèse stocke plus de graisse (+10 %) que celle qui reçoit le microbiote d\'une personne mince, avec le <b>même régime</b>. Après coélevage, le microbiote « mince » remplace en partie l\'autre et la souris perd de la graisse. → Le microbiote <b>cause</b> une différence de stockage des graisses.')}
+${B('ex', '<b>Défense</b> : <i>Clostridium difficile</i> provoque des colites graves, souvent après un traitement antibiotique (4 % des gens en sont porteurs sains). Les antibiotiques détruisent le microbiote normal et laissent la place au pathogène ; une <b>transplantation fécale</b> d\'un microbiote sain le bloque durablement : <b>effet barrière</b> (compétition pour l\'espace et les ressources).<br><b>Inflammation</b> : la bactérie <i>Faecalibacterium prausnitzii</i>, absente chez les malades de Crohn, réduit l\'inflammation chez la souris : effet <b>anti-inflammatoire</b>, régulation du système immunitaire.')}
+<p>Le microbiote participe aussi à la <b>digestion</b> (90 % de nos enzymes intestinales sont bactériennes) et dialogue avec le <b>système nerveux</b>. Ces expériences de <b>transfert</b> prouvent un lien de <b>cause à effet</b>, pas seulement une corrélation.</p>
+<h3>4. Symbiose</h3>
+${B('def', '<b>Symbiose</b> (grec <i>sun</i> = avec, <i>bios</i> = vie) : association étroite et durable entre 2 organismes.<br><b>Mutualisme</b> : bénéfices réciproques (« gagnant-gagnant »). <b>Commensalisme</b> : favorable à l\'un, neutre pour l\'autre. Un hôte peut héberger un partenaire mutualiste, commensal… ou un parasite.')}
+<p>Les microbes du microbiote sont en <b>compétition</b> pour l'espace et la nourriture (dans l'intestin, milieu sans dioxygène où se font des fermentations). Certains microbes normalement bénins peuvent devenir pathogènes si le système immunitaire s'affaiblit.</p>
+<h3>5. Les fibres végétales</h3>
+<ul><li><b>Quoi ?</b> Des sucres complexes à longues chaînes (paroi des cellules végétales), que nos propres cellules intestinales ne savent <b>pas digérer</b>.</li>
+<li><b>Où ?</b> Légumes, légumineuses (lentilles, pois, haricots), fruits, oléagineux (noix, amandes), céréales complètes. Les Français en mangent ≈ <b>17,5 g/jour</b> au lieu de <b>30 g</b> (ANSES).</li>
+<li><b>Pourquoi ?</b> Nos bactéries les découpent en chaîne : plus on mange de fibres, plus le microbiote est <b>diversifié</b> (signe de bonne santé). Leur dégradation produit des <b>AGCC</b> (acides gras à chaîne courte : acétate, propionate, butyrate) qui nourrissent la paroi de l'intestin, limitent l'inflammation, donnent la satiété et protègent du cancer du côlon. Les fibres facilitent aussi le transit.</li></ul>
+<h3>6. Fiabilité d'une source</h3>
+<p>Une vidéo TikTok ou un témoignage n'ont pas la valeur d'une étude. La <b>pyramide de la preuve</b> classe les sources : opinions et témoignages en bas ; études de cas, puis études d'observation ; essais contrôlés randomisés ; au sommet, les <b>méta-analyses</b> (synthèse de nombreuses études). Une <b>corrélation</b> (deux choses qui varient ensemble) n'est pas une <b>causalité</b>.</p>
+<p>Pour aller plus loin : la séquençage haut débit de l'ADN a permis d'identifier plus de 4000 espèces dans l'intestin, alors que la plupart ne se cultivent pas en laboratoire.</p>`,
+    cards: [
+      ['Microbiote', 'Ensemble des micro-organismes et virus qui vivent sur et dans le corps'],
+      ['Dysbiose', 'Déséquilibre de la composition du microbiote, corrélé à des maladies'],
+      ['Niche écologique', 'Conditions (humidité, pH, température…) dont une espèce a besoin pour se développer'],
+      ['Nombre de bactéries intestinales', '≈ 38 × 10¹² : même ordre que nos cellules (≈ 30 × 10¹²)'],
+      ['Naissance par voie basse / césarienne', 'Bactéries vaginales de la mère (Lactobacillus) / bactéries de la peau'],
+      ['Effet de l\'alimentation sur le microbiote', 'Rapide (quelques jours) et réversible'],
+      ['Souris axénique', 'Souris élevée sans aucun micro-organisme'],
+      ['Transplantation fécale', 'Transfert d\'un microbiote sain pour corriger une dysbiose (ex : C. difficile)'],
+      ['Mutualisme / commensalisme', 'Bénéfice pour les deux / bénéfice pour l\'un, neutre pour l\'autre'],
+      ['AGCC', 'Acides gras à chaîne courte produits par les bactéries à partir des fibres : protègent l\'intestin'],
+      ['Apport en fibres', '≈ 17,5 g/jour en France, 30 g recommandés'],
+    ],
+    qcm: [
+      { q: 'Le microbiote humain est composé :', o: ['de micro-organismes et de virus vivant sur et dans le corps', 'uniquement de bactéries pathogènes', 'de nos propres cellules intestinales', 'uniquement de virus'], a: 0, e: 'Bactéries, archées, champignons, protozoaires et virus.' },
+      { q: 'Une dysbiose est :', o: ['un déséquilibre du microbiote', 'une bactérie bénéfique', 'un antibiotique', 'une fibre végétale'], a: 0, e: 'Elle est corrélée à de nombreuses maladies.' },
+      { q: 'Un bébé né par césarienne reçoit surtout des bactéries :', o: ['de la peau de la mère', 'vaginales de la mère', 'du lait en poudre', 'aucune'], a: 0, e: 'Par voie basse : bactéries vaginales (Lactobacillus).' },
+      { q: 'Changer de régime alimentaire pendant 4 jours :', o: ['modifie vite le microbiote, de façon réversible', 'ne change rien', 'change le microbiote pour toujours', 'détruit tout le microbiote'], a: 0, e: 'La diversité revient à sa valeur de départ après le retour au régime habituel.' },
+      { q: 'Pourquoi utiliser des souris axéniques ?', o: ['Elles n\'ont aucun microbe : on peut tester l\'effet d\'un microbiote transféré', 'Elles sont plus grosses', 'Elles digèrent mieux les fibres', 'Elles résistent aux antibiotiques'], a: 0, e: 'Seul le microbiote transféré change entre les lots.' },
+      { q: 'La souris qui reçoit le microbiote d\'une personne obèse :', o: ['stocke plus de graisse, avec le même régime', 'maigrit', 'ne change pas', 'meurt'], a: 0, e: 'Le microbiote cause une différence de stockage des graisses.' },
+      { q: 'Contre Clostridium difficile, la transplantation fécale :', o: ['restaure un microbiote qui bloque durablement la bactérie', 'tue toutes les bactéries', 'remplace les antibiotiques par des vaccins', 'n\'a aucun effet'], a: 0, e: 'Effet barrière par compétition pour l\'espace et les ressources.' },
+      { q: 'Une association étroite où les deux partenaires sont gagnants est :', o: ['un mutualisme', 'un commensalisme', 'un parasitisme', 'une dysbiose'], a: 0, e: 'Le mutualisme est une forme de symbiose.' },
+      { q: 'Les fibres végétales :', o: ['ne sont pas digérées par nos cellules, mais par nos bactéries', 'sont digérées par nos enzymes humaines', 'sont des protéines', 'nuisent au microbiote'], a: 0, e: 'Les bactéries les découpent et produisent des AGCC protecteurs.' },
+      { q: 'Combien de fibres faudrait-il manger par jour ?', o: ['30 g', '17,5 g', '3 g', '300 g'], a: 0, e: 'Les Français n\'en mangent que 17,5 g environ.' },
+      { q: 'En haut de la pyramide de la preuve, on trouve :', o: ['les méta-analyses', 'les témoignages', 'les vidéos TikTok', 'les opinions d\'experts'], a: 0, e: 'Elles font la synthèse de nombreuses études.' },
+      { q: 'Le nombre de bactéries intestinales est :', o: ['du même ordre que le nombre de nos cellules', '1000 fois plus petit', '1 million de fois plus grand', 'nul'], a: 0, e: '≈ 38 × 10¹² bactéries pour ≈ 30 × 10¹² cellules.' },
+    ],
+  },
+  {
+    id: 'svt-pathogenes', short: 'Agents pathogènes', icon: 'Pa', color: '',
+    title: 'Chapitre 2 : agents pathogènes et maladies vectorielles',
+    html: `
+<h3>1. Agents pathogènes et transmission</h3>
+${B('def', '<b>Agent pathogène</b> : virus, certaines bactéries ou certains eucaryotes (ex : protozoaires) qui vivent aux dépens d\'un <b>hôte</b> en lui causant des symptômes (ils le rendent malade).<br><b>Vecteur</b> : être vivant (souvent un insecte) qui transmet le pathogène d\'un hôte à un autre ; il est indispensable au pathogène (maturation, multiplication).<br><b>Réservoir</b> : population (humaine ou animale, malade ou non) qui héberge le pathogène.')}
+<ul><li><b>Transmission directe</b> : contact entre personnes ou par le milieu (air, eau).</li>
+<li><b>Transmission vectorielle</b> : par un vecteur biologique, comme un moustique.</li></ul>
+<table class="tbl"><tr><th>Maladie</th><th>Pathogène</th><th>Vecteur</th></tr>
+<tr><td>Paludisme</td><td><i>Plasmodium</i> (eucaryote)</td><td>moustique <b>anophèle femelle</b></td></tr>
+<tr><td>Dengue</td><td>virus</td><td>moustique <b>Aedes</b> (tigre)</td></tr></table>
+<h3>2. Vocabulaire des épidémies</h3>
+<ul><li><b>Épidémie</b> : propagation rapide d'une maladie contagieuse au même moment, au même endroit (épizootie chez les animaux).</li>
+<li><b>Pandémie</b> : épidémie à l'échelle mondiale (grippe, Covid-19, variole).</li>
+<li><b>Endémie</b> : présence habituelle d'une maladie dans une région.</li>
+<li><b>Porteur sain</b> : porte le pathogène sans symptômes mais peut contaminer.</li>
+<li><b>Cycle évolutif</b> : succession des étapes de la vie d'un organisme (naissance, croissance, reproduction, mort) ; pour un pathogène, il passe souvent par plusieurs hôtes.</li>
+<li><b>Zoonose</b> : maladie qui passe de l'animal à l'humain (ex : Covid-19), favorisée par l'élevage et la déforestation.</li></ul>
+<h3>3. Lutter contre les maladies</h3>
+${B('prop', 'Connaître le mode de transmission (et le vecteur) permet de choisir les moyens de <b>prophylaxie</b> (prévention).<br><b>Mesures individuelles</b> : hygiène, gestes barrières, moustiquaires, répulsifs, vaccination.<br><b>Mesures collectives</b> : campagnes de vaccination, lutte contre les vecteurs (supprimer les eaux stagnantes), surveillance.')}
+<ul><li><b>Vaccin</b> : stimule le système immunitaire adaptatif et sa <b>mémoire</b> pour réagir vite lors d'un second contact.</li>
+<li><b>Traitements</b> : médicaments (antibiotiques contre les bactéries, antiviraux, antiparasitaires).</li></ul>
+${B('warn', 'Le <b>changement climatique</b> étend l\'aire de répartition de certains vecteurs (le moustique tigre en France) et donc des maladies hors de leurs zones historiques.')}`,
+    cards: [
+      ['Agent pathogène', 'Virus, bactérie ou eucaryote qui vit aux dépens d\'un hôte et le rend malade'],
+      ['Vecteur', 'Être vivant (souvent un insecte) qui transmet le pathogène d\'un hôte à l\'autre'],
+      ['Réservoir', 'Population humaine ou animale qui héberge le pathogène'],
+      ['Paludisme', 'Plasmodium, transmis par l\'anophèle femelle'],
+      ['Dengue', 'Virus transmis par le moustique Aedes'],
+      ['Épidémie / pandémie / endémie', 'Propagation locale rapide / mondiale / présence habituelle dans une région'],
+      ['Porteur sain', 'Porte le pathogène sans symptômes, peut contaminer'],
+      ['Prophylaxie', 'Ensemble des mesures de prévention'],
+      ['Zoonose', 'Maladie transmise de l\'animal à l\'humain'],
+      ['Vaccin', 'Stimule la mémoire immunitaire pour réagir vite au 2e contact'],
+    ],
+    qcm: [
+      { q: 'Le paludisme est transmis par :', o: ['l\'anophèle femelle', 'le moustique Aedes', 'l\'eau du robinet', 'la toux'], a: 0, e: 'Le pathogène est Plasmodium, un eucaryote.' },
+      { q: 'La dengue est causée par :', o: ['un virus transmis par Aedes', 'une bactérie de l\'eau', 'Plasmodium', 'un champignon'], a: 0, e: 'Le moustique tigre en fait partie.' },
+      { q: 'Un vecteur est :', o: ['un être vivant qui transmet le pathogène', 'un médicament', 'un symptôme', 'un vaccin'], a: 0, e: 'Souvent un insecte, indispensable au cycle du pathogène.' },
+      { q: 'Une pandémie est :', o: ['une épidémie mondiale', 'une maladie habituelle dans une région', 'une maladie des plantes', 'un porteur sain'], a: 0, e: 'Ex : Covid-19.' },
+      { q: 'L\'endémie désigne :', o: ['la présence habituelle d\'une maladie dans une région', 'une épidémie mondiale', 'un vaccin', 'une épidémie animale'], a: 0, e: 'Ex : le paludisme dans certaines zones tropicales.' },
+      { q: 'Un porteur sain :', o: ['n\'a pas de symptômes mais peut contaminer', 'est immunisé et ne transmet rien', 'est forcément malade', 'est un moustique'], a: 0, e: 'D\'où la difficulté à contrôler certaines épidémies.' },
+      { q: 'Supprimer les eaux stagnantes est une mesure :', o: ['collective de lutte contre les vecteurs', 'de traitement', 'de vaccination', 'inutile'], a: 0, e: 'Les larves de moustiques s\'y développent.' },
+      { q: 'Un vaccin agit en :', o: ['stimulant la mémoire du système immunitaire', 'tuant directement les moustiques', 'détruisant le microbiote', 'remplaçant les antibiotiques'], a: 0, e: 'La réponse est plus rapide au second contact.' },
+      { q: 'Une zoonose est :', o: ['une maladie passée de l\'animal à l\'humain', 'une maladie des plantes', 'un traitement', 'un vecteur'], a: 0, e: 'Favorisée par l\'élevage et la déforestation.' },
+      { q: 'Pourquoi des maladies tropicales arrivent-elles en France ?', o: ['Le changement climatique étend l\'aire des vecteurs', 'Les vaccins ne marchent plus', 'Les moustiques sont plus gros', 'Les pathogènes deviennent des plantes'], a: 0, e: 'Ex : le moustique tigre.' },
+    ],
+  },
+  {
+    id: 'svt-procreation', short: 'Procréation & sexualité', icon: 'Pr', color: '',
+    title: 'Chapitre 3 : procréation, sexualité et identité sexuelle',
+    html: `
+<p><b>Problématique</b> : comment se met en place et fonctionne l'appareil reproducteur, et comment les connaissances scientifiques permettent-elles de maîtriser la procréation et de préserver la santé sexuelle ?</p>
+${B('def', '<b>Hormone</b> : substance produite par des cellules endocrines, libérée dans le <b>sang</b>, qui agit sur des <b>cellules cibles</b> possédant des récepteurs spécifiques. (À ne pas confondre avec un neuromédiateur comme la dopamine, qui agit localement entre deux neurones.)<br><b>Hormones sexuelles</b> : produites par les gonades : <b>testostérone</b> (testicules), <b>œstrogènes</b> (œstradiol) et <b>progestérone</b> (ovaires).')}
+<h3>1. La mise en place du sexe biologique (4 étapes)</h3>
+<ol><li><b>Sexe génétique</b> (fécondation) : 46,XX ou 46,XY. Le chromosome Y porte le gène <b>SRY</b>.</li>
+<li><b>Sexe gonadique</b> (6e-8e semaine) : la gonade d'abord indifférenciée devient un <b>testicule</b> si SRY s'exprime, sinon un <b>ovaire</b>.</li>
+<li><b>Sexe phénotypique</b> (9e-18e semaine) : les testicules fœtaux sécrètent la <b>testostérone</b> (développe les canaux de Wolff en voies génitales masculines) et l'<b>AMH</b> (fait régresser les canaux de Müller). Sans ces hormones (XX), les canaux de Müller deviennent trompes, utérus et vagin.</li>
+<li><b>Puberté</b> : forte hausse des hormones sexuelles → caractères sexuels secondaires, production de gamètes, cycles chez la femme.</li></ol>
+<p><b>Variations du développement sexuel</b> (personnes intersexes) : chromosomiques (Klinefelter XXY, Turner X0), hormonales, ou insensibilité aux androgènes (XY mais tissus insensibles à la testostérone).</p>
+<h3>2. La régulation hormonale</h3>
+${B('prop', 'L\'<b>hypothalamus</b> libère la <b>GnRH</b> de façon pulsatile → l\'<b>hypophyse</b> sécrète <b>LH</b> et <b>FSH</b> → elles stimulent les <b>gonades</b> → les hormones sexuelles exercent un <b>rétrocontrôle</b> sur le complexe hypothalamo-hypophysaire.<br><b>Rétrocontrôle négatif</b> : une hausse de l\'hormone fait baisser la sécrétion du régulateur. <b>Positif</b> : une hausse la fait augmenter.')}
+<ul><li><b>Chez l'homme (continu)</b> : la LH stimule les cellules de Leydig qui produisent la testostérone ; FSH + testostérone → production continue de spermatozoïdes. Rétrocontrôle <b>négatif permanent</b> → taux stable.</li>
+<li><b>Chez la femme (cycle de 28 jours)</b> :
+<ul><li><b>Phase folliculaire</b> (J1-J13) : la FSH fait grandir un follicule qui sécrète des œstrogènes ; rétrocontrôle négatif ; l'endomètre s'épaissit.</li>
+<li><b>Ovulation</b> (J14) : beaucoup d'œstrogènes → le rétrocontrôle devient <b>positif</b> → <b>pic de LH</b> → ovulation. La glaire cervicale devient perméable.</li>
+<li><b>Phase lutéale</b> (J15-J28) : le follicule devient le <b>corps jaune</b> (œstrogènes + <b>progestérone</b>). Sans fécondation il régresse, les hormones chutent → <b>règles</b>.</li></ul></li></ul>
+<h3>3. Maîtriser la procréation</h3>
+<ul><li><b>Contraceptifs barrières</b> : préservatifs masculin et féminin (<b>seuls à protéger aussi des IST</b>), diaphragme, DIU au cuivre.</li>
+<li><b>Contraceptifs hormonaux</b> : pilules, implant, patch, anneau, DIU hormonal. Les hormones de synthèse exercent un <b>rétrocontrôle négatif</b> permanent → pas de pic de LH, <b>pas d'ovulation</b> ; elles épaississent aussi la glaire et limitent le développement de l'endomètre.</li>
+<li><b>Contraception d'urgence</b> (jusqu'à 3 à 5 jours selon la molécule) : retarde l'ovulation. <b>IVG</b> médicamenteuse ou instrumentale.</li>
+<li><b>AMP</b> (aide médicale à la procréation) en cas d'infertilité : insémination artificielle, <b>FIVETE</b> (fécondation in vitro puis transfert d'embryon), <b>ICSI</b> (un spermatozoïde injecté dans l'ovocyte).</li></ul>
+<h3>4. Les IST</h3>
+<p>Le vagin a un microbiote protecteur (bactéries lactiques, pH acide). Les IST (bactéries, virus, parasites) se transmettent lors des rapports sexuels, parfois par le sang ou de la mère à l'enfant. Certaines se soignent (chlamydiose, gonorrhée, syphilis), d'autres non (VIH, herpès) ; des vaccins existent (hépatite B, papillomavirus HPV). <b>Préservatif</b> et <b>dépistage</b> (gratuit sans ordonnance pour plusieurs IST avant 26 ans) sont indispensables.</p>
+<h3>5. Cerveau, plaisir et identité</h3>
+<ul><li>Le plaisir active le <b>circuit de la récompense</b> : des neurones de l'<b>aire tegmentale ventrale</b> libèrent de la <b>dopamine</b> dans le noyau accumbens et le cortex préfrontal. Chez l'humain, les facteurs affectifs, cognitifs (consentement) et culturels comptent beaucoup.</li>
+<li><b>Sexe biologique</b> : chromosomes, gonades, hormones, anatomie. <b>Identité de genre</b> : sentiment intime d'être un homme, une femme ou ni l'un ni l'autre (cisgenre si elle correspond au sexe assigné, transgenre sinon). <b>Expression de genre</b> : manière de l'exprimer. <b>Orientation sexuelle</b> : attirance envers autrui.</li></ul>`,
+    cards: [
+      ['Hormone', 'Substance libérée dans le sang qui agit sur des cellules cibles à récepteurs'],
+      ['Gène SRY', 'Sur le chromosome Y : oriente la gonade vers un testicule'],
+      ['Rôle de l\'AMH', 'Fait régresser les canaux de Müller chez le fœtus XY'],
+      ['Les 4 étapes du sexe biologique', 'Génétique, gonadique, phénotypique, puberté'],
+      ['Axe de régulation', 'Hypothalamus (GnRH) → hypophyse (LH, FSH) → gonades → rétrocontrôle'],
+      ['Rétrocontrôle négatif', 'Une hausse de l\'hormone fait baisser la sécrétion du régulateur'],
+      ['Déclenchement de l\'ovulation', 'Beaucoup d\'œstrogènes → rétrocontrôle positif → pic de LH'],
+      ['Corps jaune', 'Follicule après l\'ovulation : sécrète œstrogènes et progestérone'],
+      ['Action de la pilule', 'Rétrocontrôle négatif permanent : pas de pic de LH, pas d\'ovulation'],
+      ['Seul contraceptif qui protège des IST', 'Le préservatif'],
+      ['Circuit de la récompense', 'Neurones de l\'aire tegmentale ventrale qui libèrent de la dopamine'],
+      ['Identité de genre', 'Sentiment intime d\'être un homme, une femme, ou en dehors de cette binarité'],
+    ],
+    qcm: [
+      { q: 'Le gène SRY se trouve sur :', o: ['le chromosome Y', 'le chromosome X', 'tous les chromosomes', 'l\'ADN des mitochondries'], a: 0, e: 'Il oriente la gonade vers un testicule.' },
+      { q: 'Sans gène SRY fonctionnel, la gonade devient :', o: ['un ovaire', 'un testicule', 'un utérus', 'rien'], a: 0, e: 'C\'est le sexe gonadique (6e-8e semaine).' },
+      { q: 'L\'AMH sécrétée par le testicule fœtal :', o: ['fait régresser les canaux de Müller', 'développe l\'utérus', 'déclenche l\'ovulation', 'produit des ovocytes'], a: 0, e: 'La testostérone, elle, développe les canaux de Wolff.' },
+      { q: 'Quelle glande sécrète la LH et la FSH ?', o: ['L\'hypophyse', 'L\'hypothalamus', 'L\'ovaire', 'Le testicule'], a: 0, e: 'Sous l\'action de la GnRH de l\'hypothalamus.' },
+      { q: 'L\'ovulation est déclenchée par :', o: ['un pic de LH', 'une chute de FSH', 'la progestérone seule', 'les règles'], a: 0, e: 'Dû au rétrocontrôle positif des œstrogènes à forte dose.' },
+      { q: 'Un rétrocontrôle négatif signifie :', o: ['une hausse de l\'hormone fait baisser la sécrétion du régulateur', 'une hausse entraîne une hausse', 'l\'hormone n\'a aucun effet', 'le cycle s\'arrête'], a: 0, e: 'Il maintient un taux stable (ex : testostérone).' },
+      { q: 'Après l\'ovulation, le follicule devient :', o: ['le corps jaune', 'l\'endomètre', 'un ovocyte', 'le placenta'], a: 0, e: 'Il sécrète œstrogènes et progestérone.' },
+      { q: 'La pilule combinée empêche la grossesse surtout en :', o: ['bloquant l\'ovulation par rétrocontrôle négatif', 'tuant les spermatozoïdes', 'protégeant des IST', 'provoquant les règles'], a: 0, e: 'Plus de pic de LH, glaire épaissie, endomètre peu développé.' },
+      { q: 'Le seul moyen de contraception qui protège aussi des IST :', o: ['le préservatif', 'la pilule', 'l\'implant', 'le DIU hormonal'], a: 0, e: 'Masculin ou féminin.' },
+      { q: 'La FIVETE consiste à :', o: ['féconder in vitro puis transférer l\'embryon dans l\'utérus', 'bloquer l\'ovulation', 'vacciner contre le HPV', 'retirer le corps jaune'], a: 0, e: 'L\'ICSI injecte en plus un spermatozoïde dans l\'ovocyte.' },
+      { q: 'Le neuromédiateur clé du circuit de la récompense est :', o: ['la dopamine', 'la testostérone', 'la FSH', 'l\'AMH'], a: 0, e: 'Libéré par les neurones de l\'aire tegmentale ventrale.' },
+      { q: 'L\'identité de genre est :', o: ['le sentiment intime d\'être un homme, une femme ou autre', 'le caryotype', 'l\'attirance envers autrui', 'la façon de s\'habiller'], a: 0, e: 'L\'attirance = orientation sexuelle ; l\'apparence = expression de genre.' },
+    ],
+  },
+  {
+    id: 'svt-methode', short: 'Méthode SVT', icon: 'Mt', color: '',
+    title: 'Méthode : analyser des documents pour résoudre une problématique',
+    html: `
+<h3>1. Poser la question</h3>
+<ul><li>En haut de la copie : la <b>problématique</b> (ou « Montrons que… ») avec une ou plusieurs <b>hypothèses</b> (H1, H2) à valider ou invalider.</li>
+<li>Pas de « le doc. 1 nous indique… » : on écrit le <b>statut</b> du document, à quoi il sert (« Doc. 2 : teste H1 »).</li></ul>
+<h3>2. Définitions</h3>
+<table class="tbl"><tr><th>Mot</th><th>Sens</th></tr>
+<tr><td>Fait</td><td>observation ou mesure vérifiable et reproductible</td></tr>
+<tr><td>Hypothèse</td><td>explication proposée, testable</td></tr>
+<tr><td>Argument</td><td>fait + « donc » + conclusion partielle</td></tr>
+<tr><td>Preuve</td><td>faits convergents qui rendent une hypothèse solide (toujours provisoire)</td></tr></table>
+<h3>3. Exploiter un indice, en une phrase</h3>
+${B('prop', '<b>Statut → Constat chiffré → Interprétation → Lien avec un autre document.</b><br>Ex : « Le doc. 2 teste H1 : le lot éclairé mesure 12 cm contre 4 cm à l\'obscurité (× 3), donc la lumière accélère la croissance, ce que confirme le doc. 3 à l\'échelle cellulaire. »')}
+${B('warn', '<b>Erreurs classiques</b> : décrire sans chiffrer, paraphraser, interpréter sans constat, conclure avec un seul document, confondre <b>corrélation</b> et <b>cause</b>, ignorer un document qui contredit l\'hypothèse.')}
+<p><b>Règle des deux expériences</b> : elles ne sont comparables que si <b>un seul facteur change</b> (le lot témoin sert de référence).</p>
+<h3>4. Chiffrer un écart</h3>
+<table class="tbl"><tr><th>Je veux dire</th><th>Calcul</th><th>Ex : 4 → 12</th></tr>
+<tr><td>une différence</td><td>V<sub>f</sub> − V<sub>i</sub></td><td>+8</td></tr>
+<tr><td>une comparaison</td><td>V₂ ÷ V₁</td><td>× 3</td></tr>
+<tr><td>une variation relative</td><td>(V<sub>f</sub> − V<sub>i</sub>) ÷ V<sub>i</sub> × 100</td><td>+200 %</td></tr>
+<tr><td>une part du total</td><td>partie ÷ total × 100</td><td>3 sur 12 = 25 %</td></tr></table>
+<p>Un écart n'est <b>significatif</b> que s'il dépasse nettement l'incertitude de mesure (repère : ≥ 2 × l'incertitude). Sinon : « on ne peut pas conclure ».</p>
+<h3>5. Le compte rendu</h3>
+<ul><li><b>Introduction</b> : accroche, mots-clés définis, <b>problématique soulignée</b>, annonce du plan.</li>
+<li><b>Développement</b> : plan apparent, un paragraphe = une idée = un argument + un exemple tiré des documents (numéros visibles).</li>
+<li><b>Conclusion</b> : réponse à la problématique, idéalement avec un <b>schéma-bilan</b>.</li>
+<li>Critères : pertinence, cohérence, concision, clarté, complétude, rigueur.</li></ul>`,
+    cards: [
+      ['Fait', 'Observation ou mesure vérifiable et reproductible'],
+      ['Hypothèse', 'Explication proposée et testable'],
+      ['Argument', 'Fait + « donc » + conclusion partielle'],
+      ['Les 4 temps d\'un indice', 'Statut → constat chiffré → interprétation → lien avec un autre doc'],
+      ['Règle des deux expériences', 'Comparables seulement si un seul facteur change'],
+      ['Variation relative', '(Vf − Vi) ÷ Vi × 100'],
+      ['Écart significatif', 'Nettement plus grand que l\'incertitude (≥ 2 ×)'],
+    ],
+    qcm: [
+      { q: 'Une valeur passe de 4 à 12. La variation relative est :', o: ['+200 %', '+8 %', '× 3 %', '+300 %'], a: 0, e: '(12 − 4) ÷ 4 × 100 = 200 %.' },
+      { q: 'Deux expériences sont comparables si :', o: ['un seul facteur change', 'tous les facteurs changent', 'elles ont le même résultat', 'elles sont faites le même jour'], a: 0, e: 'Sinon on ne sait pas quel facteur a causé la différence.' },
+      { q: 'Un argument, c\'est :', o: ['un fait + « donc » + une conclusion partielle', 'une opinion', 'une hypothèse', 'une citation du cours'], a: 0, e: 'On fait parler les indices.' },
+      { q: '12,0 g et 12,1 g mesurés avec une balance à ± 0,1 g :', o: ['écart non significatif', 'écart très significatif', 'la balance est cassée', 'on doit conclure à un effet'], a: 0, e: 'L\'écart est égal à l\'incertitude.' },
+      { q: 'Quelle est une erreur classique ?', o: ['Confondre corrélation et cause', 'Chiffrer ses constats', 'Relier deux documents', 'Écrire la problématique'], a: 0, e: 'Deux choses qui varient ensemble ne sont pas forcément liées par une cause.' },
+      { q: 'Dans le compte rendu, la problématique se place :', o: ['dans l\'introduction, soulignée', 'à la fin', 'nulle part', 'dans chaque paragraphe'], a: 0, e: 'Avec l\'accroche, les mots-clés et l\'annonce du plan.' },
+    ],
+  },
+];
+
 const SUBJECTS = [
   { id: 'maths', name: 'Maths', icon: 'sigma', color: '#4F46E5', special: true },
   { id: 'fr', name: 'Français', icon: 'book', color: '#B4533A', chapters: FR_CH },
@@ -1183,7 +1394,7 @@ const SUBJECTS = [
   { id: 'pc', name: 'Physique-Chimie', icon: 'flask', color: '#1F7A8C', chapters: PC_CH },
   { id: 'ses', name: 'SES', icon: 'chart', color: '#2F7D4F', chapters: SES_CH },
   { id: 'snt', name: 'SNT', icon: 'monitor', color: '#3B5BA9', chapters: SNT_CH },
-  { id: 'svt', name: 'SVT', icon: 'leaf', color: '#4D7C2A', chapters: [] },
+  { id: 'svt', name: 'SVT', icon: 'leaf', color: '#4D7C2A', chapters: SVT_CH },
   { id: 'emc', name: 'EMC', icon: 'scale', color: '#5F6B7A', chapters: [] },
   { id: 'en', name: 'Anglais', icon: 'lang', color: '#2F5D9E', chapters: [] },
   { id: 'es', name: 'Espagnol', icon: 'lang', color: '#B23A48', chapters: [] },
