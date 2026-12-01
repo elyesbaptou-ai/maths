@@ -138,6 +138,7 @@ function SubjectsHome() {
     ${AgendaSection()}
     <section><div class="subjgrid">${SUBJECTS.map(s => `<button class="subj${subjOn(s) ? '' : ' off'}" data-s="${s.id}"><span class="ic" style="--c:${s.color}">${icon(s.icon)}</span><b>${s.name}</b><small>${s.special ? `${CHAPTERS.length} chapitres · exercices` : subjOn(s) ? s.chapters.length + ' chapitres' : "Pas disponible pour l'instant"}</small></button>`).join('')}</div></section>
     <section><h2>Une remarque sur le site ?</h2><div class="fbk" id="fbk"></div></section>
+    <footer class="foot"><a href="admin.html">${icon('clipboard')}Gestion de l'agenda</a></footer>
   </div>`);
   el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => openSubject(b.dataset.s));
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const id = b.dataset.go; openSubject(subjOfChap(id)); chapTab = 'fiche'; push(() => Chapter(id)); });
