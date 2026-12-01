@@ -1142,6 +1142,49 @@ function diagnose(q, raw) {
   return '';
 }
 
+
+// ---------- équations : 1er degré, valeur interdite, quotient ----------
+Object.assign(METHOD, {
+  eqLin: steps(["Regroupe les termes en x d'un côté (on change le signe en changeant de côté).", "Regroupe les nombres de l'autre côté.", "Divise par le nombre devant x (non nul).", "Vérifie en remplaçant x dans les deux membres."]),
+  valInt: steps(["Une valeur interdite annule le <b>dénominateur</b>.", "Écris dénominateur = 0 et résous.", "La solution trouvée est la valeur interdite."]),
+  eqQuot: steps(["① Valeur interdite : résous dénominateur = 0.", "② Résous numérateur = 0.", "③ Garde la solution seulement si elle n'est <b>pas</b> la valeur interdite ; sinon S = ∅."]),
+});
+function qEqLin() {
+  let a, b, c, d; do { a = rnd(-6, 8); c = rnd(-6, 8); b = rnd(-9, 9); d = rnd(-9, 9); } while (a === c || a === 0);
+  const X = a - c, N = d - b;
+  return {
+    chap: 'calcul', title: 'Équation du 1er degré', type: 'input', kind: 'number', method: METHOD.eqLin,
+    prompt: `<b>Résous :</b><div class="big">${poly(0, a, b)} = ${poly(0, c, d)}</div><small>Fractions acceptées</small>`,
+    answer: N / X, answerText: 'x = ' + frac(N, X),
+    explain: steps([`On regroupe les x à gauche et les nombres à droite : ${num(a)}x − ${par(c)}x = ${num(d)} − ${par(b)}.`, `${num(X)}x = ${num(N)}.`, `x = ${num(N)}/${par(X)} = <b>${frac(N, X)}</b>.`]),
+    wrongs: [{ v: (d + b) / X, msg: 'Quand un nombre change de côté, il change de signe : −' + par(b) + ' et non +' + par(b) + '.' }].filter(w => !near(w.v, N / X)),
+  };
+}
+function qValInterdite() {
+  const c = pick([1, 1, 2, 3, -1, 4]), d = rnd(-9, 9) || 5, a = rnd(1, 5), b = rnd(-6, 6);
+  const v = -d / c;
+  return {
+    chap: 'calcul', title: 'Valeur interdite', type: 'input', kind: 'number', method: METHOD.valInt,
+    prompt: `<b>Quelle est la valeur interdite de l'expression</b><div class="big">(${poly(0, a, b)}) / (${poly(0, c, d)})</div><small>Fractions acceptées</small>`,
+    answer: v, answerText: frac(-d, c),
+    explain: steps([`On cherche quand le <b>dénominateur</b> s'annule : ${poly(0, c, d)} = 0.`, `${num(c)}x = ${num(-d)} ⇔ x = <b>${frac(-d, c)}</b>.`, `Pour x = ${frac(-d, c)} on diviserait par 0 : c'est la valeur interdite (le numérateur ne compte pas).`]),
+    wrongs: [{ v: -b / a, msg: "Ça, c'est la valeur qui annule le <b>numérateur</b>. La valeur interdite annule le <b>dénominateur</b>." }].filter(w => !near(w.v, v)),
+  };
+}
+function qEqQuotient() {
+  const c = pick([1, 1, 2, -1]), d = rnd(-7, 7) || 3, vi = -d / c;
+  let a = pick([1, 2, 3, -2, 4]), b;
+  const trap = Math.random() < 0.3;
+  if (trap && Number.isInteger(vi)) b = -a * vi; else { do { b = rnd(-8, 8); } while (near(-b / a, vi)); }
+  const z = -b / a, bad = near(z, vi);
+  return {
+    chap: 'calcul', title: 'Équation quotient', type: 'input', kind: 'set', method: METHOD.eqQuot,
+    prompt: `<b>Résous :</b><div class="big">(${poly(0, a, b)}) / (${poly(0, c, d)}) = 0</div><small>Sépare les solutions avec ; — écris ∅ s'il n'y en a pas</small>`,
+    answer: bad ? [] : [z], answerText: bad ? 'S = ∅' : `S = {${frac(-b, a)}}`,
+    explain: steps([`① Valeur interdite : ${poly(0, c, d)} = 0 ⇔ x = ${frac(-d, c)}.`, `② Numérateur nul : ${poly(0, a, b)} = 0 ⇔ x = ${frac(-b, a)}.`, bad ? `③ ${frac(-b, a)} est justement la valeur interdite : on l'enlève. <b>S = ∅</b>.` : `③ ${frac(-b, a)} ≠ ${frac(-d, c)} : on la garde. <b>S = {${frac(-b, a)}}</b>.`]),
+  };
+}
+
 // ---------- modes ----------
 const MODES = {
   eval: { name: 'Éval blanche', desc: 'Comme demain : QCM + intervalles + 4 exos fonctions', icon: '📝', n: 20, color: '#E84393',
@@ -1168,12 +1211,12 @@ const MODES = {
     pool: [qIneqToInterval, qIntervalToIneq, qInterUnion, qAbsValue, qDistance, qSetsFinite, qEncadrement, qArrondi] },
   nombres: { name: 'Nombres & arithmétique', desc: 'ℕ ℤ 𝔻 ℚ ℝ, pair/impair, premiers, multiples', icon: '🔢', n: 12, color: '#FDA43A',
     pool: [qNature, qParity, qPrime, qMultiple, () => qQCM('ensembles'), () => qQCM('arith')] },
-  calcul: { name: 'Calcul & équations', desc: 'Développer, produit nul, fractions', icon: '🧮', n: 10, color: '#636E72',
-    pool: [qDevelop, qProductNul, qEqFrac, qEqAlgFG, () => qQCM('calcul')] },
+  calcul: { name: 'Calcul & équations', desc: 'Développer, 1er degré, produit nul, quotient, valeurs interdites', icon: '🧮', n: 12, color: '#636E72',
+    pool: [qDevelop, qProductNul, qEqFrac, qEqAlgFG, qEqLin, qValInterdite, qEqQuotient, qEqQuotient, qHardFactor, () => qQCM('calcul')] },
   qcm: { name: 'QCM tout le programme', desc: `${QCM.length} questions sur tout depuis septembre`, icon: '✅', n: 20, color: '#0984E3',
     pool: [qQCM, qQCM, qQCM, qQCM, qNature, qParity] },
   marathon: { name: 'Marathon (40 q)', desc: 'Tout mélangé, pour finir en beauté', icon: '🏃', n: 40, color: '#2D3436',
-    pool: [qQCM, qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphEqG, qGraphIneqK, qGraphIneqG, qGraphMaxMin, qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qEqAlgFG, qIneqToInterval, qIntervalToIneq, qAbsValue, qInterUnion, qDistance, qSetsFinite, qEncadrement, qArrondi, qParity, qNature, qPrime, qMultiple, qDevelop, qProductNul, qEqFrac, qHardImageFrac, qHardGraphTyped, qHardTrueFalse, qHardFactor, qHardInterUnion] },
+    pool: [qQCM, qQCM, qGraphImage, () => qGraphAntecedents(true), qGraphZero, qGraphCount, qGraphEqG, qGraphIneqK, qGraphIneqG, qGraphMaxMin, qTableValues, qCalcImage, qCalcAntecedentAffine, qCalcAntecedentSquare, qPointOnCurve, qEqAlgFG, qIneqToInterval, qIntervalToIneq, qAbsValue, qInterUnion, qDistance, qSetsFinite, qEncadrement, qArrondi, qParity, qNature, qPrime, qMultiple, qDevelop, qProductNul, qEqFrac, qEqLin, qValInterdite, qEqQuotient, qHardImageFrac, qHardGraphTyped, qHardTrueFalse, qHardFactor, qHardInterUnion] },
   hard: { name: 'Niveau difficile 🧠', desc: 'Fractions, paramètres, factorisation, vrai/faux, inéquations à écrire', icon: '🧠', n: 15, color: '#2D3436',
     pool: [qHardImageFrac, qHardQuadShift, qHardRational, qHardParam, qHardAbsCoef, qHardIntToAbs, qHardInterUnion, qHardGraphTyped, qHardGraphTyped, qHardFactor, qHardTrueFalse, qHardTrueFalse, qEqFrac, qEqAlgFG] },
   evalhard: { name: 'Éval blanche difficile', desc: "Même organisation que l'éval, en plus dur", icon: '🏆', n: 20, color: '#8E44AD',

@@ -1,0 +1,884 @@
+// Seconde C : toutes les matières. Maths = l'appli existante (content.js / engine.js).
+// Chapitre : { id, title, short, icon, color, html, cards: [[question, réponse]], qcm: [{ q, o: [options], a: index bonne réponse, e: explication }] }
+const B = (k, t) => `<div class="box ${k}">${t}</div>`;
+
+// ================= SES =================
+const SES_CH = [
+  {
+    id: 'ses-socia', short: 'Socialisation', icon: 'Soc', color: '#00B894',
+    title: 'Comment devenons-nous des acteurs sociaux ? La socialisation',
+    html: `
+<h3>1. La socialisation : un processus qui dure toute la vie</h3>
+${B('def', '<b>Socialisation</b> : processus par lequel un individu apprend et intériorise les <b>normes</b> (règles de conduite) et les <b>valeurs</b> (idéaux) de la société dans laquelle il vit.')}
+<ul><li><b>Socialisation primaire</b> : pendant l'enfance (famille, école, pairs, médias).</li>
+<li><b>Socialisation secondaire</b> : à l'âge adulte (travail, couple, associations…). Elle peut <b>renforcer</b> ou <b>transformer</b> ce qui a été appris enfant.</li></ul>
+${B('ex', '<b>Les femmes chirurgiennes</b> (E. Zolesio, 2009) : souvent des « garçons manqués » enfants (endurance, autorité, combativité) → socialisation primaire atypique. À l\'internat (milieu masculin) elles se <b>masculinisent</b> davantage = socialisation secondaire. Ensuite certaines « mettent en veille » ces dispositions. Les dispositions sont <b>activées ou mises en veille selon le contexte</b>.')}
+<p>Chirurgie très genrée : gynécologie 62,8 % de femmes, chirurgie générale 36,3 %, vasculaire 29,2 %, neurochirurgie 23,2 %, orthopédie ≈ 10 % (98 femmes pour 869 hommes).</p>
+<h3>2. Durkheim : la société façonne l'individu</h3>
+<p>Émile Durkheim (fin XIXe s.) est le <b>fondateur de la sociologie française</b> (<i>De la division du travail social</i>, 1893).</p>
+${B('prop', '<b>L\'homme a 2 dimensions</b> : un être <b>individuel</b> (égoïste, asocial) et un être <b>social</b> (morale, empathie) qui s\'apprend par l\'<b>éducation</b>. À travers les parents et les enseignants, c\'est <b>la société</b> qui agit.')}
+<p><i>Éducation et sociologie</i> (1922) : l'enfant est une « table presque rase » ; l'éducation lui ajoute un être capable de vie morale et sociale. <i>L'Éducation morale</i> : l'enfant est réceptif et imite.</p>
+${B('def', '<b>Fait social</b> (<i>Les Règles de la méthode sociologique</i>, 1895) : manières d\'agir, de penser et de sentir<br>1) qui s\'imposent à nous (<b>contrainte</b>) ;<br>2) communes à tous (<b>collectives, générales</b>) ;<br>3) qui viennent de l\'<b>extérieur</b> (la société).')}
+<h3>3. Une socialisation différenciée selon le milieu social</h3>
+<ul>
+<li><b>Famille</b> : habitudes alimentaires (F. Régnier, 2009). Milieux populaires : repas convivial, plaisir ; milieux favorisés : équilibre, diététique. Surpoids/obésité (2024) : <b>cadres 41,2 %</b>, prof. intermédiaires 46,1 %, employés 47,3 %, <b>ouvriers 53,5 %</b>. Loisirs : détente (ouvriers) / épanouissement (cadres).</li>
+<li><b>École</b> : les enfants n'arrivent pas avec les mêmes acquis et l'école <b>valorise inégalement</b> ces dispositions → elle peut <b>reproduire les inégalités</b>. Langage en maternelle 270 vs 238 ; compréhension écrite à 15 ans (PISA) ≈ <b>530 favorisés vs 460 défavorisés</b> ; études supérieures envisagées 89 % vs 69 %.</li>
+<li><b>Groupe de pairs</b> : rallyes de la jeunesse bourgeoise (Pinçon &amp; Pinçon-Charlot, <i>Les ghettos du gotha</i>, 2007 : « esprit de cercle », la culture comme « seconde nature ») ; jeunesse populaire (D. Lepoutre, <i>Cœur de banlieue</i> : codes, rites, langage, valorisation de la dureté/masculinité) ; D. Pasquier (<i>Cultures lycéennes</i>, 2005) : la <b>génération</b> rapproche, pression à la conformité (« tyrannie de la majorité »).</li>
+<li><b>Médias</b> : TF1 regardée par 56 % des ouvriers vs 29 % des cadres ; Arte 4 % vs 18 %. V. Goulet : la réception est <b>active</b>, le regard critique varie.</li>
+</ul>
+${B('warn', 'Les instances de socialisation agissent <b>ensemble</b> ; les trajectoires ne sont <b>pas entièrement déterminées</b>.')}
+<h3>4. La socialisation de genre</h3>
+<ul>
+<li><b>Margaret Mead</b> (<i>Mœurs et sexualité en Océanie</i>) : chez les <b>Arapesh</b> hommes et femmes sont doux ; chez les <b>Mundugumor</b> tous deux agressifs ; chez les <b>Chambuli</b> les rôles sont inversés (femme dominante, homme émotif). → Les traits « masculins/féminins » sont <b>construits par la culture</b>, pas naturels.</li>
+<li><b>Françoise Héritier</b> : stéréotypes hérités des sociétés anciennes ; catégories dualistes (fort/faible, actif/passif, raison/émotion). On peut s'en défaire : comprendre qu'ils sont <b>socialement construits</b>, volonté politique (manuels scolaires), éducation familiale (« pleurer comme une fille »).</li>
+<li><b>Édith Maruéjouls</b> : cour de récré — les garçons occupent le centre (foot), les filles les bords.</li>
+<li><b>S. Ruel</b> (2010) : les pairs sont un pôle décisif de l'identité de genre.</li>
+<li><b>Anorexie</b> (Scodellaro et al., 2017) : touche plus les filles, adolescentes, de milieux aisés (normes d'excellence et de contrôle de soi) → explication <b>sociale</b> d'un comportement individuel.</li>
+</ul>`,
+    cards: [
+      ['Socialisation', 'Processus par lequel on apprend et intériorise les normes et les valeurs de la société'],
+      ['Socialisation primaire / secondaire', 'Primaire : enfance (famille, école…). Secondaire : âge adulte (travail, couple…)'],
+      ['Norme / valeur', 'Norme : règle de conduite. Valeur : idéal auquel on adhère'],
+      ['Les 3 caractères du fait social (Durkheim)', 'Contraignant, collectif (général), extérieur à l\'individu'],
+      ['Instances de socialisation', 'Famille, école, groupe de pairs, médias'],
+      ['Ce que montre Margaret Mead', 'Les traits masculins/féminins sont construits par la culture (Arapesh, Mundugumor, Chambuli)'],
+      ['Zolesio et les chirurgiennes', 'Socialisation primaire atypique puis masculinisation à l\'internat ; dispositions activées ou mises en veille selon le contexte'],
+      ['Obésité : cadres vs ouvriers (2024)', '41,2 % vs 53,5 %'],
+      ['Durkheim : l\'enfant à la naissance', '« Table presque rase », être égoïste et asocial que l\'éducation socialise'],
+    ],
+    qcm: [
+      { q: 'La socialisation secondaire se déroule surtout :', o: ['à l\'âge adulte', 'pendant la petite enfance', 'uniquement à l\'école', 'avant la naissance'], a: 0, e: 'Primaire = enfance ; secondaire = âge adulte (travail, couple, associations).' },
+      { q: 'Qui est considéré comme le fondateur de la sociologie française ?', o: ['Émile Durkheim', 'Margaret Mead', 'Léon Walras', 'Françoise Héritier'], a: 0, e: 'Durkheim, fin XIXe s. (<i>De la division du travail social</i>, 1893 ; <i>Les Règles</i>, 1895).' },
+      { q: 'Lequel n\'est PAS un caractère du fait social selon Durkheim ?', o: ['Il est naturel / biologique', 'Il est contraignant', 'Il est collectif', 'Il est extérieur à l\'individu'], a: 0, e: 'Le fait social est social, donc extérieur, collectif et contraignant — pas naturel.' },
+      { q: 'Chez les Chambuli étudiés par M. Mead :', o: ['les rôles de genre sont inversés par rapport à l\'Occident', 'hommes et femmes sont tous doux', 'hommes et femmes sont tous agressifs', 'il n\'y a pas de différence de genre'], a: 0, e: 'Arapesh : tous doux ; Mundugumor : tous agressifs ; Chambuli : femme dominante, homme émotif.' },
+      { q: 'Que montre l\'étude de Zolesio sur les femmes chirurgiennes ?', o: ['Les dispositions peuvent être activées ou mises en veille selon le contexte', 'Les femmes sont naturellement moins douées', 'La socialisation s\'arrête à 18 ans', 'La famille ne joue aucun rôle'], a: 0, e: 'Socialisation primaire atypique, puis secondaire (internat) masculinisante, puis mise en veille de certaines dispositions.' },
+      { q: 'En 2024, le taux de surpoids/obésité des ouvriers est d\'environ :', o: ['53,5 %', '41,2 %', '29 %', '18 %'], a: 0, e: 'Ouvriers 53,5 % contre 41,2 % pour les cadres : les habitudes alimentaires dépendent du milieu social.' },
+      { q: 'Pourquoi l\'école peut-elle reproduire les inégalités ?', o: ['Elle valorise des dispositions déjà familières aux enfants favorisés', 'Les professeurs choisissent leurs élèves', 'Les élèves favorisés ont plus d\'heures de cours', 'Elle ne note que le sport'], a: 0, e: 'Les enfants n\'arrivent pas avec les mêmes acquis ; l\'école récompense ce que certains ont déjà appris en famille.' },
+      { q: 'Selon D. Pasquier (<i>Cultures lycéennes</i>), chez les lycéens :', o: ['la génération et les pairs pèsent beaucoup (pression à la conformité)', 'seule la famille compte', 'les médias n\'ont aucun rôle', 'l\'origine sociale ne joue jamais'], a: 0, e: '« La tyrannie de la majorité » : les pairs imposent une conformité, la famille perd une partie de son pouvoir.' },
+      { q: 'La chaîne Arte est regardée par :', o: ['18 % des cadres contre 4 % des ouvriers', '56 % des ouvriers', 'autant de cadres que d\'ouvriers', '90 % des cadres'], a: 0, e: 'TF1 : 56 % ouvriers vs 29 % cadres ; Arte : 4 % vs 18 %.' },
+      { q: 'L\'anorexie touche davantage les adolescentes de milieux aisés. C\'est un exemple :', o: ['d\'explication sociale d\'un comportement individuel', 'de fait purement biologique', 'de socialisation secondaire au travail', 'd\'homo oeconomicus'], a: 0, e: 'Comme Durkheim avec le suicide : un acte individuel a des causes sociales (normes d\'excellence, de minceur).' },
+    ],
+  },
+  {
+    id: 'ses-marche', short: 'Marché & prix', icon: '€', color: '#0984E3',
+    title: 'Comment se forment les prix sur un marché ?',
+    html: `
+<h3>1. Des marchés concrets au modèle</h3>
+<p><b>Pourquoi achète-t-on ?</b> intérêt personnel, valeurs (acheter français), traditions (religieuses), pulsions. <b>Pourquoi produit-on ?</b> battre la concurrence (bénéfices), écologie, plaisir d'innover, répondre à la demande…</p>
+<table class="tbl"><tr><th>Type de marché</th><th>Vendeurs</th><th>Exemple</th></tr>
+<tr><td><b>Monopole</b></td><td>1 seul</td><td>SNCF (ferroviaire) : peut fixer le prix</td></tr>
+<tr><td><b>Duopole</b></td><td>2</td><td>Avions : Airbus / Boeing</td></tr>
+<tr><td><b>Concurrentiel</b></td><td>très nombreux</td><td>T-shirts : prix fixé par l'offre et la demande</td></tr></table>
+${B('def', '<b>Modèle</b> : représentation <b>simplifiée</b> de la réalité. Hypothèses du modèle de marché : 1) <b>concurrence</b> ; 2) <b>rationalité</b> : chacun cherche à satisfaire au mieux son intérêt par un calcul coût/avantage (<b>homo oeconomicus</b>). Le producteur maximise son <b>profit</b>, le consommateur sa <b>satisfaction</b>.')}
+<p>Raisonnement <b>hypothético-déductif</b> : on part d'hypothèses et on en déduit des conséquences. La science économique est la « science des choix rationnels ».</p>
+<h3>2. Offre et demande</h3>
+<ul><li><b>Demande</b> (acheteurs) : <b>décroissante</b> avec le prix (prix élevé → on achète peu).</li>
+<li><b>Offre</b> (vendeurs) : <b>croissante</b> avec le prix (prix élevé → on produit plus).</li></ul>
+<h3>3. L'équilibre du marché</h3>
+${B('prop', 'L\'<b>équilibre</b> est à l\'intersection des courbes : <b>prix d\'équilibre P*</b> et <b>quantité d\'équilibre Q*</b> (quantité échangée).')}
+<ul><li>Si <b>D &gt; O</b> (pénurie) → le prix <b>monte</b> → la demande baisse, l'offre monte → O = D.</li>
+<li>Si <b>O &gt; D</b> (surplus) → le prix <b>baisse</b> → la demande monte, l'offre baisse → O = D.</li></ul>
+<p>C'est un mécanisme d'<b>autorégulation</b> (Léon Walras). Le marché est un lieu d'<b>allocation des ressources</b>.</p>
+<h3>4. Taxe et subvention</h3>
+<table class="tbl"><tr><th></th><th>Taxe sur le producteur</th><th>Subvention</th></tr>
+<tr><td>Courbe d'offre</td><td>se déplace vers la <b>gauche</b></td><td>se déplace vers la <b>droite</b></td></tr>
+<tr><td>Prix d'équilibre</td><td>↑ augmente</td><td>↓ baisse</td></tr>
+<tr><td>Quantité</td><td>↓ diminue</td><td>↑ augmente</td></tr></table>
+${B('ex', '<b>Pourquoi taxer ?</b> recettes fiscales (routes, écoles, hôpitaux, fonctionnaires, aides sociales), réduire la consommation nocive (tabac, alcool, sucre), réduire la pollution (taxe plastique).<br><b>Pourquoi subventionner ?</b> favoriser une activité (agriculture), être compétitif face aux autres pays, augmenter la consommation, encourager les produits non polluants.')}`,
+    cards: [
+      ['Monopole', 'Un seul vendeur face à de nombreux acheteurs (ex : SNCF)'],
+      ['Duopole', 'Deux vendeurs (ex : Airbus et Boeing)'],
+      ['Modèle', 'Représentation simplifiée de la réalité'],
+      ['Homo oeconomicus', 'Individu rationnel qui calcule coûts et avantages pour maximiser son intérêt'],
+      ['Sens de la courbe de demande', 'Décroissante : plus le prix monte, moins on achète'],
+      ['Sens de la courbe d\'offre', 'Croissante : plus le prix monte, plus on produit'],
+      ['Si la demande dépasse l\'offre', 'Le prix augmente jusqu\'à l\'équilibre'],
+      ['Effet d\'une taxe sur le producteur', 'Offre vers la gauche → prix ↑, quantité ↓'],
+      ['Effet d\'une subvention', 'Offre vers la droite → prix ↓, quantité ↑'],
+    ],
+    qcm: [
+      { q: 'Le marché ferroviaire avec la SNCF seule est :', o: ['un monopole', 'un duopole', 'un marché concurrentiel', 'un oligopole à 10'], a: 0, e: 'Une seule entreprise face à de nombreux acheteurs : monopole.' },
+      { q: 'Airbus et Boeing forment :', o: ['un duopole', 'un monopole', 'un marché concurrentiel', 'une subvention'], a: 0, e: 'Deux vendeurs = duopole.' },
+      { q: 'La courbe de demande est :', o: ['décroissante avec le prix', 'croissante avec le prix', 'horizontale', 'verticale'], a: 0, e: 'Plus c\'est cher, moins on achète.' },
+      { q: 'Si l\'offre est supérieure à la demande, le prix :', o: ['baisse', 'monte', 'ne change pas', 'devient nul'], a: 0, e: 'Surplus : les vendeurs baissent le prix, la demande remonte et l\'offre baisse jusqu\'à O = D.' },
+      { q: 'Une taxe sur le producteur entraîne :', o: ['une hausse du prix et une baisse de la quantité', 'une baisse du prix et une hausse de la quantité', 'une hausse du prix et de la quantité', 'aucun effet'], a: 0, e: 'L\'offre se déplace vers la gauche : prix ↑, quantité ↓.' },
+      { q: 'Une subvention déplace la courbe d\'offre :', o: ['vers la droite', 'vers la gauche', 'vers le haut uniquement', 'elle ne bouge pas'], a: 0, e: 'Le producteur peut produire plus au même prix : offre vers la droite, prix ↓, quantité ↑.' },
+      { q: 'L\'hypothèse de rationalité signifie que les individus :', o: ['calculent coûts et avantages pour satisfaire au mieux leur intérêt', 'agissent par pulsion', 'suivent toujours la tradition', 'ne pensent qu\'aux autres'], a: 0, e: 'C\'est l\'homo oeconomicus.' },
+      { q: 'Le prix d\'équilibre se lit :', o: ['à l\'intersection des courbes d\'offre et de demande', 'au plus haut de la courbe d\'offre', 'à l\'origine du repère', 'là où la demande est nulle'], a: 0, e: 'À l\'intersection : P* et Q*.' },
+      { q: 'Un raisonnement qui part d\'hypothèses pour en déduire des conséquences est :', o: ['hypothético-déductif', 'inductif', 'empirique', 'historique'], a: 0, e: 'C\'est la démarche du modèle de marché.' },
+      { q: 'Laquelle est une raison de taxer le tabac ?', o: ['Réduire la consommation pour la santé', 'Augmenter la consommation', 'Faire baisser son prix', 'Aider les producteurs'], a: 0, e: 'La taxe fait monter le prix et baisser la quantité consommée.' },
+    ],
+  },
+];
+
+// ================= FRANÇAIS =================
+const FR_CH = [
+  {
+    id: 'fr-belami', short: 'Bel-Ami', icon: 'BA', color: '#E17055',
+    title: 'Fiche livre : Bel-Ami, Guy de Maupassant (1885)',
+    html: `
+<h3>L'essentiel</h3>
+${B('def', '<b>Auteur</b> : Guy de Maupassant (1850-1893), écrivain <b>réaliste</b> (proche du naturalisme), maître de la nouvelle.<br><b>Genre</b> : roman réaliste, 1885.<br><b>Lieu / époque</b> : Paris, sous la IIIe République (années 1880).<br><b>Thèmes</b> : <b>l\'arrivisme</b>, l\'ascension sociale, le pouvoir de la presse, l\'argent, la séduction, la corruption politique.')}
+<h3>Résumé</h3>
+<p><b>Georges Duroy</b>, ancien sous-officier en Algérie, pauvre employé aux Chemins de fer du Nord, rencontre son ancien camarade <b>Forestier</b> qui le fait entrer au journal <i>La Vie française</i> (dirigé par <b>M. Walter</b>). Beau garçon, il utilise les <b>femmes</b> pour monter dans la société : <b>Mme de Marelle</b> (sa maîtresse, qui le surnomme « Bel-Ami »), <b>Madeleine Forestier</b> (qu'il épouse après la mort de Forestier et qui écrit ses articles), <b>Mme Walter</b>, puis <b>Suzanne Walter</b>, la fille du patron, qu'il « enlève » pour forcer son mariage. Devenu « Du Roy de Cantel », il finit riche et puissant, promis à une carrière politique.</p>
+<h3>Les extraits étudiés et leurs procédés</h3>
+<ul>
+<li><b>Incipit</b> : portrait d'un « mauvais sujet des romans populaires » ; moustache qui « semblait mousser » (<b>métaphore</b>). Paris « chaude comme une étuve » (<b>comparaison</b>, <b>hyperbole</b>) ; la ville « sue », les égouts « soufflaient par leurs bouches de granit » (<b>personnifications</b>) ; « tous les jours, tous les soirs » (<b>parallélisme</b>) ; « Comment se présenterait-elle ? » (<b>discours indirect libre</b>) ; <b>focalisation interne</b>.</li>
+<li><b>La rêverie</b> : « il s'était remis à rêvasser, il imaginait, il épousait » (<b>gradation</b>) ; la locomotive « comme un gros lapin » (comparaison) ; « un baiser d'amour…, un baiser de désir vers la fortune convoitée » (parallélisme).</li>
+<li><b>Mme de Marelle</b> : « une femme mariée ! une femme du monde ! du vrai monde ! » (<b>gradation</b>, exclamations, discours indirect libre) ; énumération des « soins infinis… soupirs, cadeaux ».</li>
+<li><b>Suzanne à la soirée</b> : « yeux d'émail fin », « ravissante poupée » (<b>métaphores</b>) ; « Papa… paon » (jeu de mots, image du père vaniteux) ; « Comment n'y ai-je pas songé ? » (<b>anaphore</b>, monologue intérieur) ; l'envie « goutte à goutte comme un fiel » (<b>comparaison</b>).</li>
+<li><b>L'enlèvement de Suzanne</b> : « l'irrésistible filet de sa tendresse » (<b>métaphore</b> de la chasse, du piège) ; « il la séduisait, la captivait, la conquérait » (<b>gradation</b>) ; « âme légère de poupée » (<b>périphrase péjorative</b>) ; « il songeait » / « Suzanne aussi songeait » (<b>parallélisme</b> : calcul de Duroy contre rêve romantique de Suzanne).</li>
+<li><b>Un arriviste déterminé</b> : « Le monde est aux forts », « La victoire est aux audacieux » ; jalousie envers Forestier ; l'Arc de triomphe « géant informe » (<b>personnification</b>) = la conquête de Paris.</li>
+</ul>
+${B('ex', '<b>Problématique type</b> : « La réussite sociale de Duroy permet de nous questionner sur la société de l\'époque » (presse corrompue, argent, place des femmes).')}`,
+    cards: [
+      ['Auteur et date de Bel-Ami', 'Guy de Maupassant, 1885'],
+      ['Mouvement littéraire', 'Réalisme (proche du naturalisme)'],
+      ['Nom complet du héros', 'Georges Duroy, puis « Du Roy de Cantel »'],
+      ['Le journal de Duroy', '<i>La Vie française</i>, dirigé par M. Walter'],
+      ['Qui surnomme Duroy « Bel-Ami » ?', 'Mme de Marelle (et sa fille Laurine)'],
+      ['« chaude comme une étuve »', 'Comparaison (+ hyperbole)'],
+      ['« il la séduisait, la captivait, la conquérait »', 'Gradation'],
+      ['« l\'irrésistible filet de sa tendresse »', 'Métaphore (chasse, piège)'],
+      ['Thème principal du roman', 'L\'arrivisme : réussir socialement grâce aux femmes et à la presse'],
+    ],
+    qcm: [
+      { q: 'Bel-Ami a été publié en :', o: ['1885', '1789', '1933', '2019'], a: 0, e: 'Maupassant, 1885, sous la IIIe République.' },
+      { q: 'Georges Duroy est avant tout :', o: ['un arriviste', 'un révolutionnaire', 'un saint', 'un paysan heureux'], a: 0, e: 'Il utilise les femmes et la presse pour monter dans la société.' },
+      { q: 'Avant le journalisme, Duroy travaille :', o: ['aux Chemins de fer du Nord', 'dans une banque', 'à l\'armée en Chine', 'chez un notaire'], a: 0, e: 'Il est un modeste employé aux Chemins de fer du Nord, après avoir été sous-officier en Algérie.' },
+      { q: '« la ville chaude comme une étuve » est :', o: ['une comparaison', 'une métaphore', 'une anaphore', 'une antithèse'], a: 0, e: 'Outil de comparaison « comme ».' },
+      { q: '« les égouts soufflaient par leurs bouches de granit » est :', o: ['une personnification', 'une litote', 'une gradation', 'une périphrase'], a: 0, e: 'On prête aux égouts une bouche et un souffle humains.' },
+      { q: '« une femme mariée ! une femme du monde ! du vrai monde ! » est :', o: ['une gradation', 'une antithèse', 'un euphémisme', 'une comparaison'], a: 0, e: 'Les termes sont de plus en plus forts.' },
+      { q: '« Comment se présenterait-elle ? » (pensée de Duroy sans guillemets) est du :', o: ['discours indirect libre', 'discours direct', 'discours indirect', 'récit au passé simple'], a: 0, e: 'On entend la pensée du personnage sans verbe introducteur ni guillemets.' },
+      { q: 'Dans Bel-Ami, la focalisation dominante est :', o: ['interne (on suit Duroy)', 'externe uniquement', 'omnisciente uniquement', 'il n\'y a pas de narrateur'], a: 0, e: 'Le lecteur voit souvent par les yeux de Duroy.' },
+      { q: 'Quelle femme Duroy épouse-t-il en premier ?', o: ['Madeleine Forestier', 'Suzanne Walter', 'Mme de Marelle', 'Mme Walter'], a: 0, e: 'Il épouse la veuve de Forestier, qui l\'aide à écrire ses articles ; il épousera Suzanne à la fin.' },
+      { q: '« Le monde est aux forts » montre que Duroy :', o: ['est prêt à tout pour réussir', 'est timide', 'refuse l\'argent', 'veut quitter Paris'], a: 0, e: 'C\'est la devise de l\'arriviste.' },
+    ],
+  },
+  {
+    id: 'fr-grumberg', short: 'La plus précieuse…', icon: 'PM', color: '#636E72',
+    title: 'Fiche livre : La plus précieuse des marchandises, Jean-Claude Grumberg (2019)',
+    html: `
+<h3>L'essentiel</h3>
+${B('def', '<b>Auteur</b> : Jean-Claude Grumberg (né en 1939), dramaturge ; son père a été déporté.<br><b>Genre</b> : un <b>conte</b> (« Il était une fois… »), court récit publié en 2019 (adapté en film d\'animation en 2024).<br><b>Contexte</b> : la <b>Seconde Guerre mondiale</b> et la <b>Shoah</b> (génocide des Juifs par les nazis).<br><b>Thèmes</b> : la déportation, l\'humanité au milieu de la barbarie, l\'amour maternel, l\'espoir.')}
+<h3>Résumé</h3>
+<p>Dans un grand bois vivent une <b>pauvre bûcheronne</b> et un pauvre bûcheron. Elle regarde passer les <b>trains</b> et croit qu'ils transportent des « marchandises ». Un jour, d'un wagon de déportés, un <b>père</b> jette son <b>bébé</b> (une petite fille, l'une de ses jumeaux), enveloppé dans un <b>châle de prière</b> (tallit). La bûcheronne recueille l'enfant : c'est pour elle « la plus précieuse des marchandises ». Elle l'élève malgré le danger et l'hostilité de son mari au début.</p>
+<h3>Les passages étudiés</h3>
+<ul>
+<li><b>Le bébé jeté du train</b> : un vieillard asthmatique crie « Ne fais pas ça ! » en <b>yiddish</b> ; l'instinct du père pour sauver son enfant ; <b>parallélismes</b> et <b>anaphores</b> ; présenté comme une fiction, une anecdote racontée.</li>
+<li><b>Chapitre 18 : la fin de la guerre</b> : la <b>libération des camps</b> (armée soviétique, en Pologne) ; têtes de mort des SS, crématoires ; les nazis veulent <b>effacer les traces du crime</b> ; « Tenir, tenir, ça va bien finir » (répétition, <b>discours indirect libre</b>).</li>
+</ul>
+${B('ex', '<b>Problématique</b> : comment une scène dramatique peut-elle donner une <b>lueur d\'espoir</b> ? → la forme du conte rend l\'horreur lisible pour tous, et le geste du père et de la bûcheronne montre que l\'humanité survit.')}
+${B('warn', 'Le titre est <b>ironique et bouleversant</b> : pour les nazis, les déportés sont traités comme des marchandises ; pour la bûcheronne, l\'enfant est la chose la plus précieuse au monde.')}`,
+    cards: [
+      ['Genre de La plus précieuse des marchandises', 'Un conte (« Il était une fois… »)'],
+      ['Auteur et date', 'Jean-Claude Grumberg, 2019'],
+      ['Contexte historique', 'Seconde Guerre mondiale, Shoah, déportation en train'],
+      ['Qui recueille le bébé ?', 'La pauvre bûcheronne'],
+      ['Dans quoi le bébé est-il enveloppé ?', 'Un châle de prière (tallit)'],
+      ['Langue du cri « Ne fais pas ça ! »', 'Le yiddish'],
+      ['Sens du titre', 'Les déportés traités comme des marchandises / l\'enfant, trésor le plus précieux'],
+      ['Que raconte le chapitre 18 ?', 'La fin de la guerre et la libération des camps'],
+    ],
+    qcm: [
+      { q: 'La plus précieuse des marchandises est :', o: ['un conte', 'une pièce de théâtre', 'un recueil de poèmes', 'une autobiographie'], a: 0, e: 'Il commence comme un conte : « Il était une fois… ».' },
+      { q: 'Le récit se déroule pendant :', o: ['la Seconde Guerre mondiale', 'la Révolution française', 'la Première croisade', 'la guerre du Péloponnèse'], a: 0, e: 'Les trains de déportés de la Shoah.' },
+      { q: 'Que croit transporter le train pour la bûcheronne ?', o: ['des marchandises', 'des soldats', 'du bois', 'des touristes'], a: 0, e: 'D\'où le titre : les déportés sont traités comme des marchandises.' },
+      { q: 'Le père jette son enfant du train pour :', o: ['le sauver', 'le punir', 'l\'abandonner par colère', 'le vendre'], a: 0, e: 'C\'est un geste d\'amour et d\'instinct pour lui donner une chance de vivre.' },
+      { q: 'Le bébé est enveloppé dans :', o: ['un châle de prière', 'un drapeau', 'un manteau militaire', 'un journal'], a: 0, e: 'Le châle de prière juif (tallit).' },
+      { q: 'Quel est l\'effet de la forme du conte ?', o: ['Rendre l\'horreur lisible et garder une lueur d\'espoir', 'Rendre le récit comique', 'Cacher la Shoah', 'Faire un récit scientifique'], a: 0, e: 'Le conte met à distance l\'horreur et montre que l\'humanité survit.' },
+      { q: 'Au chapitre 18, que veulent faire les nazis ?', o: ['Effacer les traces de leur crime', 'Libérer les déportés', 'Ouvrir les camps', 'Fêter la victoire'], a: 0, e: 'À la fin de la guerre, ils cherchent à effacer les preuves.' },
+      { q: '« Tenir, tenir, ça va bien finir » est :', o: ['une répétition (pensée du personnage)', 'une antithèse', 'une métaphore filée', 'une litote'], a: 0, e: 'Répétition de « tenir », en discours indirect libre.' },
+    ],
+  },
+  {
+    id: 'fr-khadra', short: 'Dieu n\'habite pas…', icon: 'DH', color: '#FDCB6E',
+    title: 'Fiche livre : Dieu n\'habite pas La Havane, Yasmina Khadra (2016)',
+    html: `
+<h3>L'essentiel</h3>
+${B('def', '<b>Auteur</b> : Yasmina Khadra, pseudonyme de <b>Mohammed Moulessehoul</b>, écrivain algérien (ancien officier de l\'armée, il a pris les prénoms de sa femme).<br><b>Genre</b> : roman, 2016.<br><b>Lieu</b> : <b>Cuba</b>, La Havane, à la fin de l\'ère Castro.<br><b>Thèmes</b> : la musique (la rumba), la vieillesse, la liberté, l\'amour, un pays qui change.')}
+<h3>Résumé (début du roman)</h3>
+<p><b>Juan Del Monte Jonava</b>, surnommé <b>« Don Fuego »</b>, est un chanteur de rumba d'une soixantaine d'années, célèbre dans les cabarets de La Havane. Avec l'essoufflement du régime castriste et les privatisations, il <b>perd son travail</b>. Errant dans la ville, il rencontre <b>Mayensi</b>, une jeune fille mystérieuse qui a fui sa campagne, et en tombe amoureux. Le roman suit ce dernier élan de vie d'un homme vieillissant dans un Cuba en pleine transformation.</p>
+${B('warn', 'Complète cette fiche avec ce que ton professeur a dit en cours (passages étudiés, fin du livre).')}
+<h3>Pistes d'analyse</h3>
+<ul><li>Un <b>narrateur à la 1re personne</b> (Don Fuego) : focalisation interne, nostalgie.</li>
+<li>Le titre : un pays où l'on a perdu ses repères, où la foi et l'espoir semblent absents.</li>
+<li>La musique comme <b>raison de vivre</b> et comme identité.</li>
+<li>Le contexte historique : la fin d'une époque politique à Cuba (Fidel Castro).</li></ul>`,
+    cards: [
+      ['Auteur de Dieu n\'habite pas La Havane', 'Yasmina Khadra (Mohammed Moulessehoul), écrivain algérien'],
+      ['Date de publication', '2016'],
+      ['Surnom du héros Juan Del Monte', '« Don Fuego »'],
+      ['Métier du héros', 'Chanteur de rumba dans les cabarets de La Havane'],
+      ['Jeune fille rencontrée par Don Fuego', 'Mayensi'],
+      ['Lieu et contexte', 'Cuba, fin de l\'ère Castro, privatisations'],
+    ],
+    qcm: [
+      { q: 'Yasmina Khadra est le pseudonyme de :', o: ['Mohammed Moulessehoul', 'Fabrice Caro', 'Jean-Claude Grumberg', 'Guy de Maupassant'], a: 0, e: 'Ancien officier algérien, il a pris les prénoms de sa femme.' },
+      { q: 'Le roman se déroule :', o: ['à Cuba', 'en Algérie', 'à Paris', 'au Mexique'], a: 0, e: 'À La Havane, capitale de Cuba.' },
+      { q: 'Don Fuego est :', o: ['un chanteur de rumba', 'un médecin', 'un soldat', 'un journaliste'], a: 0, e: 'Il chante la rumba dans les cabarets.' },
+      { q: 'Pourquoi Don Fuego perd-il son travail ?', o: ['Le régime change et privatise', 'Il est malade', 'Il part en exil', 'Il se dispute avec sa femme'], a: 0, e: 'Le régime castriste s\'essouffle et les établissements sont privatisés.' },
+      { q: 'Mayensi est :', o: ['une jeune fille qui a fui sa campagne', 'la fille de Don Fuego', 'une chanteuse célèbre', 'une policière'], a: 0, e: 'Don Fuego tombe amoureux de cette jeune fille mystérieuse.' },
+      { q: 'Le livre a été publié en :', o: ['2016', '1885', '2024', '1927'], a: 0, e: 'Dieu n\'habite pas La Havane : 2016.' },
+    ],
+  },
+  {
+    id: 'fr-alamo', short: 'Fort Alamo', icon: 'FA', color: '#A29BFE',
+    title: 'Fiche livre : Fort Alamo, Fabcaro (2024)',
+    html: `
+<h3>L'essentiel</h3>
+${B('def', '<b>Auteur</b> : <b>Fabcaro</b> (Fabrice Caro, né en 1973), auteur de bandes dessinées (<i>Zaï zaï zaï zaï</i>, scénariste d\'<i>Astérix</i>) et romancier (<i>Le Discours</i>, <i>Broadway</i>, <i>Samouraï</i>).<br><b>Genre</b> : roman, Gallimard, 2024.<br><b>Ton</b> : humour <b>absurde</b>, autodérision, <b>sarcasme</b>, mélancolie.')}
+<h3>Ce qu'il faut retenir</h3>
+<ul>
+<li>Un <b>narrateur à la 1re personne</b>, anti-héros ordinaire, qui commente sa vie avec ironie.</li>
+<li>Le <b>quotidien banal</b> (famille, travail, couple) devient comique par l'exagération et les situations absurdes.</li>
+<li>Le titre renvoie au <b>fort Alamo</b> (siège célèbre au Texas en 1836) : l'image d'un homme assiégé, qui résiste comme il peut.</li>
+<li>Derrière le rire : l'angoisse, la solitude, la difficulté à communiquer.</li>
+</ul>
+${B('warn', 'Fiche courte : complète-la avec le résumé et les passages étudiés en classe.')}
+<h3>Les outils de l'humour</h3>
+<ul><li><b>L'absurde</b> : des situations illogiques racontées sérieusement.</li>
+<li><b>L'ironie</b> : dire le contraire de ce qu'on pense.</li>
+<li><b>L'hyperbole</b> : l'exagération.</li>
+<li><b>Le décalage</b> entre la gravité du ton et la banalité de la situation.</li></ul>`,
+    cards: [
+      ['Vrai nom de Fabcaro', 'Fabrice Caro'],
+      ['Date de Fort Alamo', '2024 (Gallimard)'],
+      ['Ton de Fabcaro', 'Humour absurde, sarcasme, autodérision, mélancolie'],
+      ['Ironie', 'Dire le contraire de ce qu\'on pense pour se moquer'],
+      ['Absurde', 'Situation illogique racontée comme si elle était normale'],
+      ['Le fort Alamo historique', 'Siège au Texas (1836) : symbole d\'une résistance désespérée'],
+    ],
+    qcm: [
+      { q: 'Fabcaro est :', o: ['Fabrice Caro, auteur de BD et romancier', 'un peintre espagnol', 'un philosophe des Lumières', 'un chanteur de rumba'], a: 0, e: 'Auteur de <i>Zaï zaï zaï zaï</i>, du <i>Discours</i>, de <i>Fort Alamo</i>…' },
+      { q: 'Le ton de Fort Alamo est surtout :', o: ['humoristique et absurde', 'épique et guerrier', 'tragique et en vers', 'scientifique'], a: 0, e: 'Humour absurde, sarcasme et autodérision.' },
+      { q: 'Dire le contraire de ce que l\'on pense pour se moquer, c\'est :', o: ['l\'ironie', 'la litote', 'l\'anaphore', 'la comparaison'], a: 0, e: 'Procédé clé de l\'humour de Fabcaro.' },
+      { q: 'Fort Alamo est paru en :', o: ['2024', '2016', '1885', '2019'], a: 0, e: 'Gallimard, 2024.' },
+      { q: 'Le titre évoque :', o: ['un siège célèbre, l\'image d\'un homme assiégé', 'une plage', 'un roi de France', 'un tableau'], a: 0, e: 'Le fort Alamo (Texas, 1836) : résistance désespérée.' },
+    ],
+  },
+  {
+    id: 'fr-roman', short: 'Roman & histoire', icon: 'R', color: '#D63031',
+    title: 'Le roman et le récit du XVIIIe au XXIe siècle : littérature et histoire',
+    html: `
+<h3>Texte 1 : Voltaire, Candide (1759)</h3>
+${B('def', '<b>Voltaire</b> : philosophe des <b>Lumières</b> (XVIIIe s.) qui critique la société. <b>Candide</b> est un <b>conte philosophique</b> ; le titre est le nom du personnage principal. L\'épisode du <b>« nègre de Surinam »</b> dénonce l\'<b>esclavage</b> : « C\'est à ce prix que vous mangez du sucre en Europe ».')}
+<h3>Texte 2 : Stendhal, La Chartreuse de Parme (1839)</h3>
+<p>Fabrice del Dongo, jeune héros <b>idéaliste</b> qui admire <b>Napoléon</b>, se retrouve à la bataille de <b>Waterloo</b> sans rien comprendre : inexpérimenté, il ne mesure pas le danger. La guerre est vue par un regard naïf (<b>focalisation interne</b>), ce qui la démythifie.</p>
+<h3>Texte 3 : Malraux, La Condition humaine (1933) — l'incipit</h3>
+<ul><li><b>Roman historique</b> : Chine, <b>Shanghai, 21 mars 1927</b>, période pré-révolutionnaire (nationalistes de Tchang Kaï-chek alliés aux communistes).</li>
+<li><b>Tchen</b>, terroriste, doit tuer un homme endormi sous une moustiquaire. Début <b>in medias res</b> (au milieu de l'action).</li></ul>
+${B('ex', '<b>Problématique</b> : comment le romancier crée-t-il du <b>suspense</b> ?<br><b>I. Le débat intérieur de Tchen</b> : discours indirect libre, presque un roman policier, <b>antithèse</b> fermeté / « chair d\'homme », écriture <b>cinématographique</b> (lumière du building).<br><b>II. Un passage à l\'acte difficile</b> : dilemme entre ses idées et l\'acte (« Assassiner n\'est pas seulement tuer ») ; champ lexical du malaise ; scène immobile comme un arrêt sur image ; hyperbole.')}
+<h3>Méthode : le paragraphe argumenté</h3>
+<ol><li>Une phrase générale (thème, contexte).</li><li>2 à 4 arguments développés avec des <b>exemples</b> précis (« Dans… de…, le personnage de… »).</li><li>Une phrase <b>bilan</b>.</li></ol>`,
+    cards: [
+      ['Genre de Candide', 'Conte philosophique (Voltaire, Lumières)'],
+      ['Ce que dénonce « le nègre de Surinam »', 'L\'esclavage'],
+      ['In medias res', 'Le récit commence au milieu de l\'action'],
+      ['Incipit', 'Le début d\'un roman'],
+      ['Cadre de La Condition humaine', 'Shanghai, 21 mars 1927'],
+      ['Personnage de l\'incipit de Malraux', 'Tchen, qui doit tuer un homme endormi'],
+      ['Fabrice chez Stendhal', 'Jeune idéaliste, admirateur de Napoléon, perdu à Waterloo'],
+    ],
+    qcm: [
+      { q: 'Candide de Voltaire est :', o: ['un conte philosophique', 'un roman réaliste', 'une tragédie', 'un recueil de poèmes'], a: 0, e: 'Voltaire, philosophe des Lumières, utilise le conte pour critiquer la société.' },
+      { q: 'L\'épisode du « nègre de Surinam » dénonce :', o: ['l\'esclavage', 'la guerre de Cent Ans', 'la Révolution', 'la presse'], a: 0, e: '« C\'est à ce prix que vous mangez du sucre en Europe. »' },
+      { q: 'L\'incipit de La Condition humaine commence :', o: ['in medias res', 'par un portrait de l\'auteur', 'par la fin de l\'histoire', 'par une lettre'], a: 0, e: 'On est plongé directement dans l\'action : Tchen va tuer.' },
+      { q: 'La Condition humaine se déroule à :', o: ['Shanghai en 1927', 'Paris en 1885', 'Waterloo en 1815', 'La Havane'], a: 0, e: 'Chine pré-révolutionnaire, 21 mars 1927.' },
+      { q: 'Quel procédé Malraux utilise-t-il pour créer du suspense ?', o: ['Le débat intérieur de Tchen et une scène presque immobile', 'Un narrateur qui raconte la fin dès le début', 'Des dialogues comiques', 'Une chanson'], a: 0, e: 'Discours indirect libre, hésitation, arrêt sur image.' },
+      { q: 'Malraux a publié La Condition humaine en :', o: ['1933', '1759', '1885', '2019'], a: 0, e: 'Prix Goncourt 1933.' },
+      { q: 'Chez Stendhal, Fabrice à Waterloo est :', o: ['naïf et inexpérimenté', 'un général expérimenté', 'un espion anglais', 'absent de la bataille'], a: 0, e: 'Son regard naïf démythifie la guerre.' },
+    ],
+  },
+  {
+    id: 'fr-langue', short: 'Syntaxe & récit', icon: 'Ab', color: '#00CEC9',
+    title: 'Langue : formation des mots, syntaxe, discours et focalisation',
+    html: `
+<h3>1. Formation des mots</h3>
+${B('ex', '<b>in</b> | <b>contest</b>able | <b>ment</b> = <b>préfixe</b> + <b>radical</b> + <b>suffixe</b> (ici suffixe adverbial « -ment »).')}
+<h3>2. Relier les propositions</h3>
+<table class="tbl"><tr><th>Relation</th><th>Comment ?</th><th>Exemple</th></tr>
+<tr><td><b>Juxtaposition</b></td><td>ponctuation (virgule, point-virgule)</td><td>Je le vis, je marchai vers lui.</td></tr>
+<tr><td><b>Coordination</b></td><td>conjonction de coordination (mais, ou, et, donc, or, ni, car) ou adverbe (puis…)</td><td>Je pris le métro puis me rendis au travail.</td></tr>
+<tr><td><b>Subordination</b></td><td>principale + subordonnée (quand, que, parce que, qui…)</td><td>Quand je pris le métro, je trouvai qu'il y avait du monde.</td></tr></table>
+${B('def', '<b>Proposition subordonnée relative</b> : introduite par un <b>pronom relatif</b> (qui, que, quoi, dont, où, lequel…), elle complète un nom (l\'antécédent). Ex : « Le livre <u>que je lis</u> ».<br><b>Relative substantive</b> (sans antécédent) : elle a la fonction d\'un GN. Ex : « <u>Qui dort</u> dîne », « Je sais <u>ce que tu veux</u> ».')}
+<h3>3. Rapporter les paroles</h3>
+<ul><li><b>Discours direct</b> : guillemets, verbe de parole, temps du dialogue. « Je viendrai », dit-il.</li>
+<li><b>Discours indirect</b> : subordonnée introduite par un verbe de parole. Il dit qu'il viendrait.</li>
+<li><b>Discours indirect libre</b> : les pensées/paroles du personnage sont mêlées au récit, <b>sans guillemets ni verbe introducteur</b>. Viendrait-il ? Oui, il viendrait.</li></ul>
+<h3>4. Les points de vue (focalisations)</h3>
+<ul><li><b>Interne</b> : on voit par les yeux d'un personnage.</li>
+<li><b>Externe</b> : le narrateur décrit de l'extérieur, comme une caméra, sans connaître les pensées.</li>
+<li><b>Omnisciente</b> : le narrateur sait tout (pensées de tous, passé, futur).</li></ul>`,
+    cards: [
+      ['Préfixe / radical / suffixe de « incontestablement »', 'in- / contest / -able-ment'],
+      ['Juxtaposition', 'Propositions reliées par une ponctuation'],
+      ['Coordination', 'Propositions reliées par une conjonction de coordination (mais, ou, et, donc, or, ni, car)'],
+      ['Subordination', 'Une proposition principale + une proposition subordonnée'],
+      ['Pronoms relatifs', 'qui, que, quoi, dont, où, lequel…'],
+      ['Discours indirect libre', 'Paroles ou pensées mêlées au récit, sans guillemets ni verbe introducteur'],
+      ['Focalisation interne', 'On voit par les yeux d\'un personnage'],
+      ['Focalisation omnisciente', 'Le narrateur sait tout de tous les personnages'],
+    ],
+    qcm: [
+      { q: '« Je le vis, je marchai vers lui » : les propositions sont :', o: ['juxtaposées', 'coordonnées', 'subordonnées', 'relatives'], a: 0, e: 'Elles sont reliées par une simple virgule.' },
+      { q: '« Il pleut, donc je reste » : « donc » marque :', o: ['une coordination', 'une subordination', 'une juxtaposition', 'une relative'], a: 0, e: 'Donc fait partie de « mais, ou, et, donc, or, ni, car ».' },
+      { q: 'Dans « Le livre que je lis est long », « que je lis » est :', o: ['une subordonnée relative', 'une principale', 'une proposition coordonnée', 'un complément circonstanciel de temps'], a: 0, e: 'Introduite par le pronom relatif « que », elle complète l\'antécédent « livre ».' },
+      { q: 'Dans « incontestablement », « in- » est :', o: ['un préfixe', 'un suffixe', 'le radical', 'une terminaison verbale'], a: 0, e: 'Préfixe privatif placé avant le radical.' },
+      { q: 'Quel pronom n\'est PAS un pronom relatif ?', o: ['mais', 'dont', 'où', 'lequel'], a: 0, e: '« mais » est une conjonction de coordination.' },
+      { q: '« Viendrait-elle ? Il n\'en savait rien. » (sans guillemets) est du :', o: ['discours indirect libre', 'discours direct', 'discours indirect', 'dialogue théâtral'], a: 0, e: 'La pensée du personnage est fondue dans le récit.' },
+      { q: 'Un narrateur qui connaît les pensées de tous les personnages adopte une focalisation :', o: ['omnisciente', 'interne', 'externe', 'neutre seulement'], a: 0, e: 'Omniscient = qui sait tout.' },
+      { q: '« Quand je pris le métro, je trouvai qu\'il y avait du monde » contient :', o: ['des subordonnées', 'uniquement des juxtapositions', 'aucun verbe conjugué', 'une seule proposition'], a: 0, e: '« Quand je pris le métro » et « qu\'il y avait du monde » sont subordonnées à « je trouvai ».' },
+    ],
+  },
+  {
+    id: 'fr-figures', short: 'Figures de style', icon: '✎', color: '#E84393',
+    title: 'Les figures de style',
+    html: `
+<h3>Les figures d'analogie (rapprocher)</h3>
+<table class="tbl"><tr><th>Figure</th><th>Définition</th><th>Exemple</th></tr>
+<tr><td><b>Comparaison</b></td><td>rapproche 2 éléments avec un <b>outil</b> (comme, tel, pareil à…)</td><td>Paris chaude <u>comme</u> une étuve</td></tr>
+<tr><td><b>Métaphore</b></td><td>comparaison <b>sans outil</b></td><td>le filet de sa tendresse</td></tr>
+<tr><td><b>Personnification</b></td><td>donner des traits humains à une chose/un animal</td><td>la ville sue ; les égouts soufflaient</td></tr>
+<tr><td><b>Allégorie</b></td><td>représenter une idée abstraite par une image concrète</td><td>la Mort avec sa faux</td></tr></table>
+<h3>Les figures d'insistance</h3>
+<table class="tbl"><tr><th>Figure</th><th>Définition</th><th>Exemple</th></tr>
+<tr><td><b>Anaphore</b></td><td>répétition d'un mot <b>en début</b> de phrases/vers</td><td>Comment n'y ai-je pas songé ? Comment…</td></tr>
+<tr><td><b>Gradation</b></td><td>termes d'intensité <b>croissante</b></td><td>il la séduisait, la captivait, la conquérait</td></tr>
+<tr><td><b>Énumération</b></td><td>liste d'éléments</td><td>soins, attentes, galanteries, soupirs, cadeaux</td></tr>
+<tr><td><b>Hyperbole</b></td><td><b>exagération</b></td><td>je meurs de faim</td></tr>
+<tr><td><b>Parallélisme</b></td><td>même construction répétée</td><td>une voix jeune, une voix heureuse</td></tr></table>
+<h3>Les figures d'opposition et d'atténuation</h3>
+<table class="tbl"><tr><th>Figure</th><th>Définition</th><th>Exemple</th></tr>
+<tr><td><b>Antithèse</b></td><td>oppose 2 idées dans une phrase</td><td>fermeté / chair d'homme</td></tr>
+<tr><td><b>Oxymore</b></td><td>2 mots contraires <b>collés</b></td><td>cette obscure clarté</td></tr>
+<tr><td><b>Litote</b></td><td>dire moins pour suggérer plus</td><td>Va, je ne te hais point</td></tr>
+<tr><td><b>Euphémisme</b></td><td>adoucir une réalité dure</td><td>il nous a quittés (= il est mort)</td></tr>
+<tr><td><b>Périphrase</b></td><td>remplacer un mot par une expression</td><td>la Ville Lumière (Paris) ; « âme légère de poupée »</td></tr>
+<tr><td><b>Ironie</b></td><td>dire le contraire de ce qu'on pense</td><td>Bravo, quelle réussite ! (après un échec)</td></tr></table>
+${B('warn', '<b>Méthode</b> : on ne se contente jamais de nommer une figure. Toujours : <b>citation + figure + effet</b> (« la comparaison “chaude comme une étuve” souligne l\'atmosphère étouffante de Paris »).')}`,
+    cards: [
+      ['Comparaison', 'Rapprochement avec un outil (comme, tel, pareil à)'],
+      ['Métaphore', 'Rapprochement sans outil de comparaison'],
+      ['Personnification', 'Prêter des caractéristiques humaines à une chose ou un animal'],
+      ['Anaphore', 'Répétition d\'un mot en début de phrase ou de vers'],
+      ['Gradation', 'Suite de termes d\'intensité croissante'],
+      ['Hyperbole', 'Exagération'],
+      ['Antithèse vs oxymore', 'Antithèse : idées opposées dans la phrase. Oxymore : 2 mots contraires collés (« obscure clarté »)'],
+      ['Litote', 'Dire moins pour suggérer plus (« Je ne te hais point »)'],
+      ['Euphémisme', 'Atténuer une réalité pénible (« il s\'est éteint »)'],
+      ['Périphrase', 'Remplacer un mot par une expression (« le roi des animaux »)'],
+    ],
+    qcm: [
+      { q: '« Ses yeux brillaient comme des étoiles » :', o: ['comparaison', 'métaphore', 'anaphore', 'litote'], a: 0, e: 'Présence de l\'outil « comme ».' },
+      { q: '« Cette femme est une rose » :', o: ['métaphore', 'comparaison', 'gradation', 'euphémisme'], a: 0, e: 'Rapprochement sans outil de comparaison.' },
+      { q: '« Le vent hurlait dans la nuit » :', o: ['personnification', 'oxymore', 'litote', 'parallélisme'], a: 0, e: 'Hurler est une action humaine (ou animale) prêtée au vent.' },
+      { q: '« Va, cours, vole, et nous venge ! » :', o: ['gradation', 'antithèse', 'litote', 'périphrase'], a: 0, e: 'Les verbes vont en s\'intensifiant (Corneille).' },
+      { q: '« Cette obscure clarté » :', o: ['oxymore', 'antithèse', 'comparaison', 'hyperbole'], a: 0, e: 'Deux termes contraires directement accolés.' },
+      { q: '« Va, je ne te hais point » (= je t\'aime) :', o: ['litote', 'hyperbole', 'métaphore', 'anaphore'], a: 0, e: 'On dit moins pour faire entendre plus.' },
+      { q: '« Il nous a quittés » pour dire « il est mort » :', o: ['euphémisme', 'hyperbole', 'oxymore', 'gradation'], a: 0, e: 'On atténue une réalité pénible.' },
+      { q: '« Je meurs de soif » :', o: ['hyperbole', 'litote', 'euphémisme', 'antithèse'], a: 0, e: 'Exagération.' },
+      { q: '« Rome, l\'unique objet de mon ressentiment ! Rome… Rome… » : la répétition en tête est :', o: ['une anaphore', 'une litote', 'un oxymore', 'une périphrase'], a: 0, e: 'Répétition d\'un même mot en début de phrase.' },
+      { q: '« La Ville Lumière » pour Paris :', o: ['périphrase', 'métaphore filée', 'oxymore', 'litote'], a: 0, e: 'Une expression remplace le nom.' },
+      { q: '« Une voix jeune, une voix heureuse » :', o: ['parallélisme', 'oxymore', 'litote', 'euphémisme'], a: 0, e: 'Même construction répétée (nom + adjectif).' },
+    ],
+  },
+];
+
+// ================= HISTOIRE-GÉO =================
+const HG_CH = [
+  {
+    id: 'hg-period', short: 'Périodisation', icon: '⏳', color: '#B7791F',
+    title: 'Histoire : la périodisation (pourquoi découper le temps ?)',
+    html: `
+<p><b>Problématique</b> : pourquoi le découpage du temps utilisé en France ne va-t-il pas de soi ?</p>
+<h3>1. Les 4 grandes périodes (découpage français)</h3>
+<table class="tbl"><tr><th>Période</th><th>Début</th><th>Fin</th></tr>
+<tr><td><b>Antiquité</b></td><td>invention de l'écriture (≈ 3500 av. J.-C.)</td><td>chute de l'Empire romain d'Occident (<b>476</b>)</td></tr>
+<tr><td><b>Moyen Âge</b></td><td>476</td><td>Christophe Colomb en Amérique (<b>12 octobre 1492</b>)</td></tr>
+<tr><td><b>Époque moderne</b></td><td>1492</td><td>Révolution française (<b>14 juillet 1789</b>)</td></tr>
+<tr><td><b>Époque contemporaine</b></td><td>1789</td><td>aujourd'hui</td></tr></table>
+<h3>2. D'autres ruptures possibles</h3>
+<ul><li>Antiquité / Moyen Âge : 337 (Constantin chrétien), <b>392</b> (Théodose fait du christianisme la religion officielle), <b>395</b> (partage de l'empire).</li>
+<li>Moyen Âge / moderne : <b>1453</b> (prise de Constantinople) ou 1492.</li>
+<li>Moderne / contemporaine : 1792 (République), 1815…</li></ul>
+<h3>3. D'autres civilisations, d'autres découpages</h3>
+<p>Chine : période ancienne (premiers caractères chinois), période <b>impériale</b> à partir de <b>221 av. J.-C.</b> (<b>Qin Shi Huang</b>, 1er empereur), période contemporaine avec la <b>République</b> proclamée en <b>1911</b> (<b>Sun Yat-sen</b>).</p>
+<h3>4. Siècles, dynasties, époques</h3>
+${B('def', '<b>Calendrier grégorien</b> (1582) : calendrier solaire utilisé en Occident. Un siècle commence l\'année 1 : le XVIIIe siècle = <b>1701-1800</b>.')}
+<ul><li>Les historiens adaptent : le « <b>siècle des Lumières</b> » va de <b>1715</b> (mort de Louis XIV) à <b>1789</b>.</li>
+<li><b>Dynasties</b> : Tudor (1485-1603), Stuart (à partir de 1603).</li>
+<li><b>Époques</b> : entre-deux-guerres (1918-1939), Trente Glorieuses (1945-1975).</li></ul>
+${B('warn', 'Les noms des périodes sont des <b>constructions des historiens</b>, faites après coup : la périodisation n\'est pas naturelle.')}`,
+    cards: [
+      ['Les 4 périodes de l\'histoire', 'Antiquité, Moyen Âge, époque moderne, époque contemporaine'],
+      ['Début de l\'Antiquité', 'Invention de l\'écriture, vers 3500 av. J.-C.'],
+      ['476', 'Chute de l\'Empire romain d\'Occident : fin de l\'Antiquité'],
+      ['1492', 'Christophe Colomb en Amérique : début de l\'époque moderne'],
+      ['1789', 'Révolution française : début de l\'époque contemporaine'],
+      ['XVIIIe siècle', '1701-1800'],
+      ['Siècle des Lumières', '1715 (mort de Louis XIV) – 1789'],
+      ['221 av. J.-C. en Chine', 'Qin Shi Huang, premier empereur'],
+      ['1911 en Chine', 'Proclamation de la République par Sun Yat-sen'],
+    ],
+    qcm: [
+      { q: 'Le Moyen Âge commence en :', o: ['476', '1492', '1789', '3500 av. J.-C.'], a: 0, e: 'Chute de l\'Empire romain d\'Occident.' },
+      { q: 'L\'époque moderne commence en :', o: ['1492', '476', '1789', '1453 uniquement'], a: 0, e: 'Arrivée de Christophe Colomb en Amérique (12 octobre 1492). On propose parfois 1453.' },
+      { q: 'L\'Antiquité commence avec :', o: ['l\'invention de l\'écriture', 'la naissance de Rome', 'la fin de la préhistoire glaciaire', 'la mort d\'Auguste'], a: 0, e: 'Vers 3500 av. J.-C.' },
+      { q: 'Le XVIIIe siècle correspond aux années :', o: ['1701-1800', '1800-1899', '1700-1799', '1801-1900'], a: 0, e: 'Un siècle commence l\'année 1.' },
+      { q: 'Pour les historiens, le siècle des Lumières va de :', o: ['1715 à 1789', '1701 à 1800', '1789 à 1815', '1492 à 1789'], a: 0, e: 'De la mort de Louis XIV à la Révolution.' },
+      { q: 'Qui proclame la République en Chine en 1911 ?', o: ['Sun Yat-sen', 'Qin Shi Huang', 'Tchang Kaï-chek', 'Mao Zedong'], a: 0, e: 'Sun Yat-sen, premier président.' },
+      { q: 'Le calendrier grégorien est :', o: ['un calendrier solaire de 1582', 'un calendrier lunaire chinois', 'le calendrier de la Rome antique', 'un calendrier musulman'], a: 0, e: 'Instauré en 1582, toujours utilisé en Occident.' },
+      { q: 'Pourquoi la périodisation « ne va pas de soi » ?', o: ['C\'est une construction des historiens, variable selon les pays', 'Les dates sont inconnues', 'Elle est fixée par la loi', 'Elle est la même partout'], a: 0, e: 'Elle varie selon les civilisations et les choix des historiens.' },
+    ],
+  },
+  {
+    id: 'hg-athenes', short: 'Athènes', icon: 'Α', color: '#2D98DA',
+    title: 'Histoire : l\'empreinte athénienne (démocratie et impérialisme)',
+    html: `
+<p><b>Problématique</b> : pourquoi la démocratie athénienne et l'Empire romain sont-ils encore des modèles aujourd'hui ?</p>
+${B('def', '<b>Cité</b> : une ville et son territoire, avec une autorité politique. <b>Démocratie</b> : <i>dêmos</i> (peuple) + <i>kratos</i> (pouvoir).')}
+<h3>1. La naissance de la démocratie</h3>
+<ul><li>Vers 700 av. J.-C. : Athènes est une <b>oligarchie</b> (pouvoir d'une minorité d'aristocrates).</li>
+<li><b>508-507 av. J.-C.</b> : réformes de <b>Clisthène</b> → <b>isonomie</b> (égalité des citoyens devant la loi), création de la <b>Boulè</b>.</li></ul>
+<table class="tbl"><tr><th>Institution</th><th>Rôle</th></tr>
+<tr><td><b>Ecclésia</b></td><td>assemblée des citoyens : vote les lois, la guerre, le budget, l'ostracisme</td></tr>
+<tr><td><b>Boulè</b></td><td>conseil de <b>500</b> citoyens tirés au sort : prépare les lois</td></tr>
+<tr><td><b>Magistrats</b></td><td>exécutent : <b>stratèges</b> (élus, armée), archontes</td></tr>
+<tr><td><b>Héliée</b></td><td>tribunal populaire (justice)</td></tr></table>
+${B('warn', 'Seuls les <b>citoyens</b> votent : hommes, libres, nés de parents athéniens, majeurs. Femmes, esclaves et métèques (étrangers) sont exclus.')}
+<h3>2. Face aux Perses, Athènes devient puissante</h3>
+<ul><li><b>490</b> : victoire de <b>Marathon</b> ; <b>480</b> : victoire navale de <b>Salamine</b>.</li>
+<li><b>478</b> : <b>ligue de Délos</b>, alliance militaire de cités contre les Perses ; les alliés versent un tribut (<b>phoros</b>) → Athènes domine : c'est l'<b>impérialisme</b>.</li></ul>
+<h3>3. Le Ve siècle : Périclès</h3>
+<p><b>Périclès</b>, élu <b>stratège 15 fois</b> de suite à partir de 461. Il crée le <b>misthos</b> (indemnité pour siéger) afin que les pauvres participent. Il utilise le <b>trésor de la ligue</b> (transféré de Délos à Athènes en 454) pour construire le <b>Parthénon</b> sur l'Acropole : action ambiguë, contestée par les alliés (source : Plutarque, <i>Vie de Périclès</i>).</p>
+<h3>4. Les faiblesses</h3>
+<ul><li><b>431-404</b> : guerre du <b>Péloponnèse</b> contre <b>Sparte</b> ; Athènes vaincue en 404 → oligarchie des Trente, démocratie rétablie en 403.</li>
+<li><b>Philippe II de Macédoine</b> bat les Grecs à <b>Chéronée (338)</b>. En <b>322</b>, la démocratie athénienne est abolie.</li>
+<li><b>146 av. J.-C.</b> : la Grèce devient une province romaine.</li></ul>`,
+    cards: [
+      ['Clisthène (508-507 av. J.-C.)', 'Réformes fondatrices de la démocratie : isonomie, Boulè'],
+      ['Isonomie', 'Égalité des citoyens devant la loi'],
+      ['Ecclésia', 'Assemblée des citoyens qui vote les lois'],
+      ['Boulè', 'Conseil de 500 citoyens tirés au sort qui prépare les lois'],
+      ['Héliée', 'Tribunal populaire'],
+      ['Misthos', 'Indemnité versée aux citoyens pour participer à la vie politique'],
+      ['Ligue de Délos (478)', 'Alliance contre les Perses dominée par Athènes ; tribut = phoros'],
+      ['Marathon / Salamine', '490 / 480 av. J.-C. : victoires contre les Perses'],
+      ['Guerre du Péloponnèse', '431-404 av. J.-C., Athènes contre Sparte'],
+      ['Qui est exclu de la citoyenneté ?', 'Femmes, esclaves, métèques (étrangers)'],
+    ],
+    qcm: [
+      { q: 'Les réformes de Clisthène datent de :', o: ['508-507 av. J.-C.', '27 av. J.-C.', '212 apr. J.-C.', '1095'], a: 0, e: 'Naissance de la démocratie athénienne.' },
+      { q: 'La Boulè est composée de :', o: ['500 citoyens tirés au sort', 'tous les citoyens', '10 stratèges élus', 'juges professionnels'], a: 0, e: 'Elle prépare les lois votées par l\'Ecclésia.' },
+      { q: 'Quelle institution vote les lois ?', o: ['L\'Ecclésia', 'L\'Héliée', 'La Boulè', 'Le Sénat'], a: 0, e: 'L\'assemblée des citoyens.' },
+      { q: 'Qui pouvait voter à Athènes ?', o: ['Les hommes libres nés de parents athéniens', 'Tous les habitants', 'Les femmes et les hommes', 'Les métèques'], a: 0, e: 'Femmes, esclaves et métèques sont exclus.' },
+      { q: 'La ligue de Délos est fondée en :', o: ['478 av. J.-C.', '490 av. J.-C.', '338 av. J.-C.', '146 av. J.-C.'], a: 0, e: 'Alliance contre les Perses, dominée par Athènes.' },
+      { q: 'Le misthos sert à :', o: ['permettre aux citoyens pauvres de participer', 'payer les esclaves', 'financer la guerre contre Sparte', 'élire les stratèges'], a: 0, e: 'Indemnité créée sous Périclès.' },
+      { q: 'Périclès finance le Parthénon avec :', o: ['le trésor de la ligue de Délos', 'des impôts sur les esclaves', 'l\'or perse', 'les dons de Sparte'], a: 0, e: 'Un usage contesté par les alliés : c\'est l\'impérialisme athénien.' },
+      { q: 'La guerre du Péloponnèse oppose Athènes à :', o: ['Sparte', 'la Perse', 'Rome', 'la Macédoine'], a: 0, e: '431-404 av. J.-C. ; Athènes est vaincue.' },
+      { q: 'La bataille de Chéronée (338) voit la victoire de :', o: ['Philippe II de Macédoine', 'Périclès', 'Clisthène', 'Auguste'], a: 0, e: 'Les cités grecques perdent leur indépendance ; démocratie abolie en 322.' },
+      { q: 'La victoire navale de Salamine a lieu en :', o: ['480 av. J.-C.', '490 av. J.-C.', '404 av. J.-C.', '31 av. J.-C.'], a: 0, e: 'Marathon 490 (terre), Salamine 480 (mer).' },
+    ],
+  },
+  {
+    id: 'hg-rome', short: 'Rome', icon: 'R', color: '#C0392B',
+    title: 'Histoire : l\'empreinte romaine (de la République à l\'Empire)',
+    html: `
+<h3>1. Auguste et le Principat</h3>
+<ul><li><b>31 av. J.-C.</b> : Octave bat Marc-Antoine à <b>Actium</b>.</li>
+<li><b>16 janvier 27 av. J.-C.</b> : le Sénat lui donne le titre d'<b>Auguste</b> → naissance de l'<b>Empire</b> (le <b>Principat</b>).</li>
+<li>Il garde les institutions républicaines (Sénat, <b>SPQR</b> = <i>Senatus PopulusQue Romanus</i>) mais concentre les pouvoirs et prépare sa succession (Tibère).</li></ul>
+${B('ex', '<b>Statue d\'Auguste de Prima Porta</b> : général victorieux (<i>imperator</i>), geste de l\'<b>adlocutio</b> (prise de parole), cuirasse rappelant la victoire sur les Parthes, Cupidon = descendance de Vénus via Jules César → propagande.')}
+<h3>2. Un immense empire organisé</h3>
+<ul><li>En Italie, tous les hommes libres sont citoyens romains. Le reste est divisé en <b>provinces</b> : <b>sénatoriales</b> (pacifiées, ex : Gaule narbonnaise) et <b>impériales</b> (avec armée, ex : Bretagne).</li>
+<li>Le <b>limes</b> = frontière fortifiée (ex : <b>mur d'Hadrien</b>). Armée : légionnaires + auxiliaires.</li>
+<li>3 sortes de cités : de <b>droit romain</b>, de <b>droit latin</b>, <b>pérégrines</b> (habitants sujets).</li>
+<li><b>Édit de Caracalla (212)</b> : citoyenneté à <b>tous les hommes libres</b> de l'Empire.</li></ul>
+<h3>3. La romanisation</h3>
+<ul><li>Villes sur le modèle romain : plan en <b>damier</b>, forum, théâtre, amphithéâtre, aqueduc. Ex : <b>Nîmes</b> (colonie en 27 av. J.-C. : Maison carrée, arènes, pont du Gard).</li>
+<li>« <b>Du pain et des jeux</b> » (<i>panem et circenses</i>) offerts par l'empereur.</li>
+<li><b>Culte impérial</b> obligatoire ; les dieux locaux restent honorés (brassage religieux).</li></ul>
+<h3>4. Un empire qui se christianise</h3>
+<table class="tbl"><tr><th>Date</th><th>Événement</th></tr>
+<tr><td>312</td><td>Constantin vainc au pont Milvius</td></tr>
+<tr><td>313</td><td><b>Édit de Milan</b> : liberté de culte pour les chrétiens</td></tr>
+<tr><td>325</td><td>Concile de <b>Nicée</b></td></tr>
+<tr><td>330</td><td><b>Constantinople</b>, nouvelle capitale</td></tr>
+<tr><td>392</td><td>Théodose : christianisme <b>religion officielle</b></td></tr>
+<tr><td>395</td><td>Partage de l'Empire (Occident / Orient)</td></tr>
+<tr><td>476</td><td>Fin de l'Empire romain d'Occident</td></tr></table>`,
+    cards: [
+      ['Actium (31 av. J.-C.)', 'Octave bat Marc-Antoine'],
+      ['16 janvier 27 av. J.-C.', 'Octave reçoit le titre d\'Auguste : début de l\'Empire'],
+      ['SPQR', 'Senatus PopulusQue Romanus : le Sénat et le peuple romain'],
+      ['Limes', 'Frontière fortifiée de l\'Empire (ex : mur d\'Hadrien)'],
+      ['Édit de Caracalla (212)', 'Citoyenneté romaine pour tous les hommes libres de l\'Empire'],
+      ['Panem et circenses', 'Du pain et des jeux offerts au peuple'],
+      ['Édit de Milan (313)', 'Constantin autorise le christianisme'],
+      ['392', 'Théodose fait du christianisme la religion officielle'],
+      ['Provinces sénatoriales / impériales', 'Pacifiées / avec armée, contrôlées par l\'empereur'],
+    ],
+    qcm: [
+      { q: 'Octave devient Auguste en :', o: ['27 av. J.-C.', '31 av. J.-C.', '212', '476'], a: 0, e: 'Le 16 janvier 27 av. J.-C., titre accordé par le Sénat.' },
+      { q: 'La bataille d\'Actium oppose Octave à :', o: ['Marc-Antoine', 'Jules César', 'Hannibal', 'Constantin'], a: 0, e: '31 av. J.-C.' },
+      { q: 'L\'édit de Caracalla (212) :', o: ['donne la citoyenneté à tous les hommes libres', 'interdit le christianisme', 'crée le limes', 'partage l\'Empire'], a: 0, e: 'Il renforce la romanisation.' },
+      { q: 'Le mur d\'Hadrien est un exemple de :', o: ['limes', 'forum', 'aqueduc', 'culte impérial'], a: 0, e: 'Frontière fortifiée en Bretagne.' },
+      { q: 'Une province « impériale » est :', o: ['une province avec une armée, contrôlée par l\'empereur', 'une province pacifiée gérée par le Sénat', 'une cité grecque', 'l\'Italie'], a: 0, e: 'Les provinces pacifiées sont sénatoriales.' },
+      { q: 'L\'édit de Milan date de :', o: ['313', '392', '325', '476'], a: 0, e: 'Constantin accorde la liberté de culte.' },
+      { q: 'Le christianisme devient religion officielle en :', o: ['392 avec Théodose', '313 avec Constantin', '27 av. J.-C.', '476'], a: 0, e: 'Théodose, 392.' },
+      { q: 'Dans la statue de Prima Porta, le geste du bras levé est :', o: ['l\'adlocutio (prise de parole)', 'un salut militaire moderne', 'un geste de prière', 'un signe de défaite'], a: 0, e: 'Auguste s\'adresse aux soldats ou au peuple.' },
+      { q: 'Nîmes illustre :', o: ['la romanisation (Maison carrée, arènes)', 'la démocratie athénienne', 'la Reconquista', 'les croisades'], a: 0, e: 'Colonie romaine dès 27 av. J.-C.' },
+      { q: 'Constantinople devient capitale en :', o: ['330', '1204', '1453', '476'], a: 0, e: 'Fondée par Constantin.' },
+    ],
+  },
+  {
+    id: 'hg-medit', short: 'Méditerranée médiévale', icon: '✠', color: '#8E44AD',
+    title: 'Histoire : la Méditerranée médiévale, carrefour de trois civilisations',
+    html: `
+<p><b>Problématique</b> : pourquoi les 3 civilisations de la Méditerranée aux XIIe-XIIIe s. entretiennent-elles des relations aussi paradoxales ?</p>
+<table class="tbl"><tr><th>Civilisation</th><th>Religion</th><th>Centre</th></tr>
+<tr><td>Occident chrétien</td><td>catholique (pape)</td><td>Rome</td></tr>
+<tr><td>Empire byzantin</td><td>chrétien orthodoxe</td><td>Constantinople</td></tr>
+<tr><td>Monde musulman</td><td>islam</td><td>Bagdad, Le Caire, Cordoue…</td></tr></table>
+<p>Elles <b>échangent</b> (commerce, savoirs) mais se <b>font la guerre</b> (motifs religieux et territoriaux).</p>
+<h3>1. Les croisades</h3>
+${B('def', '<b>Croisade</b> : expédition militaire et religieuse des chrétiens contre les ennemis de leur foi, pour libérer Jérusalem. Les croisés portent une croix ; ils reçoivent l\'<b>indulgence plénière</b> (pardon des péchés).')}
+<table class="tbl"><tr><th>Date</th><th>Événement</th></tr>
+<tr><td>27 nov. <b>1095</b></td><td>Appel de <b>Clermont</b> par le pape <b>Urbain II</b></td></tr>
+<tr><td>15 juillet <b>1099</b></td><td>Prise de <b>Jérusalem</b> et massacre ; création des <b>États latins d'Orient</b></td></tr>
+<tr><td>1144</td><td>Chute d'Édesse</td></tr>
+<tr><td>1146</td><td><b>Bernard de Clairvaux</b> prêche la 2e croisade à <b>Vézelay</b></td></tr>
+<tr><td><b>1187</b></td><td><b>Saladin</b> reprend Jérusalem (Hattin)</td></tr>
+<tr><td><b>1204</b></td><td>4e croisade : <b>sac de Constantinople</b> par les croisés</td></tr>
+<tr><td><b>1291</b></td><td>Chute d'Acre : fin des États latins</td></tr></table>
+<p>Ordres religieux et militaires : <b>Templiers</b>, Hospitaliers.</p>
+<h3>2. La Reconquista (péninsule Ibérique)</h3>
+<p>Reconquête chrétienne soutenue par le pape : <b>1085</b> prise de Tolède, <b>1212</b> Las Navas de Tolosa, <b>1492</b> prise de <b>Grenade</b> (fin de la Reconquista).</p>
+<h3>3. Des échanges</h3>
+<ul><li>Savants musulmans : mathématiques, médecine, astronomie.</li>
+<li>Centres de <b>traduction</b> (grec/arabe → latin) : <b>Tolède</b>, <b>Palerme</b>. Pierre le Vénérable fait traduire le Coran en latin.</li>
+<li><b>Sicile normande</b> : chrétiens, musulmans et juifs cohabitent (mais quartiers séparés, mariages mixtes interdits). La <b>chapelle palatine</b> de Palerme mêle art latin, byzantin et musulman = <b>syncrétisme</b>.</li></ul>`,
+    cards: [
+      ['Appel de Clermont', '27 novembre 1095, pape Urbain II : lancement de la 1re croisade'],
+      ['Prise de Jérusalem', '15 juillet 1099'],
+      ['Saladin reprend Jérusalem', '1187'],
+      ['1204', 'Sac de Constantinople par les croisés (4e croisade)'],
+      ['1291', 'Fin des États latins d\'Orient (chute d\'Acre)'],
+      ['Reconquista : 3 dates', '1085 Tolède, 1212 Las Navas de Tolosa, 1492 Grenade'],
+      ['Indulgence plénière', 'Pardon de tous les péchés promis aux croisés'],
+      ['Syncrétisme', 'Mélange d\'éléments de cultures différentes (chapelle palatine)'],
+      ['Centres de traduction', 'Tolède et Palerme'],
+    ],
+    qcm: [
+      { q: 'Qui lance la 1re croisade à Clermont en 1095 ?', o: ['Le pape Urbain II', 'Bernard de Clairvaux', 'Saladin', 'Constantin'], a: 0, e: '27 novembre 1095.' },
+      { q: 'Jérusalem est prise par les croisés en :', o: ['1099', '1095', '1187', '1291'], a: 0, e: '15 juillet 1099.' },
+      { q: 'En 1187, Jérusalem est reprise par :', o: ['Saladin', 'Urbain II', 'les Byzantins', 'les Normands'], a: 0, e: 'Après la bataille de Hattin.' },
+      { q: 'En 1204, les croisés pillent :', o: ['Constantinople', 'Jérusalem', 'Grenade', 'Rome'], a: 0, e: 'La 4e croisade se retourne contre l\'Empire byzantin chrétien.' },
+      { q: 'La Reconquista s\'achève en 1492 avec la prise de :', o: ['Grenade', 'Tolède', 'Cordoue', 'Acre'], a: 0, e: 'Dernier royaume musulman d\'Espagne.' },
+      { q: 'Qui prêche la 2e croisade à Vézelay en 1146 ?', o: ['Bernard de Clairvaux', 'Urbain II', 'Pierre le Vénérable', 'Théodose'], a: 0, e: 'À la demande du pape Eugène III.' },
+      { q: 'La chapelle palatine de Palerme est un exemple de :', o: ['syncrétisme', 'croisade', 'Reconquista', 'schisme'], a: 0, e: 'Elle mêle arts latin, byzantin et musulman.' },
+      { q: 'L\'Empire byzantin est de religion :', o: ['chrétienne orthodoxe', 'catholique', 'musulmane', 'juive'], a: 0, e: 'Capitale : Constantinople.' },
+      { q: 'Les États latins d\'Orient disparaissent en :', o: ['1291', '1099', '1453', '1204'], a: 0, e: 'Chute d\'Acre.' },
+      { q: 'Tolède et Palerme sont célèbres pour :', o: ['leurs centres de traduction', 'leurs batailles navales', 'être des capitales byzantines', 'les Jeux olympiques'], a: 0, e: 'Textes grecs et arabes traduits en latin.' },
+    ],
+  },
+  {
+    id: 'hg-risques', short: 'Risques', icon: '🌋', color: '#E67E22',
+    title: 'Géographie : les sociétés face aux risques',
+    html: `
+<p><b>Problématique</b> : les sociétés peuvent-elles s'adapter à des risques toujours plus nombreux et violents ?</p>
+<h3>1. Le vocabulaire</h3>
+${B('def', '<b>Aléa</b> : phénomène dangereux qui peut se produire.<br><b>Enjeux</b> : vies et aménagements menacés.<br><b>Risque</b> = aléa × vulnérabilité (aléa + enjeux).<br><b>Catastrophe</b> : risque qui se réalise.<br><b>Vulnérabilité</b> : fragilité d\'une société face à un aléa.')}
+<h3>2. De nombreux risques</h3>
+<ul><li><b>Naturels</b> : séismes et volcans (plaques tectoniques, <b>ceinture de feu du Pacifique</b>, points chauds ; ex : séisme au Maroc 2023) ; <b>climatiques</b> : tempêtes, tornades (Grandes Plaines des États-Unis), <b>cyclones</b> (eaux &gt; 26 °C), inondations.</li>
+<li><b>Sanitaires</b> : épidémies (localisées) et <b>pandémies</b> (mondiales : VIH, Covid-19), favorisées par la mondialisation.</li>
+<li><b>Technologiques / industriels</b> : explosion du port de <b>Beyrouth (2020)</b>, marée noire de <b>Deepwater Horizon (2010)</b> dans le golfe du Mexique.</li></ul>
+<h3>3. Une vulnérabilité inégale</h3>
+<table class="tbl"><tr><th></th><th>Pays pauvres (IDH faible)</th><th>Pays riches (IDH élevé)</th></tr>
+<tr><td>Bilan humain</td><td><b>élevé</b> (manque de prévention, de secours)</td><td>plus faible</td></tr>
+<tr><td>Bilan matériel</td><td>plus faible</td><td><b>très coûteux</b></td></tr></table>
+<p><b>IDH</b> = PIB/hab + espérance de vie + scolarisation. La <b>métropolisation</b> et la <b>littoralisation</b> augmentent les enjeux.</p>
+<h3>4. Gérer les risques</h3>
+<ul><li><b>Prévision</b> : détecter le risque (surveillance).</li>
+<li><b>Prévention</b> : informer, limiter la construction en zone à risque, normes.</li>
+<li><b>Gestion de crise</b> : coordonner les secours, limiter les dégâts.</li>
+<li><b>Résilience</b> : capacité d'une société à se relever après une catastrophe.</li></ul>`,
+    cards: [
+      ['Aléa', 'Phénomène dangereux qui peut se produire'],
+      ['Enjeux', 'Personnes et biens menacés'],
+      ['Risque', 'Aléa × vulnérabilité (aléa + enjeux)'],
+      ['Catastrophe', 'Risque qui se réalise'],
+      ['Résilience', 'Capacité d\'une société à se relever après une catastrophe'],
+      ['Prévision vs prévention', 'Prévision : détecter. Prévention : informer et réduire l\'exposition'],
+      ['Ceinture de feu', 'Zone de volcans et séismes autour du Pacifique'],
+      ['Température pour un cyclone', 'Eaux de plus de 26 °C'],
+      ['IDH', 'Indice de développement humain : revenu, santé (espérance de vie), éducation'],
+    ],
+    qcm: [
+      { q: 'Le risque, c\'est :', o: ['la rencontre d\'un aléa et d\'enjeux vulnérables', 'uniquement l\'aléa', 'une catastrophe passée', 'un phénomène sans danger'], a: 0, e: 'Risque = aléa × vulnérabilité.' },
+      { q: 'Un aléa est :', o: ['un phénomène dangereux qui peut se produire', 'une personne menacée', 'une aide humanitaire', 'une loi'], a: 0, e: 'Ex : un séisme possible.' },
+      { q: 'Les cyclones se forment au-dessus d\'eaux de plus de :', o: ['26 °C', '10 °C', '0 °C', '40 °C'], a: 0, e: 'Eaux tropicales chaudes.' },
+      { q: 'L\'explosion du port de Beyrouth (2020) est un risque :', o: ['industriel / technologique', 'naturel', 'sanitaire', 'climatique'], a: 0, e: 'Lié à l\'activité humaine.' },
+      { q: 'Dans un pays à IDH faible, une catastrophe provoque surtout :', o: ['un bilan humain élevé', 'un coût matériel énorme mais peu de victimes', 'aucun dégât', 'une hausse de l\'IDH'], a: 0, e: 'Faute de prévention et de secours.' },
+      { q: 'La résilience est :', o: ['la capacité à se relever après une catastrophe', 'la prévision des séismes', 'un type de volcan', 'la mondialisation'], a: 0, e: 'Dernière étape de la gestion des risques.' },
+      { q: 'Informer la population et interdire de construire en zone inondable relève de :', o: ['la prévention', 'la prévision', 'la gestion de crise', 'la résilience'], a: 0, e: 'Prévenir = réduire l\'exposition avant la catastrophe.' },
+      { q: 'Une pandémie est :', o: ['une épidémie à l\'échelle mondiale', 'une épidémie très localisée', 'un risque industriel', 'un séisme'], a: 0, e: 'Ex : Covid-19, VIH.' },
+      { q: 'La ceinture de feu se situe autour de :', o: ['l\'océan Pacifique', 'l\'océan Atlantique', 'la Méditerranée', 'l\'Antarctique'], a: 0, e: 'Nombreux volcans et séismes.' },
+    ],
+  },
+  {
+    id: 'hg-methodes', short: 'Méthodes HG', icon: '✓', color: '#27AE60',
+    title: 'Méthodes : étude de document, croquis, question problématisée',
+    html: `
+<h3>1. L'étude critique de document(s)</h3>
+<ul><li><b>Présenter</b> : nature, auteur, date, source, idée générale, contexte.</li>
+<li><b>Introduction</b> : thème, contexte, présentation des documents, <b>problématique</b>, plan.</li>
+<li><b>Développement</b> : une idée + une <b>citation</b> du document + tes <b>connaissances</b>.</li>
+<li><b>Critique</b> : un document n'est jamais objectif (point de vue de l'auteur, propagande…).</li>
+<li><b>Conclusion</b> : bilan, limites du document.</li></ul>
+${B('warn', 'Erreurs à éviter : faire une dissertation sans le document, <b>paraphraser</b> (recopier en d\'autres mots), traiter les documents séparément.')}
+<h3>2. Le croquis</h3>
+${B('def', '<b>TOLE</b> : <b>T</b>itre, <b>O</b>rientation, <b>L</b>égende, <b>É</b>chelle.')}
+<ul><li>Légende organisée en <b>parties</b> (comme un plan).</li>
+<li>Figurés <b>de surface</b> (aplats de couleur), <b>ponctuels</b> (points), <b>linéaires</b> (flèches, traits).</li>
+<li>Ordre : d'abord les surfaces (crayons de couleur), puis ponctuels et linéaires (feutre), puis la nomenclature et le titre.</li>
+<li>Nomenclature : <b>ÉTATS</b> en majuscules noires, villes en minuscules noires, <b>OCÉANS</b> en majuscules bleues, mers en minuscules bleues.</li></ul>
+<h3>3. La réponse à une question problématisée</h3>
+<ul><li>Analyser le sujet : quoi ? quand ? qui ? où ?</li>
+<li>Plan en 2-3 parties : <b>chronologique</b>, <b>thématique</b> ou chrono-thématique.</li>
+<li>Intro : accroche, définition des termes, limites, problématique, annonce du plan.</li>
+<li>Un <b>exemple précis</b> par argument ; conclusion = bilan qui répond à la problématique.</li></ul>`,
+    cards: [
+      ['TOLE', 'Titre, Orientation, Légende, Échelle'],
+      ['3 types de figurés', 'De surface, ponctuels, linéaires'],
+      ['Comment écrire un nom d\'État sur un croquis ?', 'En majuscules noires'],
+      ['Comment écrire un nom d\'océan ?', 'En majuscules bleues'],
+      ['Paraphrase', 'Erreur : répéter le document avec d\'autres mots sans l\'expliquer'],
+      ['Présenter un document', 'Nature, auteur, date, source, contexte, idée générale'],
+      ['Types de plans', 'Chronologique, thématique, chrono-thématique'],
+    ],
+    qcm: [
+      { q: 'TOLE signifie :', o: ['Titre, Orientation, Légende, Échelle', 'Texte, Ordre, Lieu, Époque', 'Thème, Objet, Liste, Exemple', 'Titre, Origine, Lecture, Explication'], a: 0, e: 'Les 4 éléments obligatoires d\'une carte.' },
+      { q: 'Sur un croquis, on commence par :', o: ['les figurés de surface', 'le titre', 'la nomenclature', 'les flèches'], a: 0, e: 'Surfaces au crayon de couleur d\'abord, puis ponctuels/linéaires, puis noms et titre.' },
+      { q: 'Le nom d\'un océan s\'écrit :', o: ['en majuscules bleues', 'en minuscules noires', 'en majuscules noires', 'en rouge'], a: 0, e: 'Mers en minuscules bleues.' },
+      { q: 'Paraphraser un document, c\'est :', o: ['le répéter sans l\'expliquer', 'le critiquer', 'le présenter', 'le comparer'], a: 0, e: 'Il faut expliquer avec tes connaissances.' },
+      { q: 'Pourquoi critiquer un document ?', o: ['Parce qu\'il n\'est jamais totalement objectif', 'Parce qu\'il est toujours faux', 'Pour le recopier', 'Ce n\'est pas demandé'], a: 0, e: 'L\'auteur a un point de vue, un but.' },
+      { q: 'Une flèche sur un croquis est un figuré :', o: ['linéaire', 'de surface', 'ponctuel', 'textuel'], a: 0, e: 'Flux, frontières, axes…' },
+    ],
+  },
+];
+
+// ================= PHYSIQUE-CHIMIE =================
+const PC_CH = [
+  {
+    id: 'pc-mesure', short: 'Mesure & incertitude', icon: '±', color: '#0097E6',
+    title: 'Chapitre 0 : chiffres significatifs et incertitudes',
+    html: `
+<h3>1. Les chiffres significatifs</h3>
+${B('def', 'Les <b>chiffres significatifs</b> (c.s.) sont tous les chiffres d\'un nombre <b>sauf les zéros à gauche</b>.<br>0,0250 → 3 c.s. (2, 5, 0) ; 7,7 × 10³ → 2 c.s. ; 1500 → 4 c.s.')}
+<p>Un résultat de calcul a <b>autant de c.s. que la donnée qui en a le moins</b>. Utiliser l'écriture scientifique a × 10<sup>n</sup> (1 ≤ a &lt; 10).</p>
+<h3>2. Incertitude</h3>
+<ul><li>Une mesure n'est jamais exacte : on écrit <b>X = (x ± u(X)) unité</b>.</li>
+<li>u(X) s'écrit avec <b>2 chiffres significatifs au plus</b> (souvent 1) et x a le même nombre de décimales.</li>
+<li>Pour N mesures : valeur = moyenne, et u = σ / √N (σ = écart-type).</li></ul>
+${B('ex', 'ρ = (7,7 ± 0,3) × 10³ kg/m³. Fer : 7,87 × 10³ → compatible (écart 0,17 ≤ 0,3). Zinc : 7,14 × 10³ → écart 0,56 &gt; 0,3, non compatible. Le métal est du <b>fer</b>.')}
+${B('prop', 'Une mesure est <b>compatible</b> avec une valeur de référence si |x − x<sub>réf</sub>| ≤ u(X).')}`,
+    cards: [
+      ['Combien de c.s. dans 0,0250 ?', '3'],
+      ['Combien de c.s. dans 3,0 × 10⁵ ?', '2'],
+      ['Règle des c.s. pour un résultat', 'Autant de c.s. que la donnée qui en a le moins'],
+      ['Écriture d\'une mesure', 'X = (x ± u(X)) unité'],
+      ['Incertitude sur N mesures', 'u = σ / √N'],
+      ['Mesure compatible', '|x − x réf| ≤ u(X)'],
+    ],
+    qcm: [
+      { q: 'Combien de chiffres significatifs dans 0,0042 ?', o: ['2', '4', '5', '1'], a: 0, e: 'Les zéros à gauche ne comptent pas : 4 et 2.' },
+      { q: 'Combien de chiffres significatifs dans 12,00 ?', o: ['4', '2', '3', '1'], a: 0, e: 'Les zéros à droite comptent.' },
+      { q: 'On mesure ρ = (7,7 ± 0,3) × 10³ kg/m³. Quel métal est compatible ?', o: ['Fer (7,87 × 10³)', 'Zinc (7,14 × 10³)', 'Aucun', 'Les deux'], a: 0, e: '|7,87 − 7,7| = 0,17 ≤ 0,3 ; |7,14 − 7,7| = 0,56 > 0,3.' },
+      { q: 'L\'incertitude-type pour N mesures vaut :', o: ['σ / √N', 'σ × N', 'σ / N²', '√σ'], a: 0, e: 'Plus on fait de mesures, plus l\'incertitude baisse.' },
+      { q: '3,0 × 2,456 donne, avec le bon nombre de c.s. :', o: ['7,4', '7,368', '7', '7,37'], a: 0, e: '3,0 a 2 c.s. → résultat avec 2 c.s. : 7,4.' },
+    ],
+  },
+  {
+    id: 'pc-especes', short: 'Espèces chimiques', icon: '⚗', color: '#44BD32',
+    title: 'Chapitre 1 : identification des espèces chimiques',
+    html: `
+<h3>1. Corps purs et mélanges</h3>
+<ul><li><b>Entité chimique</b> : atome, molécule ou ion. <b>Espèce chimique</b> : ensemble d'entités identiques.</li>
+<li><b>Corps pur</b> : une seule espèce. <b>Mélange</b> : plusieurs espèces, <b>homogène</b> (on ne distingue qu'une phase) ou <b>hétérogène</b>. Deux liquides <b>miscibles</b> forment un mélange homogène.</li>
+<li>Pourcentage massique : p = m<sub>espèce</sub> / m<sub>totale</sub> × 100 (ex : laiton 65,0 % de cuivre).</li>
+<li><b>Air</b> : 78 % de diazote N₂, 21 % de dioxygène O₂, 1 % d'autres gaz ; ρ<sub>air</sub> ≈ 1,2 g/L.</li></ul>
+<h3>2. Caractéristiques physiques</h3>
+<ul><li>Un corps pur change d'état à <b>température constante</b> (palier) : eau, fusion 0 °C, ébullition 100 °C.</li>
+<li><b>Masse volumique</b> ρ = m / V. Eau : 1,00 g/mL = 1000 kg/m³ ; éthanol : 0,79 g/mL (ébullition 78 °C).</li>
+<li><b>Densité</b> d = ρ / ρ<sub>eau</sub> (<b>sans unité</b>) ; si d &lt; 1 le liquide flotte sur l'eau.</li>
+<li>Conversions : 1 m³ = 1000 L ; 1 L = 1000 mL ; 1 cm³ = 1 mL.</li></ul>
+<h3>3. Tests chimiques</h3>
+<table class="tbl"><tr><th>Espèce</th><th>Test</th><th>Résultat</th></tr>
+<tr><td>Eau</td><td>sulfate de cuivre anhydre</td><td>blanc → <b>bleu</b></td></tr>
+<tr><td>CO₂</td><td>eau de chaux</td><td><b>se trouble</b></td></tr>
+<tr><td>O₂</td><td>bûchette incandescente</td><td><b>se rallume</b></td></tr>
+<tr><td>H₂</td><td>flamme</td><td>petite <b>détonation</b> (« aboiement »)</td></tr></table>
+<h3>4. La chromatographie sur couche mince (CCM)</h3>
+<ul><li>Phase fixe (plaque de silice), <b>éluant</b> = phase mobile qui monte par <b>capillarité</b>.</li>
+<li>Ligne de dépôt au <b>crayon</b>, à 1 cm du bas, au-dessus de l'éluant.</li>
+<li>Rapport frontal : <b>R<sub>f</sub> = d<sub>espèce</sub> / d<sub>éluant</sub></b> (entre 0 et 1). Même hauteur = même espèce.</li></ul>`,
+    cards: [
+      ['Test de l\'eau', 'Sulfate de cuivre anhydre : blanc → bleu'],
+      ['Test du CO₂', 'L\'eau de chaux se trouble'],
+      ['Test du dioxygène', 'Une bûchette incandescente se rallume'],
+      ['Test du dihydrogène', 'Petite détonation à la flamme'],
+      ['Masse volumique', 'ρ = m / V'],
+      ['Densité', 'd = ρ / ρ eau, sans unité'],
+      ['Composition de l\'air', '78 % N₂, 21 % O₂, 1 % autres'],
+      ['Rapport frontal', 'Rf = distance espèce / distance éluant'],
+      ['Corps pur et changement d\'état', 'Température constante (palier)'],
+    ],
+    qcm: [
+      { q: 'Pour mettre en évidence le CO₂, on utilise :', o: ['l\'eau de chaux', 'le sulfate de cuivre anhydre', 'une bûchette incandescente', 'une flamme'], a: 0, e: 'L\'eau de chaux se trouble.' },
+      { q: 'Le sulfate de cuivre anhydre devient bleu en présence :', o: ['d\'eau', 'de dioxygène', 'de CO₂', 'de dihydrogène'], a: 0, e: 'Test de l\'eau.' },
+      { q: 'Une bûchette incandescente se rallume : c\'est du :', o: ['dioxygène', 'dihydrogène', 'diazote', 'dioxyde de carbone'], a: 0, e: 'O₂ entretient la combustion.' },
+      { q: 'Quelle est la proportion de diazote dans l\'air ?', o: ['78 %', '21 %', '1 %', '50 %'], a: 0, e: '78 % N₂, 21 % O₂.' },
+      { q: '50 mL d\'éthanol pèsent 39,5 g. Sa masse volumique est :', o: ['0,79 g/mL', '1,27 g/mL', '0,079 g/mL', '89,5 g/mL'], a: 0, e: 'ρ = m/V = 39,5/50 = 0,79 g/mL.' },
+      { q: 'La densité de l\'éthanol (ρ = 0,79 g/mL) vaut :', o: ['0,79', '0,79 g/mL', '790 kg/m³', '1,27'], a: 0, e: 'd = ρ/ρeau = 0,79/1,00 = 0,79, sans unité.' },
+      { q: 'En CCM, une tache monte à 3,0 cm et l\'éluant à 6,0 cm. Rf =', o: ['0,50', '2,0', '3,0', '9,0'], a: 0, e: 'Rf = 3,0/6,0 = 0,50.' },
+      { q: 'La ligne de dépôt d\'une CCM se trace :', o: ['au crayon, au-dessus du niveau de l\'éluant', 'au stylo, sous l\'éluant', 'au feutre, en haut', 'on n\'en trace pas'], a: 0, e: 'L\'encre migrerait ; et les dépôts ne doivent pas tremper dans l\'éluant.' },
+      { q: 'Un corps pur se reconnaît car pendant un changement d\'état :', o: ['sa température reste constante', 'sa température augmente toujours', 'sa masse change', 'il change de couleur'], a: 0, e: 'C\'est le palier de température.' },
+      { q: '1 cm³ =', o: ['1 mL', '1 L', '1 dm³', '10 mL'], a: 0, e: '1 dm³ = 1 L et 1 cm³ = 1 mL.' },
+    ],
+  },
+  {
+    id: 'pc-son', short: 'Le son', icon: '♪', color: '#9C88FF',
+    title: 'Chapitre 2 : émission et perception d\'un son',
+    html: `
+<h3>1. Émission et propagation</h3>
+<ul><li>Un son est produit par la <b>vibration</b> d'un objet (une <b>caisse de résonance</b> l'amplifie).</li>
+<li>Chaîne : <b>émetteur → milieu de propagation → récepteur</b>. Le son a besoin d'un <b>milieu matériel</b> : il ne se propage <b>pas dans le vide</b> (expérience de la cloche à vide).</li>
+<li>Vitesse : air ≈ <b>340 m/s</b>, eau ≈ 1500 m/s, acier ≈ 5000 m/s (lumière : 3 × 10⁸ m/s).</li></ul>
+${B('prop', '<b>v = d / Δt</b>. <b>Écho</b> : le son fait l\'aller-retour, donc D = v × Δt / 2 (ex : Δt = 1,2 s → D = 340 × 1,2 / 2 = 204 m).<br>Orage : 3 s entre l\'éclair et le tonnerre ≈ 1 km.')}
+<h3>2. Signal périodique</h3>
+<ul><li><b>Période T</b> (s) : durée d'un motif. Mesurer plusieurs motifs : T = Δt / N.</li>
+<li><b>Fréquence f = 1 / T</b> (Hz). Ex : T = 2,0 ms → f = 1 / 0,0020 = 500 Hz.</li>
+<li><b>Hauteur</b> = fréquence : son <b>aigu</b> = f grande, son <b>grave</b> = f petite. La₃ = 440 Hz.</li>
+<li>Infrasons &lt; 20 Hz (éléphants) ; <b>audibles 20 Hz – 20 kHz</b> ; ultrasons &gt; 20 kHz (chauves-souris).</li>
+<li><b>Timbre</b> = forme du signal. Son <b>pur</b> = sinusoïdal (diapason) ; son <b>composé</b> = instrument.</li></ul>
+<h3>3. Intensité et niveau sonore</h3>
+<ul><li>L'<b>amplitude</b> est liée à l'<b>intensité</b> I (W/m²). Le <b>niveau d'intensité sonore</b> L s'exprime en <b>décibels (dB)</b>.</li>
+<li>0 dB : seuil d'audibilité ; 60 dB : conversation ; 85 dB : dangereux au-delà de 8 h ; 100 dB : 15 min ; <b>120 dB : seuil de douleur</b>.</li>
+<li><b>+10 dB = intensité × 10</b> ; +3 dB divise par 2 la durée d'exposition acceptable ; bouchons ≈ −20 dB.</li></ul>`,
+    cards: [
+      ['Vitesse du son dans l\'air', '≈ 340 m/s'],
+      ['Le son dans le vide ?', 'Il ne se propage pas'],
+      ['Relation fréquence/période', 'f = 1 / T'],
+      ['Domaine audible', '20 Hz à 20 000 Hz'],
+      ['Hauteur d\'un son', 'Liée à la fréquence (aigu = f élevée)'],
+      ['Timbre', 'Forme du signal : distingue deux instruments'],
+      ['Seuil de douleur', '120 dB'],
+      ['+10 dB', 'Intensité sonore multipliée par 10'],
+      ['Distance d\'un obstacle par écho', 'D = v × Δt / 2'],
+    ],
+    qcm: [
+      { q: 'Le son ne se propage pas :', o: ['dans le vide', 'dans l\'eau', 'dans l\'acier', 'dans l\'air'], a: 0, e: 'Il lui faut un milieu matériel.' },
+      { q: 'Un signal de période T = 2,0 ms a une fréquence de :', o: ['500 Hz', '2 Hz', '0,5 Hz', '2000 Hz'], a: 0, e: 'f = 1/T = 1/0,0020 = 500 Hz.' },
+      { q: 'Un son de 30 kHz est :', o: ['un ultrason', 'un infrason', 'audible', 'un son grave'], a: 0, e: 'Au-delà de 20 kHz.' },
+      { q: 'L\'écho revient après 1,2 s (v = 340 m/s). La falaise est à :', o: ['204 m', '408 m', '283 m', '170 m'], a: 0, e: 'Aller-retour : D = 340 × 1,2 / 2 = 204 m.' },
+      { q: 'Plus un son est aigu :', o: ['plus sa fréquence est grande', 'plus sa période est grande', 'plus il est fort', 'plus il est lent'], a: 0, e: 'Hauteur = fréquence.' },
+      { q: 'Ce qui distingue un piano d\'une guitare jouant la même note :', o: ['le timbre', 'la fréquence', 'la vitesse du son', 'la période'], a: 0, e: 'Même hauteur, formes de signal différentes.' },
+      { q: 'Si le niveau sonore passe de 60 à 70 dB, l\'intensité :', o: ['est multipliée par 10', 'augmente de 10 %', 'double', 'ne change pas'], a: 0, e: '+10 dB = intensité × 10.' },
+      { q: 'Le seuil de douleur est d\'environ :', o: ['120 dB', '60 dB', '0 dB', '85 dB'], a: 0, e: '0 dB = seuil d\'audibilité, 120 dB = douleur.' },
+      { q: 'Sur un oscillogramme, 4 motifs durent 8,0 ms. T =', o: ['2,0 ms', '32 ms', '4,0 ms', '0,5 ms'], a: 0, e: 'T = Δt / N = 8,0 / 4 = 2,0 ms.' },
+      { q: 'Un son pur a un signal :', o: ['sinusoïdal', 'carré', 'quelconque', 'nul'], a: 0, e: 'Ex : le diapason.' },
+    ],
+  },
+  {
+    id: 'pc-noyau', short: 'Noyau de l\'atome', icon: '⚛', color: '#E1B12C',
+    title: 'Chapitre 3 : le noyau de l\'atome',
+    html: `
+<h3>1. Histoire</h3>
+<p>Thomson découvre l'<b>électron</b> (1897) ; <b>Rutherford</b> découvre le <b>noyau</b> (1911, feuille d'or) puis le proton (1919) ; Chadwick le <b>neutron</b> (1932).</p>
+<h3>2. Composition</h3>
+<table class="tbl"><tr><th>Particule</th><th>Charge</th><th>Masse</th></tr>
+<tr><td>Proton</td><td>+e</td><td>1,673 × 10⁻²⁷ kg</td></tr>
+<tr><td>Neutron</td><td>0</td><td>1,675 × 10⁻²⁷ kg</td></tr>
+<tr><td>Électron</td><td>−e</td><td>9,109 × 10⁻³¹ kg</td></tr></table>
+<p>Charge élémentaire : <b>e = 1,602 × 10⁻¹⁹ C</b>. Un nucléon est environ <b>2000 fois</b> (1836) plus lourd qu'un électron.</p>
+${B('def', 'Notation <b><sup>A</sup><sub>Z</sub>X</b> : <b>Z</b> = numéro atomique = nombre de <b>protons</b> ; <b>A</b> = nombre de masse = nombre de <b>nucléons</b> ; <b>N = A − Z</b> neutrons. Un atome est <b>neutre</b> : autant d\'électrons que de protons.')}
+<ul><li>Charge du noyau : Q = Z × e.</li>
+<li>Masse de l'atome ≈ masse du noyau ≈ <b>A × 1,67 × 10⁻²⁷ kg</b> (ex : or, A = 197 → 3,29 × 10⁻²⁵ kg).</li>
+<li><b>Isotopes</b> : même Z, A différent (ex : carbone 12 et 14).</li>
+<li>Taille : atome ≈ 10⁻¹⁰ m, noyau ≈ 10⁻¹⁵ m → rapport 10⁵ : l'atome est essentiellement <b>vide</b> (structure <b>lacunaire</b>).</li>
+<li><b>Ion</b> monoatomique : atome qui a gagné ou perdu des électrons. Ca²⁺ : 20 protons, 18 électrons.</li></ul>
+<p>Z à connaître : H 1, He 2, C 6, N 7, O 8, Na 11, Mg 12, Al 13, Cl 17, Ca 20, Fe 26, Cu 29, Au 79.</p>`,
+    cards: [
+      ['Z', 'Numéro atomique = nombre de protons'],
+      ['A', 'Nombre de masse = nombre de nucléons'],
+      ['Nombre de neutrons', 'N = A − Z'],
+      ['Charge élémentaire e', '1,602 × 10⁻¹⁹ C'],
+      ['Isotopes', 'Même Z, A différent'],
+      ['Taille atome / noyau', '10⁻¹⁰ m / 10⁻¹⁵ m (rapport 100 000)'],
+      ['Masse d\'un nucléon', '≈ 1,67 × 10⁻²⁷ kg'],
+      ['Ion Ca²⁺', '20 protons, 18 électrons'],
+      ['Qui a découvert le noyau ?', 'Rutherford (1911)'],
+    ],
+    qcm: [
+      { q: 'Pour ²³₁₁Na, le nombre de neutrons est :', o: ['12', '11', '23', '34'], a: 0, e: 'N = A − Z = 23 − 11 = 12.' },
+      { q: 'Z représente le nombre de :', o: ['protons', 'neutrons', 'nucléons', 'molécules'], a: 0, e: 'Numéro atomique.' },
+      { q: 'Deux isotopes ont :', o: ['le même Z mais un A différent', 'le même A mais un Z différent', 'des électrons différents uniquement', 'la même masse'], a: 0, e: 'Ex : ¹²C et ¹⁴C.' },
+      { q: 'L\'ion Ca²⁺ (Z = 20) possède :', o: ['18 électrons', '20 électrons', '22 électrons', '2 électrons'], a: 0, e: 'Il a perdu 2 électrons.' },
+      { q: 'L\'atome a une structure lacunaire car :', o: ['le noyau est 100 000 fois plus petit que l\'atome', 'il n\'a pas de noyau', 'les électrons sont dans le noyau', 'il est très lourd'], a: 0, e: '10⁻¹⁰ m / 10⁻¹⁵ m = 10⁵.' },
+      { q: 'La charge du noyau de carbone (Z = 6) vaut :', o: ['6 × 1,602 × 10⁻¹⁹ C', '0 C', '−6e', '12e'], a: 0, e: 'Q = Z × e ≈ 9,6 × 10⁻¹⁹ C.' },
+      { q: 'La masse d\'un atome est concentrée :', o: ['dans le noyau', 'dans les électrons', 'dans le vide', 'de façon égale partout'], a: 0, e: 'Un nucléon pèse ~2000 fois plus qu\'un électron.' },
+      { q: 'Qui a découvert le noyau atomique ?', o: ['Rutherford', 'Thomson', 'Chadwick', 'Newton'], a: 0, e: 'Expérience de la feuille d\'or, 1911.' },
+      { q: 'Un atome est électriquement neutre car il a :', o: ['autant d\'électrons que de protons', 'autant de neutrons que de protons', 'aucun électron', 'autant de nucléons que d\'électrons'], a: 0, e: 'Les charges +e et −e se compensent.' },
+    ],
+  },
+  {
+    id: 'pc-solutions', short: 'Solutions aqueuses', icon: '💧', color: '#00A8FF',
+    title: 'Chapitre 4 : les solutions aqueuses',
+    html: `
+<h3>1. Vocabulaire</h3>
+${B('def', '<b>Solution</b> = <b>soluté</b> (espèce dissoute) + <b>solvant</b> (qui dissout). Si le solvant est l\'eau : solution <b>aqueuse</b> (notée aq). Solution ionique (conduit le courant) ou moléculaire (ne conduit pas).')}
+<h3>2. Concentration en masse</h3>
+${B('prop', '<b>C<sub>m</sub> = m / V</b> en g/L (m en g, V en L).')}
+<ul><li>Sérum physiologique : 9,0 g/L (4,5 g de sel dans 500 mL).</li>
+<li>Ex : 100 mL à 1,0 g/L contient m = C<sub>m</sub> × V = 1,0 × 0,100 = 0,10 g.</li>
+<li><b>Solubilité</b> : masse maximale qu'on peut dissoudre par litre ; au-delà la solution est <b>saturée</b>.</li>
+<li><b>Échelle de teinte</b> : on compare la couleur pour estimer une concentration.</li></ul>
+<h3>3. La dilution</h3>
+${B('prop', 'Lors d\'une dilution, la <b>masse de soluté se conserve</b> :<br><b>C<sub>mère</sub> × V<sub>mère</sub> = C<sub>fille</sub> × V<sub>fille</sub></b><br>Facteur de dilution : <b>F = C<sub>mère</sub> / C<sub>fille</sub> = V<sub>fille</sub> / V<sub>mère</sub></b> (F &gt; 1).')}
+${B('ex', 'Diluer 10 fois pour obtenir 100,0 mL : prélever V<sub>mère</sub> = 100,0 / 10 = 10,0 mL avec une <b>pipette jaugée</b>, verser dans une <b>fiole jaugée</b> de 100,0 mL, compléter avec de l\'eau jusqu\'au trait de jauge, boucher et agiter.')}`,
+    cards: [
+      ['Soluté / solvant', 'Soluté : espèce dissoute. Solvant : liquide qui dissout'],
+      ['Concentration en masse', 'Cm = m / V (g/L)'],
+      ['Conservation lors d\'une dilution', 'Cmère × Vmère = Cfille × Vfille'],
+      ['Facteur de dilution', 'F = Cmère / Cfille = Vfille / Vmère'],
+      ['Solution saturée', 'On ne peut plus dissoudre de soluté'],
+      ['Sérum physiologique', '9,0 g/L de chlorure de sodium'],
+      ['Matériel de dilution', 'Pipette jaugée + fiole jaugée'],
+    ],
+    qcm: [
+      { q: 'On dissout 4,5 g de sel dans 500 mL. Cm =', o: ['9,0 g/L', '2,25 g/L', '0,009 g/L', '4,5 g/L'], a: 0, e: 'Cm = 4,5 / 0,500 = 9,0 g/L.' },
+      { q: 'Quelle masse de soluté dans 100 mL d\'une solution à 1,0 g/L ?', o: ['0,10 g', '100 g', '1,0 g', '10 g'], a: 0, e: 'm = Cm × V = 1,0 × 0,100 = 0,10 g.' },
+      { q: 'Une solution de 2,0 g/L est diluée 4 fois. Sa concentration devient :', o: ['0,50 g/L', '8,0 g/L', '2,0 g/L', '6,0 g/L'], a: 0, e: 'Cfille = Cmère / F = 2,0 / 4.' },
+      { q: 'Pour diluer 10 fois et obtenir 50,0 mL, on prélève :', o: ['5,0 mL de solution mère', '500 mL', '10 mL', '50 mL'], a: 0, e: 'Vmère = Vfille / F = 50,0 / 10 = 5,0 mL.' },
+      { q: 'Lors d\'une dilution, ce qui se conserve, c\'est :', o: ['la masse de soluté', 'la concentration', 'le volume', 'la couleur'], a: 0, e: 'On ajoute seulement du solvant.' },
+      { q: 'Dans l\'eau sucrée, le soluté est :', o: ['le sucre', 'l\'eau', 'le verre', 'l\'air'], a: 0, e: 'L\'eau est le solvant.' },
+      { q: 'Une solution dans laquelle on ne peut plus dissoudre de soluté est :', o: ['saturée', 'diluée', 'mère', 'ionique'], a: 0, e: 'On a atteint la solubilité.' },
+      { q: 'Pour préparer précisément une solution fille, on utilise :', o: ['une fiole jaugée', 'un bécher', 'une éprouvette à pied', 'un verre'], a: 0, e: 'Avec une pipette jaugée pour le prélèvement.' },
+    ],
+  },
+];
+
+const SUBJECTS = [
+  { id: 'maths', name: 'Maths', icon: '∑', color: '#6C5CE7', special: true },
+  { id: 'fr', name: 'Français', icon: '✒️', color: '#E17055', chapters: FR_CH },
+  { id: 'hg', name: 'Histoire-Géo', icon: '🌍', color: '#B7791F', chapters: HG_CH },
+  { id: 'pc', name: 'Physique-Chimie', icon: '🧪', color: '#0097E6', chapters: PC_CH },
+  { id: 'ses', name: 'SES', icon: '📊', color: '#00B894', chapters: SES_CH },
+  { id: 'svt', name: 'SVT', icon: '🧬', color: '#4CAF50', chapters: [] },
+  { id: 'emc', name: 'EMC', icon: '⚖️', color: '#5F7A8A', chapters: [] },
+  { id: 'en', name: 'Anglais', icon: '🇬🇧', color: '#3867D6', chapters: [] },
+  { id: 'es', name: 'Espagnol', icon: '🇪🇸', color: '#EB3B5A', chapters: [] },
+];
+const SUBJ_CHAPTERS = SUBJECTS.flatMap(s => (s.chapters || []).map(c => Object.assign(c, { subj: s.id })));

@@ -284,7 +284,26 @@ const CHAPTERS = [
 
 <h3>4. Équation produit nul</h3>
 <div class="box prop"><b>Un produit de facteurs est nul si et seulement si l'un au moins de ses facteurs est nul.</b><br>A × B = 0 ⇔ A = 0 ou B = 0.</div>
-<div class="box ex"><b>Ex 118 a)</b> 5x(6x + 2) = 0 ⇔ 5x = 0 ou 6x + 2 = 0 ⇔ x = 0 ou x = −1/3. <b>S = {−1/3 ; 0}</b>.<br><b>Ex 118 b)</b> (x/7 + 2)(1 − x) = 0 ⇔ x/7 = −2 ou x = 1 ⇔ <b>S = {−14 ; 1}</b>.</div>`,
+<div class="box ex"><b>Ex 118 a)</b> 5x(6x + 2) = 0 ⇔ 5x = 0 ou 6x + 2 = 0 ⇔ x = 0 ou x = −1/3. <b>S = {−1/3 ; 0}</b>.<br><b>Ex 118 b)</b> (x/7 + 2)(1 − x) = 0 ⇔ x/7 = −2 ou x = 1 ⇔ <b>S = {−14 ; 1}</b>.</div>
+
+<h3>5. Équations : la méthode générale</h3>
+<div class="box prop">On a le droit, <b>des deux côtés en même temps</b> : d'ajouter/soustraire le même nombre (ou les mêmes x) ; de multiplier/diviser par le même nombre <b>non nul</b>.</div>
+<p>Selon la forme de l'équation :</p>
+<ul><li><b>1er degré</b> (ax + b = cx + d) : x d'un côté, nombres de l'autre, on divise.</li>
+<li><b>Avec x²</b> : on met tout d'un côté (… = 0), on <b>factorise</b> (facteur commun ou a² − b² = (a − b)(a + b)), puis <b>produit nul</b>.</li>
+<li><b>x² = k</b> : si k > 0, x = √k ou x = −√k ; si k = 0, x = 0 ; si k < 0, <b>aucune solution</b>.</li>
+<li><b>Avec x au dénominateur</b> : équation quotient (ci-dessous).</li></ul>
+<div class="box ex">x² = 4x ⇔ x² − 4x = 0 ⇔ x(x − 4) = 0 ⇔ x = 0 ou x = 4. <b>S = {0 ; 4}</b> (ne surtout pas diviser par x : on perdrait 0 !)<br>x² − 25 = 0 ⇔ (x − 5)(x + 5) = 0 ⇔ <b>S = {−5 ; 5}</b>.</div>
+
+<h3>6. Discussion du dénominateur (valeur interdite)</h3>
+<div class="box prop">On ne divise <b>jamais par 0</b>. Dans A(x)/B(x), les valeurs de x qui annulent le dénominateur B(x) sont <b>interdites</b> : on les cherche en résolvant <b>B(x) = 0</b>.</div>
+<div class="box ex">(2x + 1)/(x − 3) : x − 3 = 0 ⇔ x = 3. <b>3 est une valeur interdite</b> ; l'expression existe pour x ≠ 3, c'est-à-dire sur ℝ \ {3}.<br>5/(2x + 8) : 2x + 8 = 0 ⇔ x = −4 → valeur interdite −4.</div>
+
+<h3>7. Équation quotient A(x)/B(x) = 0</h3>
+<div class="box prop"><b>Un quotient est nul si et seulement si son numérateur est nul ET son dénominateur n'est pas nul.</b><br>A(x)/B(x) = 0 ⇔ A(x) = 0 et B(x) ≠ 0.</div>
+<p><b>Méthode en 3 étapes :</b> ① valeur(s) interdite(s) : B(x) = 0 ; ② on résout A(x) = 0 ; ③ on <b>enlève</b> des solutions les valeurs interdites.</p>
+<div class="box ex">(x − 2)/(x + 5) = 0 : interdite −5 ; x − 2 = 0 ⇔ x = 2 ≠ −5 → <b>S = {2}</b>.<br>(x − 3)/(x − 3)… attention : (2x − 6)/(x − 3) = 0 : interdite 3 ; 2x − 6 = 0 ⇔ x = 3 = valeur interdite → <b>S = ∅</b>.<br>(x² − 1)/(x + 1) = 0 : interdite −1 ; x² − 1 = 0 ⇔ x = 1 ou x = −1 ; on enlève −1 → <b>S = {1}</b>.</div>
+<p><b>Si le second membre n'est pas 0</b> : A(x)/B(x) = k ⇔ A(x) = k × B(x) avec B(x) ≠ 0 (produit en croix), puis on vérifie que la solution n'est pas interdite.</p>`,
     cards: [
       ['(a + b)² = ?', 'a² + 2ab + b²'],
       ['(a − b)² = ?', 'a² − 2ab + b²'],
@@ -292,12 +311,24 @@ const CHAPTERS = [
       ['Règle du produit nul ?', 'A × B = 0 ⇔ A = 0 ou B = 0.'],
       ['Résoudre 5x(6x + 2) = 0', 'x = 0 ou x = −1/3'],
       ['(4x+3)/5 = (2x−1)/6 : 1re étape ?', 'Produit en croix : 6(4x + 3) = 5(2x − 1).'],
+      ['Valeur interdite de (x + 1)/(x − 4) ?', 'x − 4 = 0 ⇔ x = 4 : 4 est interdite.'],
+      ['A(x)/B(x) = 0 ⇔ ?', 'A(x) = 0 ET B(x) ≠ 0.'],
+      ['(2x − 6)/(x − 3) = 0 : solution ?', 'Aucune ! x = 3 annule le numérateur mais c\'est la valeur interdite → S = ∅.'],
+      ['x² = 4x : pourquoi ne pas diviser par x ?', 'On perdrait la solution x = 0. On factorise : x(x − 4) = 0 → S = {0 ; 4}.'],
+      ['x² = −9 : solutions ?', 'Aucune : un carré est toujours ≥ 0. S = ∅.'],
     ],
   },
 ];
 
 // ---------- QCM (tout le programme depuis septembre) ----------
 const QCM = [
+  { c: 'calcul', q: 'La valeur interdite de (3x + 1)/(x + 7) est :', o: ['−7', '7', '−1/3', 'aucune'], a: 0, e: 'Le dénominateur x + 7 s\'annule pour x = −7 : on ne peut pas diviser par 0.' },
+  { c: 'calcul', q: '(x − 5)/(x + 2) = 0 a pour solution(s) :', o: ['S = {5}', 'S = {−2}', 'S = {5 ; −2}', 'S = ∅'], a: 0, e: 'Numérateur nul : x = 5, et 5 ≠ −2 (valeur interdite). S = {5}.' },
+  { c: 'calcul', q: '(4x − 8)/(x − 2) = 0 a pour solution(s) :', o: ['S = {2}', 'S = ∅', 'S = {−2}', 'S = {4 ; 2}'], a: 1, e: '4x − 8 = 0 ⇔ x = 2, mais 2 est la valeur interdite (dénominateur nul). Donc S = ∅.' },
+  { c: 'calcul', q: 'Un quotient A/B est nul si et seulement si :', o: ['A = 0 et B ≠ 0', 'A = 0 ou B = 0', 'B = 0', 'A = B'], a: 0, e: 'Le numérateur doit être nul et le dénominateur non nul.' },
+  { c: 'calcul', q: 'Les solutions de x² = 7x sont :', o: ['{0 ; 7}', '{7}', '{−7 ; 7}', '{0}'], a: 0, e: 'x² − 7x = 0 ⇔ x(x − 7) = 0 ⇔ x = 0 ou x = 7. Diviser par x ferait perdre 0.' },
+  { c: 'calcul', q: 'L\'équation x² = −4 a :', o: ['aucune solution', 'deux solutions −2 et 2', 'une solution −2', 'une solution 2'], a: 0, e: 'Un carré est toujours positif ou nul : x² = −4 est impossible.' },
+  { c: 'calcul', q: 'x² − 16 = 0 équivaut à :', o: ['(x − 4)(x + 4) = 0', '(x − 4)² = 0', 'x = 4', '(x − 8)(x + 8) = 0'], a: 0, e: 'a² − b² = (a − b)(a + b) avec a = x, b = 4. S = {−4 ; 4}.' },
   // ensembles
   { c: 'ensembles', q: 'Lequel de ces nombres est décimal ?', o: ['1/3', '7/4', '√2', 'π'], a: 1, e: '7/4 = 1,75 = 175/10², donc 7/4 ∈ 𝔻.' },
   { c: 'ensembles', q: '√2 est un nombre…', o: ['décimal', 'entier', 'irrationnel (réel non rationnel)', 'rationnel'], a: 2, e: '√2 ne peut pas s\'écrire a/b : il est irrationnel, donc seulement dans ℝ.' },
