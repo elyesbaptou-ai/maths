@@ -354,6 +354,146 @@ ${B('ex', '<b>Problématique possible</b> : comment Fabcaro fait-il rire avec la
     ],
   },
   {
+    id: 'fr-nommur', short: 'Le Nom sur le mur', icon: 'NM', color: '#A29BFE',
+    title: 'Fiche livre : Le Nom sur le mur, Hervé Le Tellier (2024)',
+    html: `
+<h3>Carte d'identité du livre</h3>
+${B('def', '<b>Auteur</b> : <b>Hervé Le Tellier</b> (né en 1957), prix <b>Goncourt 2020</b> pour <i>L\'Anomalie</i>, membre et président de l\'<b>Oulipo</b> (groupe d\'écrivains qui joue avec les contraintes d\'écriture, comme Perec et Queneau).<br><b>Genre</b> : <b>récit</b> à mi-chemin entre l\'<b>enquête</b>, la biographie et l\'autobiographie ; illustré de photos et de documents.<br><b>Parution</b> : Gallimard, <b>avril 2024</b>, environ 170 pages. En poche chez Folio.')}
+<h3>Résumé</h3>
+<p><b>Le point de départ.</b> Hervé Le Tellier achète une maison dans la <b>Drôme provençale</b>. Sur un mur, il découvre un nom gravé : <b>André Chaix</b>. Il apprend qu'il s'agit d'un jeune <b>résistant</b> tué par les soldats allemands en <b>1944</b>, à <b>20 ans</b>.</p>
+<p><b>L'enquête.</b> L'auteur ne sait presque rien de lui et part à sa recherche à partir de traces fragmentaires : témoignages, archives, une exposition sur la Résistance dans la Drôme (avec des photos d'André et de son frère), une boîte contenant ses papiers d'identité et l'article de journal annonçant ses obsèques. Il découvre un jeune homme ordinaire, fils de boulanger, amoureux de sa fiancée <b>Simone</b>, engagé dans le maquis.</p>
+<p><b>Les réflexions.</b> Le récit s'élargit : l'auteur s'interroge sur l'<b>Occupation</b>, la <b>collaboration</b>, ce qui pousse les uns à résister et les autres à obéir. Il convoque le film <i>Nuit et Brouillard</i> (Resnais, 1956), l'<b>expérience de Milgram</b> sur la soumission à l'autorité et le film <i>La Vague</i>. Il fait aussi des liens avec sa propre vie, notamment le souvenir d'une jeune femme qu'il a aimée, morte à 20 ans. Il montre enfin ses choix d'écrivain, ce qu'il décide d'écrire ou non.</p>
+<h3>Les personnes du livre</h3>
+<ul>
+<li><b>André Chaix</b> : jeune résistant drômois (maquis, FFI), mort en 1944 à 20 ans. Une vie brève et une mort « sans éclat », comme beaucoup d'autres.</li>
+<li><b>Simone</b> : sa fiancée.</li>
+<li><b>Hervé Le Tellier</b> : l'auteur, à la fois <b>narrateur et enquêteur</b>, qui intervient à la 1re personne.</li>
+<li><b>Des figures citées</b> : Stanley Milgram, Alain Resnais, et les auteurs de l'Oulipo.</li>
+</ul>
+${B('warn', 'Attention : ce ne sont pas des personnages inventés. André Chaix a réellement existé ; c\'est ce qui fait de ce livre un <b>récit</b> et non un roman de fiction.')}
+<h3>Narration et construction</h3>
+<ul>
+<li>Un <b>narrateur-auteur</b> : Le Tellier raconte son enquête et ses doutes.</li>
+<li>Un texte en <b>fragments</b> qui mêle plusieurs fils : la vie d'André Chaix, l'enquête de l'auteur, sa propre vie, des réflexions sur l'Histoire.</li>
+<li>Des <b>documents</b> insérés (photos, papiers, article) qui servent de preuves, comme dans une enquête historique.</li>
+<li>Un récit <b>réflexif</b> : l'auteur commente sa façon d'écrire et ses hésitations.</li>
+</ul>
+<h3>Les thèmes</h3>
+<ul>
+<li><b>La mémoire</b> : sauver de l'oubli un nom, une vie ordinaire.</li>
+<li><b>La Résistance et l'Occupation</b> (1940-1944).</li>
+<li><b>L'obéissance et la liberté</b> : pourquoi certains collaborent, pourquoi d'autres résistent ?</li>
+<li><b>La fragilité de la démocratie</b> face aux extrêmes, hier et aujourd'hui.</li>
+<li><b>La jeunesse fauchée</b> : mourir à 20 ans.</li>
+<li><b>Le rapport entre histoire et littérature</b> : comment écrire sur une personne réelle sans la trahir ?</li>
+</ul>
+<h3>Le titre</h3>
+<p>« Le nom sur le mur » désigne le nom gravé d'André Chaix, point de départ de l'enquête. On peut y voir aussi les <b>noms des monuments aux morts et des plaques commémoratives</b> : des noms que l'on lit sans savoir qui se cache derrière. Le livre redonne une histoire à ce nom.</p>
+<h3>Le style</h3>
+<ul><li>Une écriture <b>sobre</b>, qui refuse le grand discours héroïque.</li>
+<li>Un ton parfois <b>malicieux</b>, typique de l'auteur.</li>
+<li>Un mélange de genres : <b>enquête, biographie, autobiographie, essai</b>.</li></ul>
+${B('ex', '<b>Lien avec le programme</b> (le roman et le récit : littérature et histoire) : comme Stendhal à Waterloo ou Malraux à Shanghai, Le Tellier écrit sur un moment historique, mais du point de vue d\'un individu ordinaire. Différence : ici, tout est réel et l\'auteur se met en scène dans son enquête.')}
+<h3>La réception</h3>
+<p>Le livre a été bien accueilli : la presse a salué la façon dont l'auteur « fait revivre » un résistant oublié. Certains critiques ont trouvé l'enquête un peu dispersée.</p>`,
+    cards: [
+      ['Auteur du Nom sur le mur', 'Hervé Le Tellier (Goncourt 2020 pour L\'Anomalie)'],
+      ['Oulipo', 'Groupe d\'écrivains qui écrivent sous contrainte (Perec, Queneau, Le Tellier)'],
+      ['Date et éditeur', 'Gallimard, avril 2024'],
+      ['Genre', 'Récit : enquête, biographie et autobiographie mêlées'],
+      ['André Chaix', 'Jeune résistant drômois tué en 1944, à 20 ans'],
+      ['Point de départ', 'Un nom gravé sur le mur de la maison achetée par l\'auteur dans la Drôme'],
+      ['Simone', 'La fiancée d\'André Chaix'],
+      ['Expérience de Milgram', 'Expérience sur la soumission à l\'autorité, citée par l\'auteur'],
+      ['Nuit et Brouillard', 'Film d\'Alain Resnais (1956) sur les camps, cité dans le livre'],
+      ['Thème central', 'La mémoire : sauver une vie ordinaire de l\'oubli'],
+    ],
+    qcm: [
+      { q: 'Qui a écrit Le Nom sur le mur ?', o: ['Hervé Le Tellier', 'Max de Paz', 'Fabcaro', 'Jean-Claude Grumberg'], a: 0, e: 'Prix Goncourt 2020 pour <i>L\'Anomalie</i>.' },
+      { q: 'Quel est le point de départ du livre ?', o: ['un nom gravé sur un mur de sa maison', 'une lettre trouvée dans un grenier', 'un rêve', 'une photo sur Internet'], a: 0, e: 'Le nom d\'André Chaix, dans une maison de la Drôme.' },
+      { q: 'Qui était André Chaix ?', o: ['un jeune résistant tué en 1944', 'un général de Napoléon', 'un écrivain de l\'Oulipo', 'un soldat de 14-18'], a: 0, e: 'Il est mort à 20 ans, tué par les soldats allemands.' },
+      { q: 'Dans quel département se passe l\'enquête ?', o: ['la Drôme', 'la Bretagne', 'le Nord', 'la Corse'], a: 0, e: 'La Drôme provençale.' },
+      { q: 'Le Nom sur le mur est plutôt :', o: ['un récit-enquête sur une personne réelle', 'un roman de science-fiction', 'une pièce de théâtre', 'un recueil de poèmes'], a: 0, e: 'André Chaix a réellement existé.' },
+      { q: 'Comment s\'appelle la fiancée d\'André ?', o: ['Simone', 'Élise', 'Madeleine', 'Clotilde'], a: 0, e: 'Simone, évoquée à travers leur amour.' },
+      { q: 'Quelle expérience sur l\'obéissance l\'auteur cite-t-il ?', o: ['l\'expérience de Milgram', 'l\'expérience de Pavlov', 'la loi de Newton', 'l\'expérience de Rutherford'], a: 0, e: 'Pour comprendre pourquoi des gens obéissent à des ordres inhumains.' },
+      { q: 'Le narrateur du livre est :', o: ['l\'auteur lui-même, qui mène l\'enquête', 'André Chaix', 'un narrateur omniscient', 'Simone'], a: 0, e: 'Le Tellier se met en scène et commente ses choix d\'écriture.' },
+      { q: 'L\'Oulipo est :', o: ['un groupe d\'écrivains qui écrivent sous contrainte', 'un réseau de résistants', 'un prix littéraire', 'un journal'], a: 0, e: 'Fondé en 1960 ; Perec, Queneau, Le Tellier en font partie.' },
+      { q: 'Le thème principal du livre est :', o: ['la mémoire d\'une vie ordinaire', 'la conquête spatiale', 'la vie à la cour de Versailles', 'le sport'], a: 0, e: 'Redonner une histoire à un nom oublié.' },
+    ],
+  },
+  {
+    id: 'fr-manche', short: 'La Manche', icon: 'LM', color: '#A29BFE',
+    title: 'Fiche livre : La Manche, Max de Paz (2024)',
+    html: `
+<h3>Carte d'identité du livre</h3>
+${B('def', '<b>Auteur</b> : <b>Max de Paz</b>, né en <b>2002</b>, étudiant parisien (philosophie, sciences sociales). C\'est son <b>premier roman</b>, écrit à une vingtaine d\'années.<br><b>Genre</b> : <b>roman</b> court, sous forme de <b>monologue</b>.<br><b>Parution</b> : Gallimard, <b>février 2024</b>, environ 125 pages. En poche chez Folio (2025).<br><b>Dédicace</b> : à un sans-abri mort de froid à Paris en février 2023.')}
+<h3>Résumé</h3>
+<p><b>La situation.</b> Le narrateur a une vingtaine d'années. Il vit dans la rue à <b>Paris</b>, dans le <b>Ve arrondissement</b>, autour du <b>Panthéon</b>, de la rue Mouffetard et de la Contrescarpe. Il « fait la manche » : il demande de l'argent aux passants.</p>
+<p><b>Le quotidien de la rue.</b> Il raconte ses journées : le froid, la faim, les pièces qu'on donne ou qu'on refuse, le regard (ou l'indifférence) des passants, la police, les disputes pour les meilleurs emplacements. Il présente ses compagnons : <b>Philippe</b>, <b>Moussa</b>, <b>Tamás</b>.</p>
+<p><b>Son histoire.</b> Peu à peu, par petites touches, il révèle comment il en est arrivé là : une famille qui s'est défaite, un frère aîné tombé dans l'alcool et la drogue, la chute dans la rue.</p>
+<p><b>Élise.</b> Il rencontre <b>Élise</b>, une jeune femme de la rue, poétesse « écorchée vive ». Elle prend une place à part dans sa vie et lui redonne de l'espoir. Sa <b>colère</b>, d'abord retenue, se transforme en <b>révolte</b> contre l'injustice.</p>
+${B('warn', 'La fin n\'est pas racontée ici : appuie-toi sur ta lecture et sur le travail fait en classe.')}
+<h3>Les personnages</h3>
+<ul>
+<li><b>Le narrateur</b> : jeune sans-abri d'une vingtaine d'années, lucide, drôle et en colère.</li>
+<li><b>Philippe</b> : installé place du Panthéon, il lit beaucoup ; c'est le « chouchou » des passants, celui qui reçoit le plus.</li>
+<li><b>Moussa</b> : installé rue de l'Estrapade ; il reçoit moins de dons que Philippe, ce qui montre une <b>charité inégale</b> (et parfois raciste).</li>
+<li><b>Tamás</b> : un Rom qui vit dans la rue avec sa famille, plus agressif avec les passants.</li>
+<li><b>Élise</b> : jeune femme poétesse, tourmentée ; elle compte beaucoup pour le narrateur.</li>
+<li><b>Le frère aîné</b> : apprenti pâtissier, tombé dans l'alcool et la drogue ; il était un modèle pour le narrateur.</li>
+<li><b>Les passants</b> : le « public » de la manche, généreux, gênés ou indifférents.</li>
+</ul>
+<h3>Narration et construction</h3>
+<ul>
+<li>Récit à la <b>1re personne</b> : le narrateur nous parle directement, comme dans un <b>monologue</b>.</li>
+<li><b>Chapitres très courts</b>, comme des instantanés de la vie de rue.</li>
+<li>Le passé du narrateur est révélé <b>par fragments</b> au fil du livre (retours en arrière).</li>
+</ul>
+<h3>Les thèmes</h3>
+<ul>
+<li><b>La pauvreté et l'exclusion</b> : la vie des sans-abri à Paris.</li>
+<li><b>Le regard des autres</b> : être vu, ignoré, jugé.</li>
+<li><b>La charité</b> et ses limites : qui reçoit, qui ne reçoit pas, et pourquoi.</li>
+<li><b>L'injustice sociale</b> : des gens dorment dehors à côté d'immeubles vides.</li>
+<li><b>La dignité</b>, la solidarité et l'amour (Élise) dans la misère.</li>
+<li><b>La colère et la révolte</b>.</li>
+</ul>
+<h3>Le titre</h3>
+<p>« Faire <b>la manche</b> », c'est mendier, demander de l'argent dans la rue (à l'origine, en tendant sa manche ou la main). Le titre résume le quotidien du narrateur : sa survie dépend des pièces des autres.</p>
+<h3>Le style</h3>
+<ul><li>Une <b>langue orale</b> et familière : suppression du « ne » de la négation (« je vais pas me plaindre »), argot.</li>
+<li>Des <b>phrases courtes</b> et percutantes.</li>
+<li>Un <b>humour</b> qui allège la noirceur sans la cacher : on rit, puis on est touché.</li>
+<li>Un <b>registre réaliste</b> : description précise des lieux réels de Paris.</li></ul>
+${B('ex', '<b>Problématique possible</b> : comment Max de Paz donne-t-il une voix aux invisibles ?<br><b>I.</b> Un narrateur qui parle directement au lecteur (1re personne, oralité, monologue).<br><b>II.</b> Une peinture réaliste et sans misérabilisme de la rue (lieux précis, humour, compagnons).<br><b>III.</b> Une critique de la société (indifférence, charité inégale, injustice) qui fait naître la révolte.')}
+<h3>La réception</h3>
+<p>Le roman a été salué comme un <b>premier roman « coup de poing »</b>, plein d'humour et d'empathie. Quelques critiques trouvent que les sans-abri y sont parfois un peu idéalisés.</p>`,
+    cards: [
+      ['Auteur de La Manche', 'Max de Paz, né en 2002 (premier roman)'],
+      ['Date et éditeur', 'Gallimard, février 2024'],
+      ['Narrateur', 'Un jeune sans-abri d\'une vingtaine d\'années, à la 1re personne'],
+      ['Lieu', 'Paris, Ve arrondissement (Panthéon, Mouffetard, Contrescarpe)'],
+      ['Faire la manche', 'Mendier, demander de l\'argent aux passants'],
+      ['Élise', 'Jeune poétesse de la rue qui redonne espoir au narrateur'],
+      ['Philippe', 'Le sans-abri du Panthéon, grand lecteur, « chouchou » des passants'],
+      ['Moussa', 'Sans-abri qui reçoit moins que Philippe : charité inégale'],
+      ['Style de La Manche', 'Oral, familier, phrases courtes, humour'],
+      ['Thèmes', 'Pauvreté, regard des autres, charité, injustice, révolte'],
+    ],
+    qcm: [
+      { q: 'Qui a écrit La Manche ?', o: ['Max de Paz', 'Hervé Le Tellier', 'Guy de Maupassant', 'Yasmina Khadra'], a: 0, e: 'Premier roman d\'un auteur né en 2002.' },
+      { q: 'Que signifie « faire la manche » ?', o: ['mendier dans la rue', 'traverser la mer', 'coudre un vêtement', 'faire du sport'], a: 0, e: 'Demander de l\'argent aux passants.' },
+      { q: 'Où vit le narrateur ?', o: ['dans la rue, dans le Ve arrondissement de Paris', 'dans un château en Normandie', 'à Marseille', 'à la campagne'], a: 0, e: 'Autour du Panthéon et de la rue Mouffetard.' },
+      { q: 'Le récit est mené :', o: ['à la 1re personne par le narrateur sans-abri', 'à la 3e personne', 'sous forme de lettres', 'en vers'], a: 0, e: 'Un monologue qui s\'adresse au lecteur.' },
+      { q: 'Qui est Élise ?', o: ['une jeune poétesse de la rue', 'la mère du narrateur', 'une policière', 'une passante riche'], a: 0, e: 'Elle redonne espoir au narrateur.' },
+      { q: 'Pourquoi Philippe reçoit-il plus que Moussa ?', o: ['les passants ont une charité inégale', 'il chante mieux', 'il est plus jeune', 'il vend des journaux'], a: 0, e: 'Le roman montre une générosité sélective, parfois raciste.' },
+      { q: 'Quelle caractéristique a la langue du roman ?', o: ['elle est orale et familière', 'elle est en vieux français', 'elle est en alexandrins', 'elle est très soutenue'], a: 0, e: 'Ex. : la négation sans « ne ».' },
+      { q: 'En quelle année est paru La Manche ?', o: ['2024', '1885', '2016', '2020'], a: 0, e: 'Gallimard, février 2024.' },
+      { q: 'Comment le passé du narrateur est-il raconté ?', o: ['par fragments, au fil du livre', 'en entier au premier chapitre', 'jamais', 'dans une préface'], a: 0, e: 'Famille défaite, frère aîné tombé dans la drogue…' },
+      { q: 'Quel sentiment grandit chez le narrateur ?', o: ['la colère, qui devient révolte', 'l\'indifférence', 'la joie de vivre dans la rue', 'l\'ennui'], a: 0, e: 'Contre l\'injustice et l\'indifférence.' },
+    ],
+  },
+  {
     id: 'fr-roman', short: 'Roman & histoire', icon: 'R', color: '#D63031',
     title: 'Le roman et le récit du XVIIIe au XXIe siècle : littérature et histoire',
     html: `
