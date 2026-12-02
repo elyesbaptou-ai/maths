@@ -1571,6 +1571,683 @@ ${B('warn', '<b>Erreurs classiques</b> : décrire sans chiffrer, paraphraser, in
   },
 ];
 
+const EN_CH = [
+  {
+    id: 'en-manchester', short: 'Manchester', icon: 'MA', color: '',
+    title: 'Manchester, the first industrial city (vocabulaire et civilisation)',
+    html: `
+<h3>Manchester : ce qu’il faut savoir</h3>
+<ul>
+<li>A big (large) city in the <b>North-West of England</b>, about <b>260 km</b> from London.</li>
+<li>About <b>570 000 inhabitants</b> (2023), around 600 000 people (souls).</li>
+<li>Manchester is <b>the first city in the world to have been industrialised</b> and it played an important role during the <b>Industrial Revolution</b> (cotton mills, the spinning industry).</li>
+<li>It is sometimes considered as <b>the second city of England</b> for its economic, cultural and sporting importance.</li>
+<li>Well known (famous, reputed) for its sculptures, its concert halls, its football clubs.</li>
+</ul>
+${B('def', '<b>The Victorian era / period</b> (1837-1901) : le règne de la reine Victoria, période de l’<b>industrialisation</b> de la Grande-Bretagne.<br><b>Benjamin Disraeli</b> : Prime Minister in the Victorian era, at the head of <b>the Cabinet</b> (l’ensemble du gouvernement). From a Jewish family but Anglican, <b>conservative</b>, Victoria’s favourite Prime Minister. Politician, novelist and statesman, he wrote about <b>the working class</b> (ceux qui venaient travailler en ville dans des conditions effroyables). He took important decisions about the Ottoman Empire and <b>strengthened the British Empire</b>, notably by making Victoria <b>Empress of India</b> (1876).')}
+<h3>Décrire une ville</h3>
+<ul>
+<li>a big / large city ; located in… (situé dans) ; 600 000 people / souls</li>
+<li>famous / well known / reputed <b>for</b> its sculptures</li>
+<li>concert halls / houses ; the Town Hall (la mairie)</li>
+<li>the cityscape (le paysage urbain) ; the skyline (la ligne d’horizon des toits et tours)</li>
+<li>sightseeing = faire du tourisme ; state-of-the-art = ultra-moderne, récent ; to lure = attirer</li>
+<li>to date back to = dater de (9th century = IXe siècle)</li>
+</ul>
+<h3>La ville industrielle du XIXe siècle</h3>
+<ul>
+<li>to belch (smoke) = cracher, vomir de la fumée ; smoke / fumes ; <b>smog = smoke + fog</b></li>
+<li>pestilence → pestilent (pestilentiel) ; nuisances (sonores…) ; grim = sombre, sinistre</li>
+<li>the working-class place / area / neighbourhood = le quartier ouvrier</li>
+<li>a row of houses = une rangée de maisons ; <b>terraced houses</b> = maisons mitoyennes en rangée</li>
+<li><b>dreadful slums</b> = d’affreux taudis ; a bathtub = une baignoire ; wattle = maison en torchis</li>
+<li>to be disused = être désaffecté ; the remains of industry ; to glimpse = apercevoir</li>
+<li>an outbreak = le début, l’éclatement (d’une épidémie, d’une guerre)</li>
+<li>landlords = propriétaires ; high rents = loyers élevés ; the close outskirts = la proche banlieue ; the suburbs = la banlieue (plus loin)</li>
+<li>employment → to employ (= to recruit) ; to be furnished / provided with → to furnish / to provide</li>
+<li>the stills = images extraites d’un film ; beyond = au-delà</li>
+</ul>
+<h3>Les migrants venus de toute l’Europe</h3>
+<ul><li>Poles = les Polonais ; Italians (Italy) ; Scots = les Écossais.</li>
+<li>He is <b>a Scot</b> = He is <b>Scottish</b> (nom ≠ adjectif).</li></ul>
+${B('warn', '<b>H muet</b> : seulement 4 mots courants où le h ne se prononce pas : <b>honest, hour, honour, heir</b> (féminin : heiress). On dit donc <i>an hour, an honest man</i>.')}
+<h3>Mots et expressions utiles</h3>
+<ul>
+<li><b>thanks to</b> (grâce à, positif) ≠ <b>because of</b> (à cause de)</li>
+<li><b>when it comes to</b>… (quand il s’agit de…), we have…</li>
+<li><b>as</b> + groupe verbal (comme) : <i>as I said</i> ; <b>like</b> + nom commun / nom propre : <i>like Manchester</i></li>
+<li><b>such</b> + groupe nominal : <i>such a big city</i> ; such… that… (tellement… que)</li>
+<li>distinction (nom) / distinctive (adjectif)</li>
+<li>to quote → a quotation / a quote = une citation</li>
+<li>to lead the way = to set the example (montrer l’exemple)</li>
+<li>to help someone do something / to help someone to do something (aider quelqu’un à faire) ; dans ton cours : sans <i>to</i> = permettre à, avec <i>to</i> = aider à</li>
+<li>to strengthen (renforcer) → strong → strength (la force)</li>
+</ul>
+${B('ex', '<b>Expliquer une citation</b> : <i>This quote means that Manchester was a city so industrially developed at that time that other countries could not match it.</i><br>Structure : <b>This quote means that</b> + idée reformulée + <b>so</b> + adjectif + <b>that</b> + conséquence.')}`,
+    cards: [
+      ['Où est Manchester ?', 'In the North-West of England, about 260 km from London'],
+      ['Pourquoi Manchester est célèbre ?', 'First city in the world to have been industrialised (Industrial Revolution)'],
+      ['The Victorian era', 'Le règne de Victoria (1837-1901), industrialisation de la Grande-Bretagne'],
+      ['Benjamin Disraeli', 'Conservative Prime Minister, Victoria’s favourite ; made her Empress of India'],
+      ['smog', 'smoke + fog'],
+      ['terraced houses', 'Maisons mitoyennes en rangée'],
+      ['dreadful slums', 'D’affreux taudis'],
+      ['the working-class neighbourhood', 'Le quartier ouvrier'],
+      ['thanks to ≠ because of', 'Grâce à (positif) ≠ à cause de'],
+      ['as / like', 'as + groupe verbal ; like + nom'],
+      ['4 mots avec h muet', 'honest, hour, honour, heir'],
+      ['He is a Scot = ?', 'He is Scottish'],
+      ['to lure', 'Attirer'],
+      ['state-of-the-art', 'Ultra-moderne, dernier cri'],
+      ['landlords / high rents', 'Propriétaires / loyers élevés'],
+      ['the suburbs', 'La banlieue (plus éloignée que the outskirts)'],
+      ['to strengthen', 'Renforcer (strong → strength)'],
+    ],
+    qcm: [
+      { q: 'Manchester is located in…', o: ['the North-West of England', 'the South of Scotland', 'Wales', 'the East of Ireland'], a: 0, e: 'About 260 km from London.' },
+      { q: 'Manchester is famous because it was…', o: ['the first industrialised city in the world', 'the capital of England', 'a Roman port', 'the birthplace of Shakespeare'], a: 0, e: 'Key role in the Industrial Revolution.' },
+      { q: 'Smog is a mix of…', o: ['smoke and fog', 'smell and dog', 'snow and frog', 'sun and fog'], a: 0, e: 'Typical of industrial cities.' },
+      { q: '« Terraced houses » means :', o: ['des maisons mitoyennes en rangée', 'des maisons avec terrasse', 'des châteaux', 'des immeubles de bureaux'], a: 0, e: 'Typical working-class houses.' },
+      { q: 'Which word has a silent h ?', o: ['hour', 'house', 'happy', 'hotel'], a: 0, e: 'honest, hour, honour, heir.' },
+      { q: '« Grâce à » se dit :', o: ['thanks to', 'because of', 'such as', 'as'], a: 0, e: 'Because of = à cause de.' },
+      { q: 'Complete : « ___ Manchester, many cities became industrial. »', o: ['Like', 'As', 'Such', 'When'], a: 0, e: 'Like + nom.' },
+      { q: 'Disraeli was…', o: ['a conservative Prime Minister', 'a king', 'a painter', 'an American president'], a: 0, e: 'Victoria’s favourite Prime Minister.' },
+      { q: 'Disraeli made Victoria…', o: ['Empress of India', 'Queen of France', 'President', 'Prime Minister'], a: 0, e: 'He strengthened the British Empire.' },
+      { q: '« He is a Scot » is the same as :', o: ['He is Scottish', 'He is a Scottish', 'He is Scotland', 'He is Scotch'], a: 0, e: 'Scot = nom, Scottish = adjectif.' },
+      { q: '« Landlords » are :', o: ['les propriétaires', 'les seigneurs de guerre', 'les locataires', 'les ouvriers'], a: 0, e: 'High rents = loyers élevés.' },
+      { q: 'The Victorian era is the period of…', o: ['industrialisation in Britain', 'the Roman Empire', 'the Second World War', 'the Middle Ages'], a: 0, e: '1837-1901.' },
+    ],
+  },
+  {
+    id: 'en-sorayah', short: 'Sorayah & Curry Mile', icon: 'CM', color: '',
+    title: 'Sorayah and the Curry Mile : compréhension, réponses et traduction',
+    html: `
+<h3>Le document</h3>
+<p>Le texte étudié en classe parle de <b>Sorayah</b>, dont la famille est liée au <b>Curry Mile</b> de Manchester (une rue célèbre pour ses restaurants indiens et pakistanais) et au restaurant <b>Kohinoor</b>. Son père possédait déjà un restaurant quand elle est née ; c’était un homme déterminé et persévérant, dont elle est très fière.</p>
+<h3>Réponses rédigées (modèles du cours)</h3>
+<ul>
+<li>When Sorayah was born, her father <b>already owned</b> a restaurant. (= he <b>used to own</b> a restaurant)</li>
+<li>She was very / quite <b>proud of</b> her father / <b>of having</b> her father work there… = something <b>of which she was very proud</b>.</li>
+<li>He was quite a <b>determined</b> / serious person. He <b>persevered</b> very much / was quite persevering.</li>
+<li>She <b>congratulated</b> her father <b>for</b> his efforts and his seriousness / <b>soundness</b> (a sound person = une personne sérieuse), because he inspired her very much.</li>
+<li>She always felt that her own success was also her father’s.</li>
+<li>She had a successful idea which <b>was never surpassed</b> / which nobody could ever surpass / was ever able to surpass.</li>
+<li>She felt proud because Kohinoor was a huge and beautiful restaurant inspired by her idea. It was unique and successful and she was happy because <b>her dream had come true</b>.</li>
+</ul>
+<h3>Vocabulaire</h3>
+<ul>
+<li>to grin = sourire (de toutes ses dents) ; to gloat over = se réjouir (méchamment) du malheur des autres</li>
+<li>business ventures = entreprises, projets commerciaux</li>
+<li>to be able to = être capable de ; to be fond of = apprécier, aimer beaucoup</li>
+<li>to own = posséder → the owner ; to surpass = dépasser, surpasser</li>
+</ul>
+<h3>Thème (traduction français → anglais)</h3>
+<ol>
+<li><i>Sorayah aime beaucoup le restaurant Curry Mile même si elle ne vit pas à Manchester.</i><br>→ Sorayah <b>quite enjoys</b> / <b>is very much fond of</b> the Curry Mile restaurant <b>even if</b> she does not live in Manchester.</li>
+<li><i>Le restaurant C.M. représente toute son enfance mais c’est aussi toute l’histoire de sa famille.</i><br>→ The C.M. restaurant represents all her childhood / her whole childhood but it’s also all her <b>family story</b>.</li>
+<li><i>Son père lui a toujours rappelé ce que les gens avec une forte détermination sont capables d’accomplir.</i><br>→ Her father always reminded her what people with strong determination are able to achieve.</li>
+<li><i>Lorsqu’elle revint à Manchester, elle fut très fière de constater la réussite de son père.</i><br>→ When she came back to Manchester, she was very proud to see her father’s success.</li>
+</ol>
+${B('warn', '<b>Family story</b> : ici « family » a une valeur d’<b>adjectif</b> (il décrit « story »), donc on ne met pas de « s ». En anglais, l’adjectif est <b>invariable</b> et se place <b>avant</b> le nom.')}`,
+    cards: [
+      ['to own', 'Posséder (the owner = le propriétaire)'],
+      ['to be proud of', 'Être fier de'],
+      ['to persevere', 'Persévérer'],
+      ['a sound person', 'Une personne sérieuse, fiable'],
+      ['to congratulate someone for/on', 'Féliciter quelqu’un pour'],
+      ['to gloat over', 'Se réjouir méchamment du malheur des autres'],
+      ['to grin', 'Sourire largement'],
+      ['business ventures', 'Entreprises, projets commerciaux'],
+      ['to be fond of', 'Apprécier, aimer beaucoup'],
+      ['her dream had come true', 'Son rêve s’était réalisé'],
+      ['Pourquoi « family story » sans s ?', 'Family est adjectif : invariable'],
+      ['to surpass', 'Dépasser, surpasser'],
+    ],
+    qcm: [
+      { q: '« Être fier de » se dit :', o: ['to be proud of', 'to be proud for', 'to be fond to', 'to be pride of'], a: 0, e: 'She was very proud of her father.' },
+      { q: '« Son rêve s’était réalisé » :', o: ['her dream had come true', 'her dream has true', 'her dream was came true', 'her dream comes truth'], a: 0, e: 'Past perfect : had + participe passé.' },
+      { q: 'Dans « family story », family est :', o: ['un adjectif, donc sans s', 'un pluriel', 'un verbe', 'une faute'], a: 0, e: 'Les adjectifs anglais sont invariables.' },
+      { q: '« A sound person » est :', o: ['une personne sérieuse', 'une personne bruyante', 'un musicien', 'une personne endormie'], a: 0, e: 'Sound = solide, sérieux.' },
+      { q: '« To gloat over » signifie :', o: ['se réjouir du malheur des autres', 'flotter', 'grossir', 'pleurer'], a: 0, e: 'Avec un sourire malveillant.' },
+      { q: '« Même si » se traduit :', o: ['even if', 'even though if', 'as if', 'so that'], a: 0, e: '…even if she does not live in Manchester.' },
+      { q: '« Apprécier beaucoup » :', o: ['to be very fond of', 'to be fond with', 'to fond', 'to be found of'], a: 0, e: 'Fond of + nom ou V-ing.' },
+      { q: 'When Sorayah was born, her father ___ a restaurant.', o: ['already owned', 'has already owned', 'already owns', 'is owning'], a: 0, e: 'Prétérit : action datée dans le passé.' },
+    ],
+  },
+  {
+    id: 'en-usedto', short: 'Used to / would', icon: 'UT', color: '',
+    title: 'Grammaire : prétérit, used to, be used to et would',
+    html: `
+<h3>Exemple du cours (manuel p. 86)</h3>
+<p><i>When I was in the U.S., I <b>had</b> / <b>used to have</b> / <b>was used to having</b> / <b>would have</b> cereals and muffins for breakfast.</i></p>
+<h3>1. Le prétérit simple : I had cereals</h3>
+${B('def', 'Le prétérit exprime le <b>passé révolu</b>, le <b>récit daté</b>, en <b>rupture totale avec le présent</b>. Il fait toujours référence à un <b>moment repère</b> (l’action ou la date citée).')}
+<h3>2. Used to / be used to</h3>
+<ul>
+<li><b>used to + base verbale</b> = habitude passée qui n’existe plus (≈ prétérit). <i>I used to have cereals.</i> = J’avais l’habitude de… / Je prenais…<br>« used to » n’a <b>pas d’infinitif complet</b> : il s’utilise <b>toujours au prétérit</b> (on ne dit pas <i>I use to</i>).</li>
+<li><b>to be used to + V-ing</b> (gérondif) = <b>être habitué à</b>. <i>I was used to having cereals.</i><br>« to be used to » a un infinitif complet : il s’emploie à <b>tous les temps</b>, et c’est <b>be</b> qui prend la marque du temps (<i>I am / was / will be used to…</i>).</li>
+</ul>
+${B('warn', 'Ne pas confondre : <b>to use</b> = utiliser ; <b>used to + verbe</b> = habitude passée ; <b>be used to + V-ing</b> = être habitué à.<br>Ex. : <i>I used to live in this house</i> (j’habitais dans cette maison).')}
+<h3>3. Would : I would have cereals</h3>
+<ul>
+<li><b>Would</b> est un <b>auxiliaire modal</b>.</li>
+<li>Dans environ <b>80 % des cas</b>, il exprime le <b>conditionnel</b> : <i>I would like</i>.</li>
+<li>Deuxième sens, moins fréquent : <b>l’habitude, la répétition, la fréquence dans un repère passé</b> (équivalent du prétérit simple). C’est le <b>would fréquentatif</b>, traduit par un <b>imparfait</b> : <i>Every morning, he would read the paper</i> = chaque matin, il lisait le journal.</li>
+<li>Il exprime aussi la <b>volonté</b> : would est la version « désactualisée » (passée) de <b>will</b>, qui exprime la volonté (willpower, to be willing to).</li>
+<li><b>Will</b> peut aussi être fréquentatif : il se traduit alors par un <b>présent</b>.</li>
+</ul>
+<h3>Récapitulatif</h3>
+<div class="box prop">I <b>had</b> cereals → fait passé daté<br>I <b>used to have</b> cereals → habitude passée révolue<br>I <b>was used to having</b> cereals → j’étais habitué à en prendre<br>I <b>would have</b> cereals → habitude répétée (récit), traduit par l’imparfait</div>`,
+    cards: [
+      ['Valeur du prétérit simple', 'Passé révolu, récit daté, rupture avec le présent'],
+      ['used to + ?', 'Base verbale : habitude passée révolue'],
+      ['be used to + ?', 'V-ing : être habitué à'],
+      ['À quel temps s’utilise « used to » ?', 'Toujours au prétérit (pas d’infinitif complet)'],
+      ['Dans « be used to », quel mot porte le temps ?', 'be (am / was / will be used to)'],
+      ['Would fréquentatif', 'Habitude répétée dans le passé, traduit par l’imparfait'],
+      ['Sens principal de would', 'Le conditionnel (environ 80 % des cas)'],
+      ['Would et will', 'Would = forme passée de will (volonté)'],
+      ['I used to live in this house', 'J’habitais (avant) dans cette maison'],
+      ['to use / used to', 'Utiliser / avoir l’habitude de (dans le passé)'],
+    ],
+    qcm: [
+      { q: 'When I was a child, I ___ play football every day.', o: ['used to', 'was used to', 'use to', 'am used to'], a: 0, e: 'Habitude passée : used to + base verbale.' },
+      { q: 'I am used to ___ early.', o: ['getting up', 'get up', 'got up', 'gets up'], a: 0, e: 'be used to + V-ing.' },
+      { q: '« Used to » s’emploie :', o: ['uniquement au prétérit', 'à tous les temps', 'uniquement au présent', 'au futur'], a: 0, e: 'Pas d’infinitif complet.' },
+      { q: 'Le would fréquentatif se traduit par :', o: ['un imparfait', 'un conditionnel', 'un futur', 'un passé simple'], a: 0, e: 'Habitude répétée dans le passé.' },
+      { q: 'Dans 80 % des cas, would exprime :', o: ['le conditionnel', 'l’habitude', 'l’obligation', 'le futur'], a: 0, e: 'I would like…' },
+      { q: '« I was used to having cereals » signifie :', o: ['j’étais habitué à prendre des céréales', 'j’utilisais des céréales', 'je prendrai des céréales', 'je n’aime pas les céréales'], a: 0, e: 'be used to + V-ing.' },
+      { q: 'Le prétérit simple exprime :', o: ['un passé révolu, coupé du présent', 'une action en cours', 'un futur proche', 'une habitude présente'], a: 0, e: 'Avec un repère passé.' },
+      { q: 'Every Sunday, my grandfather ___ tell us stories.', o: ['would', 'will be', 'is used', 'use'], a: 0, e: 'Would fréquentatif = habitude passée.' },
+    ],
+  },
+  {
+    id: 'en-modals', short: 'Modaux & perfect', icon: 'MD', color: '',
+    title: 'Grammaire : present perfect, past perfect et modaux de probabilité',
+    html: `
+<h3>Present perfect et past perfect</h3>
+<ul><li><b>I have been</b> : <b>present perfect</b> (have + participe passé) → lien entre passé et présent : bilan, expérience, action qui dure jusqu’à maintenant.</li>
+<li><b>I had been</b> : <b>past perfect</b> (had + participe passé) → antériorité dans le passé (« plus-que-parfait ») : <i>her dream had come true</i>.</li></ul>
+<h3>Les modaux et la probabilité (valeur épistémique)</h3>
+${B('def', 'La <b>valeur épistémique</b> d’un modal exprime le <b>degré de certitude</b> du locuteur : le pourcentage de chance que l’action se produise.')}
+<div class="box prop">That <b>will</b> be Peter / That’s Peter → certitude<br>That <b>must</b> be Peter → environ 90 % (quasi certain)<br>That <b>may</b> be Peter → environ 50 %<br>That <b>might</b> / <b>could</b> be Peter → environ 20 % (simple possibilité)<br>That <b>can’t</b> be Peter → impossible</div>
+<h3>Règles de construction</h3>
+<ul><li>Après un modal : la <b>base verbale</b> (sans « to ») : <i>I must eat</i>, <i>It must be Noa</i> (≠ <i>to eat</i>, <i>to be</i>).</li>
+<li>Les modaux ne prennent <b>pas de s</b> à la 3e personne et pas de « do » : <i>She can swim. Can she swim?</i></li>
+<li><b>Auxiliaires de temps</b> : do, be, have. <b>Auxiliaires modaux</b> : can, could, may, might, must, shall, should, will, would.</li>
+<li><b>Should</b> = conseil (<i>You should rest</i>) ou forte probabilité (<i>He should be home by now</i>).</li></ul>`,
+    cards: [
+      ['I have been', 'Present perfect : lien passé-présent'],
+      ['I had been', 'Past perfect : antériorité dans le passé'],
+      ['Valeur épistémique', 'Degré de certitude exprimé par un modal'],
+      ['must (probabilité)', 'Environ 90 % : quasi certain'],
+      ['may (probabilité)', 'Environ 50 %'],
+      ['might / could', 'Environ 20 % : simple possibilité'],
+      ['Après un modal', 'Base verbale sans to'],
+      ['Auxiliaires de temps', 'do, be, have'],
+      ['should', 'Conseil ou forte probabilité'],
+      ['That can’t be Peter', 'Ce n’est pas possible que ce soit Peter'],
+    ],
+    qcm: [
+      { q: '« That must be Peter » exprime :', o: ['une quasi-certitude (≈ 90 %)', 'une simple possibilité', 'une obligation', 'un conseil'], a: 0, e: 'Must épistémique.' },
+      { q: 'Quel modal exprime la plus faible probabilité ?', o: ['might', 'must', 'will', 'should'], a: 0, e: 'Might ≈ 20 %.' },
+      { q: 'Après un modal, on met :', o: ['la base verbale', 'to + verbe', 'V-ing', 'le participe passé'], a: 0, e: 'I must eat.' },
+      { q: '« I had been » est au :', o: ['past perfect', 'present perfect', 'prétérit simple', 'futur'], a: 0, e: 'had + participe passé.' },
+      { q: 'Lequel est un auxiliaire de temps ?', o: ['have', 'can', 'must', 'may'], a: 0, e: 'do, be, have.' },
+      { q: '« You should see a doctor » exprime :', o: ['un conseil', 'une certitude absolue', 'une interdiction', 'un passé'], a: 0, e: 'Should = conseil.' },
+      { q: 'She ___ swim very well.', o: ['can', 'cans', 'can to', 'is can'], a: 0, e: 'Pas de s, pas de to.' },
+    ],
+  },
+  {
+    id: 'en-methode', short: 'Méthodes d’anglais', icon: 'Mt', color: '',
+    title: 'Méthodes d’anglais : compréhension, expression écrite, document, traduction, oral',
+    html: `
+<h3>1. Répondre à une question de compréhension</h3>
+<ol><li>Repère le <b>mot interrogatif</b> (who, what, when, where, why, how) et le temps de la question.</li>
+<li>Réponds par une <b>phrase complète</b>, au <b>même temps</b> que la question, avec tes propres mots.</li>
+<li>Justifie avec une <b>citation courte</b> entre guillemets et la ligne : <i>“…” (l. 12)</i>.</li></ol>
+${B('ex', '<b>Q</b> : Why was Sorayah proud of her father?<br><b>R</b> : She was proud of him because he was a determined person who persevered: “…” (l. 8).')}
+<h3>2. Présenter un document</h3>
+<ul><li>Nature : <i>This document is a text / an extract from a novel / an article / a photograph / a poster / a painting…</i></li>
+<li>Source et date : <i>It was written by… / taken from… / published in…</i></li>
+<li>Thème : <i>It deals with… / It is about… / It shows…</i></li>
+<li>Idée principale : <i>The main idea is that…</i></li></ul>
+<h3>3. Décrire une image</h3>
+<ul><li>Situer : <i>In the foreground</i> (au premier plan), <i>in the background</i> (à l’arrière-plan), <i>in the middle</i>, <i>on the left / right</i>, <i>at the top / bottom</i>.</li>
+<li>Décrire au <b>présent continu</b> : <i>A man is walking…</i></li>
+<li>Interpréter : <i>It seems that… / It may represent… / This picture shows that…</i></li>
+<li>Exemple du cours : <i>This is a patchwork of different photographs.</i></li></ul>
+<h3>4. Expliquer une citation</h3>
+<p><i>This quote means that</i> + reformulation. <i>The author wants to show that… / In other words, …</i></p>
+<h3>5. L’expression écrite</h3>
+<ul><li><b>Plan</b> : introduction (reformule le sujet), 2 ou 3 arguments, conclusion (<i>To conclude / All in all / In a nutshell</i>).</li>
+<li><b>Mots de liaison</b> : <i>First of all</i> → oblige à avoir <i>Secondly</i> (et <i>Thirdly</i>) ; <i>Moreover / Furthermore</i> (de plus) ; <i>However</i> (cependant) ; <i>On the one hand… on the other hand</i> ; <i>Therefore</i> (donc) ; <i>For example / For instance</i> ; <i>thanks to ≠ because of</i>.</li>
+<li><b>Donner son avis</b> : <i>In my opinion / I think that / As far as I am concerned / I agree / disagree with…</i></li>
+<li><b>Enrichir</b> : <i>such + nom</i>, <i>so + adjectif + that</i>, <i>when it comes to</i>, relatives (<i>which, who, of which</i>).</li></ul>
+${B('warn', 'Relis-toi : <b>s</b> à la 3e personne du présent, <b>adjectifs invariables et avant le nom</b>, prétérit des verbes irréguliers, <b>a/an</b> (an hour, an honest man), pas de « to » après un modal.')}
+<h3>6. La traduction (thème)</h3>
+<ol><li>Lis toute la phrase et repère le <b>temps</b> (passé simple / imparfait → prétérit ; plus-que-parfait → past perfect).</li>
+<li>Traduis le <b>sens</b>, pas mot à mot (« aimer beaucoup » → <i>to be very fond of / to quite enjoy</i>).</li>
+<li>Vérifie l’<b>ordre des mots</b> : adjectif avant le nom, nom en position d’adjectif au singulier (<i>family story</i>).</li></ol>
+<h3>7. L’oral (prise de parole en continu)</h3>
+<ul><li>Annonce ton plan : <i>First I will present…, then…, finally…</i></li>
+<li>Parle à partir de <b>mots-clés</b>, pas d’un texte rédigé.</li>
+<li>Pour gagner du temps : <i>Well… / Let me think… / How can I put it?</i></li></ul>`,
+    cards: [
+      ['Répondre à une question', 'Phrase complète, même temps que la question, citation + ligne'],
+      ['Présenter un document', 'Nature, source, date, thème (It deals with…), idée principale'],
+      ['Au premier plan / à l’arrière-plan', 'In the foreground / in the background'],
+      ['Expliquer une citation', 'This quote means that…'],
+      ['First of all oblige à…', 'Secondly (et Thirdly)'],
+      ['Cependant / De plus / Donc', 'However / Moreover / Therefore'],
+      ['Donner son avis', 'In my opinion / As far as I am concerned'],
+      ['Conclure', 'To conclude / All in all / In a nutshell'],
+      ['Décrire une image : quel temps ?', 'Le présent continu (be + V-ing)'],
+      ['Traduction : passé simple ou imparfait →', 'Prétérit (ou would / used to pour une habitude)'],
+    ],
+    qcm: [
+      { q: '« Au premier plan » se dit :', o: ['in the foreground', 'in the background', 'at first', 'in front plan'], a: 0, e: 'Background = arrière-plan.' },
+      { q: 'Pour présenter le thème d’un document :', o: ['It deals with…', 'It deals about…', 'It speaks of me…', 'It is dealing to…'], a: 0, e: 'Ou : It is about…' },
+      { q: 'Si tu écris « First of all », tu dois ensuite écrire :', o: ['Secondly', 'Lastly only', 'Firstly', 'Never mind'], a: 0, e: 'Énumération logique.' },
+      { q: '« However » signifie :', o: ['cependant', 'de plus', 'donc', 'par exemple'], a: 0, e: 'Connecteur d’opposition.' },
+      { q: 'Pour justifier une réponse de compréhension :', o: ['citation courte + ligne', 'recopier tout le paragraphe', 'ne rien citer', 'écrire en français'], a: 0, e: '“…” (l. 12).' },
+      { q: 'Pour décrire une image, on utilise surtout :', o: ['le présent continu', 'le past perfect', 'le futur', 'le conditionnel'], a: 0, e: 'A man is walking…' },
+      { q: '« In a nutshell » sert à :', o: ['conclure', 'introduire', 'donner un exemple', 's’opposer'], a: 0, e: 'En bref.' },
+    ],
+  },
+];
+
+const ES_CH = [
+  {
+    id: 'es-retrato', short: 'El retrato', icon: 'RT', color: '',
+    title: '¿De frente o de perfil? Representación de uno mismo',
+    html: `
+<h3>La séquence</h3>
+${B('def', '<b>Eje</b> : Representación de uno mismo y relación con los demás.<br><b>Título</b> : ¿De frente o de perfil?<br><b>Problemática</b> : ¿Qué verdad aparece en un retrato?')}
+<h3>Doc. p. 16 : une bande dessinée autobiographique</h3>
+<ul>
+<li>Los dos personajes son <b>idénticos</b> : tienen el mismo rostro y una camisa azul. Son <b>la misma persona</b>.</li>
+<li>Utiliza la <b>segunda persona del singular</b> (tú) porque <b>se habla a sí mismo</b>.</li>
+<li>Esto nos permite comprender que el autor relata algo del <b>pasado</b>, como su <b>infancia</b>.</li>
+<li>El autor <b>se representa a sí mismo</b> dentro del cómic : en la <b>viñeta</b> 4 se ve una mano terminando de dibujar, y en la 6 aparece dibujándose a sí mismo dos veces.</li>
+<li>Contar su historia en un <b>tebeo</b> (une BD) le permite <b>expresarse y comprenderse mejor</b> a sí mismo : puede reflexionar sobre lo que aprende, lo que le preocupa y lo que le apasiona, y expresar sus emociones y pensamientos mediante las viñetas.</li>
+</ul>
+<h3>Doc. p. 18 : la imagen y la identidad</h3>
+<p>El texto habla de un hombre que <b>reflexiona sobre su imagen y su identidad</b>. Un día encuentra un retrato de él y un amigo le dice que se parece mucho a él. El hombre piensa que una foto o un retrato <b>no muestran siempre cómo somos realmente</b> ; nuestra imagen <b>cambia con el tiempo</b>. Para él, nuestra identidad está relacionada con <b>nuestros recuerdos, nuestras experiencias y las personas que conocemos</b>.</p>
+<h3>« A su imagen y semejanza », Gabriel García Márquez</h3>
+<ul>
+<li><b>Gabriel García Márquez</b> : escritor <b>colombiano</b> (premio Nobel de literatura 1982).</li>
+<li>Texto <b>autobiográfico</b> : el autor cuenta una <b>experiencia personal</b>.</li>
+<li>Cuenta que encontró en su casa de <b>México</b> un retrato suyo pintado por <b>Enrique Estrada</b>, un pintor que <b>nunca lo había visto</b> : se inspiró en sus libros y en algunas fotos.</li>
+<li>El autor se sorprende porque el retrato <b>se parece mucho</b> a él.</li>
+<li>Tema : la imagen que tenemos de nosotros mismos y <b>cómo nos ven los demás</b> ; conocer a una persona no depende solamente de su aspecto físico, sino también de su <b>personalidad</b>.</li>
+</ul>
+<h3>Doc. p. 19 : un retrato de Frida Kahlo</h3>
+<p>Retrato de <b>Frida Kahlo</b> (famosa pintora mexicana) pintado por el artista <b>Ricardo Cavolo</b> en 2014. Frida lleva <b>flores en el pelo</b> y está rodeada de animales, frutas y elementos de la <b>cultura mexicana</b>. La obra es muy colorida y original : Frida parece una mujer <b>fuerte, creativa y apasionada</b>.</p>
+<h3>Expression écrite (sujets du cours)</h3>
+<ul><li>¿Qué situaciones de la letra se podrían aplicar a la vida de un adolescente hoy en día?</li>
+<li>Soy yo porque… (podéis incluir retos que hayáis superado o cualidades que os hagan sentir únicos).</li>
+<li>¿Es importante ser uno/a mismo/a aunque los demás no te acepten? ¿Por qué?</li></ul>
+${B('warn', '<b>En ≠ A ≠ De</b> : <b>en</b> = situation, localisation (en México) ; <b>a</b> = destination, mouvement (voy a Madrid) ; <b>de</b> = appartenance, origine (el retrato de Frida).')}
+<h3>Vocabulaire</h3>
+<ul><li>el retrato = le portrait ; el autorretrato = l’autoportrait ; el rostro / la cara = le visage</li>
+<li>la viñeta = la case (de BD) ; el tebeo / el cómic = la BD</li>
+<li>parecerse a = ressembler à ; reconocerse = se reconnaître</li>
+<li>de frente = de face ; de perfil = de profil</li>
+<li>los recuerdos = les souvenirs ; la infancia = l’enfance</li></ul>`,
+    cards: [
+      ['Problemática de la secuencia', '¿Qué verdad aparece en un retrato?'],
+      ['el retrato / el autorretrato', 'Le portrait / l’autoportrait'],
+      ['la viñeta', 'La case d’une BD'],
+      ['el tebeo', 'La bande dessinée'],
+      ['parecerse a', 'Ressembler à'],
+      ['de frente / de perfil', 'De face / de profil'],
+      ['García Márquez', 'Écrivain colombien, auteur de « A su imagen y semejanza »'],
+      ['Enrique Estrada', 'Peintre qui a fait le portrait de García Márquez sans l’avoir jamais vu'],
+      ['Ricardo Cavolo', 'Artiste qui a peint un portrait de Frida Kahlo (2014)'],
+      ['Frida Kahlo', 'Célèbre peintre mexicaine'],
+      ['En ≠ A ≠ De', 'Localisation ≠ destination ≠ appartenance'],
+      ['los recuerdos', 'Les souvenirs'],
+    ],
+    qcm: [
+      { q: '¿Quién escribió « A su imagen y semejanza »?', o: ['Gabriel García Márquez', 'Frida Kahlo', 'Pablo Picasso', 'Ricardo Cavolo'], a: 0, e: 'Escritor colombiano.' },
+      { q: 'García Márquez es un escritor…', o: ['colombiano', 'mexicano', 'español', 'argentino'], a: 0, e: 'Aunque vivía en México.' },
+      { q: '¿Quién pintó el retrato de García Márquez?', o: ['Enrique Estrada', 'Frida Kahlo', 'Diego Rivera', 'Velázquez'], a: 0, e: 'Sin haberlo visto nunca.' },
+      { q: 'Una « viñeta » es…', o: ['una case de BD', 'un vin', 'une vigne', 'un portrait'], a: 0, e: 'El tebeo está hecho de viñetas.' },
+      { q: '« Parecerse a » significa…', o: ['ressembler à', 'paraître', 'apparaître', 'se préparer'], a: 0, e: 'El retrato se parece mucho a él.' },
+      { q: 'En el cómic, el autor usa « tú » porque…', o: ['se habla a sí mismo', 'habla a su madre', 'es un error', 'habla al lector'], a: 0, e: 'Segunda persona del singular.' },
+      { q: 'El retrato de Frida Kahlo es de…', o: ['Ricardo Cavolo (2014)', 'Goya (1800)', 'Picasso (1937)', 'Dalí (1931)'], a: 0, e: 'Muy colorido y original.' },
+      { q: '« El retrato de Frida » : « de » indica…', o: ['la pertenencia', 'la destinación', 'la localización', 'el tiempo'], a: 0, e: 'En ≠ A ≠ De.' },
+      { q: 'Según el texto p. 18, nuestra identidad depende de…', o: ['nuestros recuerdos, experiencias y personas que conocemos', 'solo nuestra cara', 'nuestro dinero', 'nuestra ropa'], a: 0, e: 'Y nuestra imagen cambia con el tiempo.' },
+    ],
+  },
+  {
+    id: 'es-mayores', short: 'Los mayores', icon: 'MY', color: '',
+    title: 'Las relaciones entre generaciones : la tía Nana y la soledad de los mayores',
+    html: `
+<h3>« La tía Nana » (fragmento de un cuento)</h3>
+<ul>
+<li>Tema : la <b>relación</b> entre una mujer mayor y su <b>sobrina nieta</b> (petite-nièce).</li>
+<li>La tía Nana se llama <b>Mónica</b>. Tiene <b>sesenta y cinco años</b> y es una mujer que ha cuidado de <b>varias generaciones</b> de su familia.</li>
+<li>Es la <b>tía abuela</b> de la joven, porque es la hermana de su abuela y la tía de su madre.</li>
+<li>La llamaban <b>Nana</b> porque trabajaba como <b>niñera</b> y cuidaba a los niños de sus hermanas y de sus sobrinos.</li>
+<li>Juntas veían las telenovelas, se peinaban mutuamente, hacían la lista para la feria (la compra). Se encontraban en la <b>cocina</b> : la tía planchaba mientras la chica se sentaba a verla ; escuchaban la radio, <b>compartían el silencio</b> y se entendían de maravilla.</li>
+<li>Lo que llama la atención : la <b>relación especial</b> entre la joven y la tía Nana ; nunca están solas y se entienden perfectamente incluso sin hablar mucho.</li>
+</ul>
+${B('def', '<b>Tener una relación cercana / amical</b> = avoir une relation proche, amicale.')}
+<h3>Una campaña de concienciación</h3>
+<p>El documento es una <b>campaña de concienciación</b> (de sensibilisation). <b>Paquita</b>, una mujer mayor, habla a su esposo (le recuerda la pastilla) y a su nieta (« Toma y gástatelo en tus cosillas » : prends et dépense-le pour tes petites affaires). Al final <b>sonríe</b> porque está feliz de <b>recordar la época en que eran jóvenes</b>, ella y su marido, y muy guapos : eso explica el muñeco que representa a su esposo.</p>
+<h3>La soledad de los mayores</h3>
+<p><b>¿De qué manera los jóvenes pueden reducir la soledad de las personas mayores?</b></p>
+${B('ex', '<b>Modelo de respuesta</b> : En mi opinión, los jóvenes pueden ayudar a reducir la soledad de las personas mayores de muchas maneras. Por ejemplo, pueden pasar tiempo con ellos, hablar, escuchar sus historias pasadas y hacer actividades juntos. Creo que es importante visitar a las personas mayores porque muchas veces necesitan compañía y atención. También podemos ayudarles con la compra o a utilizar las nuevas tecnologías para comunicarse con su familia. Todos podemos hacer un pequeño esfuerzo para ayudar a las personas mayores y que se sientan menos solas.')}
+<p><b>Los beneficios de la convivencia entre generaciones</b> : permite compartir experiencias, transmitir conocimientos y valores, aprender unos de otros y luchar contra la soledad.</p>
+<h3>L’obligation</h3>
+<ul><li><b>Personnelle</b> : <b>tener que + infinitivo</b> (tener s’accorde avec le sujet) : <i>Tengo que estudiar para aprobar el examen.</i></li>
+<li><b>Impersonnelle</b> : <b>hay que + infinitivo</b> : <i>Hay que proteger el planeta Tierra.</i></li></ul>
+<h3>Vocabulaire</h3>
+<ul><li>los mayores / las personas mayores = les personnes âgées ; la soledad = la solitude</li>
+<li>la tía abuela = la grand-tante ; la sobrina nieta = la petite-nièce ; los nietos = les petits-enfants</li>
+<li>cuidar a / de = s’occuper de ; la niñera = la nourrice</li>
+<li>la convivencia = la cohabitation, le vivre-ensemble ; compartir = partager</li></ul>`,
+    cards: [
+      ['¿Cómo se llama la tía Nana?', 'Mónica, 65 años'],
+      ['¿Por qué la llamaban Nana?', 'Trabajaba como niñera y cuidaba a los niños de la familia'],
+      ['la tía abuela', 'La grand-tante'],
+      ['la sobrina nieta', 'La petite-nièce'],
+      ['la soledad', 'La solitude'],
+      ['las personas mayores', 'Les personnes âgées'],
+      ['una campaña de concienciación', 'Une campagne de sensibilisation'],
+      ['Obligation personnelle', 'tener que + infinitivo'],
+      ['Obligation impersonnelle', 'hay que + infinitivo'],
+      ['la convivencia', 'La cohabitation, le vivre-ensemble'],
+      ['Beneficios de la convivencia', 'Compartir experiencias, transmitir valores, aprender, luchar contra la soledad'],
+      ['cuidar a alguien', 'S’occuper de quelqu’un'],
+    ],
+    qcm: [
+      { q: '¿Cuántos años tiene la tía Nana?', o: ['65', '56', '75', '45'], a: 0, e: 'Sesenta y cinco años.' },
+      { q: 'La tía Nana es ___ de la joven.', o: ['la tía abuela', 'la madre', 'la hermana', 'la prima'], a: 0, e: 'Hermana de su abuela.' },
+      { q: 'La llamaban Nana porque…', o: ['trabajaba como niñera', 'era muy pequeña', 'cantaba nanas', 'era su nombre real'], a: 0, e: 'Cuidaba a los niños de la familia.' },
+      { q: '« Tengo que estudiar » expresa…', o: ['una obligación personal', 'una obligación impersonal', 'un deseo', 'un pasado'], a: 0, e: 'Tener que + infinitivo.' },
+      { q: '« Hay que proteger el planeta » expresa…', o: ['una obligación impersonal', 'una obligación personal', 'una posibilidad', 'un recuerdo'], a: 0, e: 'Hay que + infinitivo.' },
+      { q: 'Una campaña de concienciación sirve para…', o: ['sensibilizar al público', 'vender un producto', 'contar un cuento', 'enseñar matemáticas'], a: 0, e: 'Ici, sur les personnes âgées.' },
+      { q: '« La soledad » significa…', o: ['la solitude', 'le soleil', 'la solidarité', 'la saleté'], a: 0, e: 'La soledad de los mayores.' },
+      { q: '¿Por qué sonríe Paquita al final?', o: ['recuerda cuando eran jóvenes ella y su marido', 'ha ganado dinero', 'su nieta se va', 'ha perdido la pastilla'], a: 0, e: 'Eran muy guapos.' },
+    ],
+  },
+  {
+    id: 'es-pasado', short: 'Los tiempos del pasado', icon: 'PS', color: '',
+    title: 'Grammaire : imperfecto, pretérito indefinido, pretérito perfecto',
+    html: `
+<h3>Repaso : los verbos en pasado</h3>
+<p>Trois temps du passé : l’<b>imperfecto</b>, le <b>pretérito perfecto simple</b> (= <b>pretérito indefinido</b>) et le <b>pretérito perfecto compuesto</b>. Formation : <b>radical + terminaciones</b> (suffixes), selon le groupe -AR ou -ER/-IR.</p>
+<h3>1. El imperfecto (≈ imparfait)</h3>
+<div class="box prop"><b>-AR</b> (cantar) : cant<b>aba</b>, cant<b>abas</b>, cant<b>aba</b>, cant<b>ábamos</b>, cant<b>abais</b>, cant<b>aban</b><br><b>-ER / -IR</b> (comer, vivir) : com<b>ía</b>, com<b>ías</b>, com<b>ía</b>, com<b>íamos</b>, com<b>íais</b>, com<b>ían</b></div>
+<p><b>Utilización</b> : la narración, la <b>descripción</b>, los <b>hábitos</b> (acciones repetidas), una acción del pasado <b>lenta</b> (qui dure).<br>Irréguliers : <b>ser</b> → era ; <b>ir</b> → iba ; <b>ver</b> → veía.</p>
+<h3>2. El pretérito indefinido (≈ passé simple / passé composé)</h3>
+<div class="box prop"><b>-AR</b> (cantar) : cant<b>é</b>, cant<b>aste</b>, cant<b>ó</b>, cant<b>amos</b>, cant<b>asteis</b>, cant<b>aron</b><br><b>-ER / -IR</b> (comer, vivir) : com<b>í</b>, com<b>iste</b>, com<b>ió</b>, com<b>imos</b>, com<b>isteis</b>, com<b>ieron</b></div>
+<p><b>Utilización</b> : acción <b>terminada</b> del pasado, de <b>corta duración</b>, en un <b>momento concreto</b> (ayer, en 2003, un día…).<br>Irréguliers fréquents : ser / ir → fui, fuiste, fue… ; tener → tuve ; hacer → hice ; estar → estuve ; decir → dije.</p>
+<h3>3. El pretérito perfecto compuesto (≈ passé composé récent)</h3>
+<div class="box prop"><b>Haber</b> au présent de l’indicatif + <b>participio</b> (-AR → <b>-ado</b> ; -ER/-IR → <b>-ido</b>)<br>yo <b>he</b>, tú <b>has</b>, él/ella/usted <b>ha</b>, nosotros/as <b>hemos</b>, vosotros/as <b>habéis</b>, ellos/as <b>han</b> + cant<b>ado</b>, com<b>ido</b>, viv<b>ido</b></div>
+<p><b>Utilización</b> : acción terminada en el pasado <b>muy reciente</b> (hoy, esta semana, este año…).</p>
+${B('warn', 'Quand on parle du passé, on utilise surtout l’<b>imperfecto</b> (décor, habitudes) et l’<b>indefinido</b> (actions ponctuelles). Ex. : <i>Mientras la tía <b>planchaba</b>, la chica <b>llegó</b>.</i>')}
+<h3>Identifier un verbe (exercice du cours)</h3>
+<ul><li>era → ser, imperfecto ; llamaban → llamar, imp. ; hacían → hacer, imp. ; tenía → tener, imp. ; apuntaba → apuntar, imp.</li>
+<li>son → ser, presente ; recuerdo → recordar, pres. ; vuelvo → volver, pres. ; crezco → crecer, pres. ; envejece → envejecer, pres. ; encontramos → encontrarse, pres. ; juegan → jugar, pres. ; peinamos → peinarse, pres. ; digo → decir, pres. ; cuesta → costar, pres. ; sigue → seguir, pres.</li></ul>
+${B('ex', '<b>Méthode</b> : pour identifier un verbe, cherche ① l’<b>infinitif</b> (radical + -ar/-er/-ir ; attention aux diphtongues : recuerdo → recordar, vuelvo → volver), ② la <b>personne</b> (terminaison), ③ le <b>temps</b> (-aba/-ía = imperfecto ; -é/-ó/-ió = indefinido ; he/has/ha + -ado/-ido = perfecto).')}`,
+    cards: [
+      ['Imperfecto de cantar (yo)', 'cantaba'],
+      ['Imperfecto de comer (nosotros)', 'comíamos'],
+      ['Uso del imperfecto', 'Narración, descripción, hábitos, acción lenta'],
+      ['Indefinido de cantar (él)', 'cantó'],
+      ['Indefinido de vivir (ellos)', 'vivieron'],
+      ['Uso del indefinido', 'Acción terminada, corta, en un momento concreto'],
+      ['Formación del perfecto compuesto', 'haber (presente) + participio'],
+      ['Participio de -AR / -ER/-IR', '-ado / -ido'],
+      ['Haber au présent', 'he, has, ha, hemos, habéis, han'],
+      ['Uso del perfecto compuesto', 'Acción terminada muy reciente'],
+      ['Imperfecto de ser', 'era'],
+      ['Indefinido de ser / ir (yo)', 'fui'],
+      ['Indefinido de tener (yo)', 'tuve'],
+      ['Indefinido de hacer (yo)', 'hice'],
+    ],
+    qcm: [
+      { q: 'Imperfecto de « hablar » (yo) :', o: ['hablaba', 'hablé', 'he hablado', 'hablo'], a: 0, e: '-AR → -aba.' },
+      { q: 'Indefinido de « comer » (él) :', o: ['comió', 'comía', 'ha comido', 'comí'], a: 0, e: '-ER → -ió.' },
+      { q: '« Hemos vivido » está en…', o: ['pretérito perfecto compuesto', 'imperfecto', 'indefinido', 'presente'], a: 0, e: 'haber + participio.' },
+      { q: 'Para describir una costumbre del pasado se usa…', o: ['el imperfecto', 'el indefinido', 'el futuro', 'el imperativo'], a: 0, e: 'Hábitos, descripción.' },
+      { q: 'Ayer ___ al cine (yo, ir).', o: ['fui', 'iba', 'he ido', 'voy'], a: 0, e: 'Momento concreto terminado : indefinido.' },
+      { q: '« Recuerdo » viene del verbo…', o: ['recordar', 'recuerdar', 'recorder', 'recurrir'], a: 0, e: 'Diphtongue o → ue.' },
+      { q: 'Participio de « vivir » :', o: ['vivido', 'vivado', 'viviendo', 'vivo'], a: 0, e: '-IR → -ido.' },
+      { q: 'Indefinido de « cantar » (ellos) :', o: ['cantaron', 'cantaban', 'cantaran', 'han cantado'], a: 0, e: '-AR → -aron.' },
+      { q: '« Era » es el imperfecto de…', o: ['ser', 'ir', 'estar', 'haber'], a: 0, e: 'Irregular : era, eras, era…' },
+      { q: 'Esta mañana ___ (yo, desayunar) cereales.', o: ['he desayunado', 'desayunaba', 'desayunaré', 'desayunara'], a: 0, e: 'Passé très récent (esta mañana) : perfecto compuesto.' },
+    ],
+  },
+  {
+    id: 'es-methode', short: 'Méthodes d’espagnol', icon: 'Mt', color: '',
+    title: 'Méthodes d’espagnol : présenter un document, expression écrite, oral',
+    html: `
+<h3>1. Présenter un document</h3>
+<ul><li>Nature : <i>El documento es un texto / un fragmento de un cuento / una campaña de concienciación / un cómic / un retrato / una foto…</i></li>
+<li>Auteur et date : <i>Fue escrito / pintado por… en… ; Es de…</i></li>
+<li>Thème : <i>El tema es… / El texto habla de… / Trata de…</i></li>
+<li>Pour approfondir (aide du cours) : <i>Lo esencial de mi documento es… / Lo interesante, lo importante es… / Lo que me gusta es… / Lo que pienso es…</i></li></ul>
+${B('ex', '<b>Exemple</b> : El texto se titula « A su imagen y semejanza ». Fue escrito por Gabriel García Márquez, un escritor colombiano. Es un texto autobiográfico porque el autor cuenta una experiencia personal.')}
+<h3>2. Décrire une image</h3>
+<ul><li><i>En primer plano</i> (au premier plan), <i>en segundo plano</i>, <i>al fondo</i> (au fond), <i>a la izquierda / a la derecha</i>, <i>en el centro</i>, <i>arriba / abajo</i>.</li>
+<li>Décrire : <i>Se ve… / Hay… / Aparece…</i> ; une personne : <i>lleva</i> (elle porte), <i>parece</i> (elle a l’air) + adjectif.</li>
+<li>Interpréter : <i>El artista quiere mostrar que… / Podemos pensar que…</i></li></ul>
+<h3>3. Répondre aux questions de compréhension</h3>
+<ul><li>Réponds par une <b>phrase complète</b> en reprenant les mots de la question.</li>
+<li>Justifie avec une citation : <i>Lo dice en la línea 5 : « … »</i>.</li>
+<li>Questions « ¿Por qué…? » → réponse « Porque… ».</li></ul>
+<h3>4. L’expression écrite (EE)</h3>
+<ul><li><b>Introduction</b> : reformule la question.</li>
+<li><b>Donner son avis</b> : <i>En mi opinión / Creo que / Pienso que / Para mí</i>.</li>
+<li><b>Organiser</b> : <i>Primero, … Luego / Después, … Además (de plus), … También (aussi), … Sin embargo (cependant), … Por ejemplo, …</i></li>
+<li><b>Exprimer l’obligation</b> : <i>tener que + inf. / hay que + inf.</i> ; l’importance : <i>Es importante + inf.</i></li>
+<li><b>Conclure</b> : <i>Para concluir / En conclusión / Todos podemos…</i></li></ul>
+${B('warn', 'Relis-toi : <b>accents</b> (está, también, más), <b>ser / estar</b>, accord des adjectifs, <b>¿ ?</b> et <b>¡ !</b> au début et à la fin, conjugaison au bon temps du passé.')}
+<h3>5. L’oral</h3>
+<ul><li>Annonce le plan : <i>Primero voy a presentar el documento, luego…</i></li>
+<li>Parle avec des <b>mots-clés</b>, regarde ton public.</li>
+<li>Pour réfléchir : <i>Pues… / Bueno… / A ver…</i></li></ul>`,
+    cards: [
+      ['Présenter le thème', 'El tema es… / El texto habla de… / Trata de…'],
+      ['L’essentiel de mon document est…', 'Lo esencial de mi documento es…'],
+      ['Au premier plan / au fond', 'En primer plano / al fondo'],
+      ['Donner son avis', 'En mi opinión / Creo que / Para mí'],
+      ['Cependant', 'Sin embargo'],
+      ['De plus / aussi', 'Además / también'],
+      ['Conclure', 'Para concluir / En conclusión'],
+      ['Elle porte / elle a l’air', 'Lleva / parece'],
+      ['Ponctuation espagnole', '¿ ? et ¡ ! au début et à la fin'],
+    ],
+    qcm: [
+      { q: '« Au premier plan » se dit :', o: ['en primer plano', 'al fondo', 'en primero', 'a la frente'], a: 0, e: 'Al fondo = au fond.' },
+      { q: '« Sin embargo » signifie :', o: ['cependant', 'sans doute', 'en plus', 'par exemple'], a: 0, e: 'Connecteur d’opposition.' },
+      { q: 'Pour donner son avis :', o: ['En mi opinión…', 'En mi opinion de…', 'Para mi opinión es…', 'Yo opino de que…'], a: 0, e: 'Ou : Creo que…' },
+      { q: '« El texto trata de… » sert à :', o: ['présenter le thème', 'conclure', 'donner un exemple', 's’opposer'], a: 0, e: 'Trata de = parle de.' },
+      { q: 'En espagnol, le point d’interrogation se met :', o: ['au début (¿) et à la fin (?)', 'seulement à la fin', 'seulement au début', 'jamais'], a: 0, e: '¿Por qué?' },
+      { q: '« Lleva flores en el pelo » :', o: ['elle porte des fleurs dans les cheveux', 'elle lave des fleurs', 'elle vend des fleurs', 'elle dessine des fleurs'], a: 0, e: 'Llevar = porter.' },
+    ],
+  },
+];
+
+const METH = {
+fr: {
+    id: 'fr-methode', short: 'Méthodes de français', icon: 'Mt', color: '',
+    title: 'Méthodes de français : analyser un texte, commentaire, paragraphe argumenté',
+    html: `
+<h3>1. Lire et analyser un texte</h3>
+<ol><li><b>Situer</b> : auteur, œuvre, date, genre (roman, récit, conte, théâtre, poésie), mouvement ou contexte.</li>
+<li><b>Repérer</b> : qui parle (narrateur, point de vue / focalisation), à qui, de quoi, où, quand.</li>
+<li><b>Identifier le registre</b> : comique, tragique, pathétique, ironique, épique, lyrique, réaliste…</li>
+<li><b>Relever les procédés</b> : champs lexicaux, figures de style, temps des verbes, types de phrases, rythme, ponctuation.</li></ol>
+${B('def', '<b>Le trio d’analyse</b> : <b>citation</b> + <b>procédé</b> nommé + <b>interprétation</b> (l’effet produit).<br><i>Ex. : « … » (l. 4) : l’<b>hyperbole</b> souligne l’ambition démesurée de Duroy.</i>')}
+<h3>2. Le commentaire de texte</h3>
+<ul><li><b>Introduction</b> : accroche (contexte, auteur), présentation du texte (situation dans l’œuvre, thème), <b>problématique</b> (une question sur le « comment » et le « pourquoi »), annonce du plan.</li>
+<li><b>Développement</b> : 2 ou 3 parties ; chaque partie a une idée directrice et 2 ou 3 sous-parties, chacune construite avec des trios d’analyse.</li>
+<li><b>Transitions</b> : une phrase qui fait le bilan de la partie et annonce la suivante.</li>
+<li><b>Conclusion</b> : réponse à la problématique, bilan, ouverture (autre œuvre, autre texte).</li></ul>
+${B('warn', 'Erreurs à éviter : <b>paraphraser</b> (raconter le texte), lister des procédés sans les interpréter, citer sans guillemets ni ligne, oublier la problématique.')}
+<h3>3. Le paragraphe argumenté</h3>
+<ol><li>Une phrase d’<b>idée générale</b> qui répond à la question.</li>
+<li>2 à 4 <b>arguments</b>, chacun avec un <b>exemple précis</b> (« Dans <i>Bel-Ami</i> de Maupassant, le personnage de… »).</li>
+<li>Des <b>connecteurs</b> : d’abord, ensuite, de plus, en effet, ainsi, cependant, enfin.</li>
+<li>Une phrase <b>bilan</b>.</li></ol>
+<h3>4. Insérer une citation</h3>
+<ul><li>Courte, entre guillemets, avec la ligne : « … » (l. 12).</li>
+<li>Intégrée à ta phrase : <i>Le narrateur évoque « un sourire de mépris » (l. 8), ce qui montre…</i></li>
+<li>Coupure avec […] si tu enlèves des mots.</li></ul>
+<h3>5. Réussir une question d’interprétation ou une fiche de lecture</h3>
+<ul><li>Réponds clairement dès la première phrase, puis justifie avec le texte.</li>
+<li>Pour un livre : auteur, date, genre, narrateur, personnages, résumé, thèmes, procédés, ton avis argumenté.</li></ul>`,
+    cards: [
+      ['Le trio d’analyse', 'Citation + procédé + interprétation'],
+      ['Problématique', 'Question sur le comment et le pourquoi du texte'],
+      ['Plan de l’introduction du commentaire', 'Accroche, présentation, problématique, annonce du plan'],
+      ['Conclusion du commentaire', 'Réponse à la problématique, bilan, ouverture'],
+      ['Paraphrase', 'Erreur : raconter le texte au lieu de l’analyser'],
+      ['Paragraphe argumenté', 'Idée générale, arguments + exemples, connecteurs, bilan'],
+      ['Citer correctement', 'Guillemets + ligne, intégrée à la phrase'],
+      ['Transition', 'Bilan de la partie + annonce de la suivante'],
+    ],
+    qcm: [
+      { q: 'Le trio d’analyse comprend :', o: ['citation, procédé, interprétation', 'titre, auteur, date', 'intro, partie, conclusion', 'thème, rime, strophe'], a: 0, e: 'Toujours expliquer l’effet du procédé.' },
+      { q: 'La problématique est :', o: ['une question qui guide le commentaire', 'le résumé du texte', 'la biographie de l’auteur', 'la conclusion'], a: 0, e: 'Elle porte sur le comment et le pourquoi.' },
+      { q: 'Paraphraser, c’est :', o: ['raconter le texte sans l’analyser', 'citer le texte', 'conclure', 'faire une transition'], a: 0, e: 'Erreur fréquente.' },
+      { q: 'L’ouverture se place :', o: ['à la fin de la conclusion', 'dans l’accroche', 'dans chaque partie', 'avant la problématique'], a: 0, e: 'Lien avec une autre œuvre.' },
+      { q: 'Une citation doit être :', o: ['courte, entre guillemets, avec la ligne', 'longue et sans guillemets', 'résumée', 'en note de bas de page'], a: 0, e: '« … » (l. 12).' },
+      { q: 'Un paragraphe argumenté finit par :', o: ['une phrase bilan', 'une question', 'une citation seule', 'un exemple'], a: 0, e: 'Il conclut l’idée.' },
+    ],
+},
+ses: {
+    id: 'ses-methode', short: 'Méthodes de SES', icon: 'Mt', color: '',
+    title: 'Méthodes de SES : lire les données, répondre, argumenter',
+    html: `
+<h3>1. Répondre à une question : la méthode AEI</h3>
+${B('def', '<b>A</b>ffirmer (l’idée, avec le vocabulaire du cours) → <b>E</b>xpliquer (le mécanisme, le « pourquoi ») → <b>I</b>llustrer (un exemple ou une donnée chiffrée du document).')}
+${B('ex', '<b>Q</b> : Pourquoi la socialisation est-elle différenciée selon le milieu social ?<br><b>A</b> : Les instances de socialisation transmettent des normes et des valeurs différentes selon le milieu social. <b>E</b> : La famille, l’école, les pairs et les médias n’agissent pas de la même façon… <b>I</b> : Par exemple, d’après le document, 56 % des ouvriers… contre 29 % des cadres.')}
+<h3>2. Présenter et lire un document</h3>
+<ul><li><b>Présenter</b> : nature (tableau, graphique, texte), source, date, champ (qui ? où ?), unité.</li>
+<li><b>Faire une phrase avec une donnée</b> : <i>Selon l’INSEE, en 2023, en France, 56 % des ouvriers…</i> (source, date, lieu, valeur avec l’unité).</li></ul>
+<h3>3. Les calculs à connaître</h3>
+<div class="box prop"><b>Proportion (part)</b> = partie / ensemble × 100<br><b>Taux de variation</b> = (valeur d’arrivée − valeur de départ) / valeur de départ × 100<br><b>Coefficient multiplicateur</b> = valeur d’arrivée / valeur de départ<br><b>Points de pourcentage</b> : écart entre deux pourcentages (de 20 % à 25 % = +5 points, pas +5 %)</div>
+<ul><li>Coefficient 2 = « multiplié par 2 » = hausse de 100 %.</li>
+<li>Un taux de variation négatif = baisse.</li></ul>
+<h3>4. Lire un graphique offre / demande</h3>
+<ul><li>La <b>demande</b> diminue quand le prix augmente (courbe décroissante) ; l’<b>offre</b> augmente avec le prix (courbe croissante).</li>
+<li>L’<b>équilibre</b> est au croisement : prix et quantité d’équilibre.</li>
+<li>Un choc (taxe, subvention, mode…) <b>déplace</b> une courbe : compare l’ancien et le nouvel équilibre.</li></ul>
+<h3>5. Construire une argumentation</h3>
+<ul><li>Introduction : définir les mots-clés, problématique, annonce du plan.</li>
+<li>Un paragraphe = une idée, avec AEI.</li>
+<li>Utilise les <b>notions du cours</b> (socialisation primaire, normes, marché concurrentiel…) et les <b>auteurs</b> (Durkheim, Walras…).</li></ul>`,
+    cards: [
+      ['Méthode AEI', 'Affirmer, Expliquer, Illustrer'],
+      ['Taux de variation', '(arrivée − départ) / départ × 100'],
+      ['Coefficient multiplicateur', 'arrivée / départ'],
+      ['Proportion', 'partie / ensemble × 100'],
+      ['De 20 % à 25 %', '+5 points de pourcentage'],
+      ['Coefficient 2', 'Multiplié par 2 = hausse de 100 %'],
+      ['Phrase avec une donnée', 'Source, date, lieu, valeur et unité'],
+      ['Équilibre de marché', 'Croisement de l’offre et de la demande'],
+    ],
+    qcm: [
+      { q: 'Un prix passe de 50 € à 60 €. Le taux de variation est :', o: ['+20 %', '+10 %', '+16,7 %', '+1,2 %'], a: 0, e: '(60 − 50)/50 × 100 = 20 %.' },
+      { q: 'Un chômage passe de 8 % à 10 % : il augmente de…', o: ['2 points de pourcentage', '2 %', '20 points', '10 %'], a: 0, e: 'Écart entre deux pourcentages = points.' },
+      { q: 'Coefficient multiplicateur de 40 à 120 :', o: ['3', '80', '2', '0,33'], a: 0, e: '120 / 40 = 3.' },
+      { q: 'AEI signifie :', o: ['Affirmer, Expliquer, Illustrer', 'Analyser, Écrire, Imaginer', 'Annoncer, Énumérer, Interpréter', 'Argumenter, Exemplifier, Insister'], a: 0, e: 'Méthode de réponse.' },
+      { q: 'Un coefficient multiplicateur de 2 correspond à :', o: ['une hausse de 100 %', 'une hausse de 2 %', 'une hausse de 200 %', 'une baisse'], a: 0, e: '(2 − 1) × 100 = 100 %.' },
+      { q: 'Pour utiliser une donnée, il faut citer :', o: ['source, date, lieu, valeur et unité', 'seulement la valeur', 'seulement la source', 'rien'], a: 0, e: 'Phrase complète.' },
+    ],
+},
+pc: {
+    id: 'pc-methode', short: 'Méthodes de PC', icon: 'Mt', color: '',
+    title: 'Méthodes de physique-chimie : résoudre et rédiger un exercice',
+    html: `
+<h3>1. Résoudre un exercice en 5 étapes</h3>
+<ol><li><b>Lire</b> l’énoncé en entier et <b>relever les données</b> avec leurs unités (m = 2,5 g ; V = 250 mL).</li>
+<li><b>Identifier</b> ce qu’on cherche et la <b>relation</b> du cours qui le relie aux données.</li>
+<li><b>Convertir</b> dans les unités du Système international ou celles de la formule.</li>
+<li>Écrire la <b>formule littérale</b>, puis l’<b>application numérique</b>.</li>
+<li>Donner le <b>résultat</b> avec l’<b>unité</b> et le bon nombre de <b>chiffres significatifs</b>, puis vérifier qu’il est cohérent.</li></ol>
+${B('ex', '<b>Exemple</b> : on dissout m = 2,5 g de sel dans V = 250 mL. Cm ?<br>Conversion : V = 250 mL = 0,250 L.<br>Formule : Cm = m / V.<br>Application : Cm = 2,5 / 0,250 = 10 g·L⁻¹ (2 c.s.).')}
+<h3>2. Les conversions à maîtriser</h3>
+<ul><li>1 L = 1 000 mL = 1 dm³ ; 1 mL = 1 cm³.</li>
+<li>1 kg = 1 000 g ; 1 g = 1 000 mg.</li>
+<li>1 s = 1 000 ms ; f (Hz) = 1 / T (s).</li>
+<li>Puissances de 10 : k = 10³, m = 10⁻³, µ = 10⁻⁶, n = 10⁻⁹.</li></ul>
+<h3>3. Chiffres significatifs et incertitudes</h3>
+<ul><li>Le résultat a autant de c.s. que la donnée la <b>moins précise</b>.</li>
+<li>Écrire un résultat de mesure : X = (valeur ± u(X)) unité.</li>
+<li>Comparer à une référence : compatible si l’écart ≤ u(X).</li></ul>
+<h3>4. Exploiter un graphique</h3>
+<ul><li>Lire les axes (grandeur, unité) ; repérer une période sur plusieurs motifs pour plus de précision (mesure de n T puis division par n).</li>
+<li>Droite passant par l’origine → proportionnalité ; coefficient directeur = rapport des deux grandeurs.</li></ul>
+<h3>5. Rédiger un protocole expérimental</h3>
+<ul><li>Matériel précis (verrerie : fiole jaugée, pipette jaugée, balance…).</li>
+<li>Étapes numérotées, à l’impératif ou à l’infinitif.</li>
+<li>Règles de sécurité (blouse, lunettes, gants).</li></ul>
+${B('warn', 'Ne jamais donner un résultat <b>sans unité</b>. Toujours écrire la formule <b>avant</b> les nombres.')}`,
+    cards: [
+      ['5 étapes d’un exercice', 'Données, relation, conversions, formule puis calcul, résultat avec unité'],
+      ['1 L = ? mL', '1 000 mL'],
+      ['1 mL = ? cm³', '1 cm³'],
+      ['Préfixe m (milli)', '10⁻³'],
+      ['Préfixe µ (micro)', '10⁻⁶'],
+      ['Chiffres significatifs du résultat', 'Comme la donnée la moins précise'],
+      ['Écriture d’un résultat de mesure', 'X = (valeur ± u(X)) unité'],
+      ['Mesurer une période précisément', 'Mesurer n périodes puis diviser par n'],
+      ['Droite passant par l’origine', 'Proportionnalité'],
+    ],
+    qcm: [
+      { q: '250 mL = ?', o: ['0,250 L', '2,50 L', '25 L', '0,025 L'], a: 0, e: '1 L = 1 000 mL.' },
+      { q: 'Dans un calcul, on écrit d’abord :', o: ['la formule littérale', 'le résultat', 'l’unité seule', 'la conclusion'], a: 0, e: 'Puis l’application numérique.' },
+      { q: '3,2 × 1,456 = 4,6592. Avec les bons c.s. :', o: ['4,7', '4,659', '4,6592', '5'], a: 0, e: '3,2 a 2 c.s. : on garde 2 c.s.' },
+      { q: 'Le préfixe k signifie :', o: ['10³', '10⁻³', '10⁶', '10⁻⁶'], a: 0, e: 'kilo.' },
+      { q: 'Pour mesurer une période avec précision :', o: ['mesurer plusieurs périodes et diviser', 'mesurer une seule période', 'estimer à l’œil', 'utiliser la fréquence du voisin'], a: 0, e: 'Réduit l’erreur de lecture.' },
+      { q: 'Un résultat sans unité est :', o: ['incomplet (faux)', 'acceptable', 'plus précis', 'obligatoire'], a: 0, e: 'Toujours une unité.' },
+    ],
+},
+snt: {
+    id: 'snt-methode', short: 'Méthodes de SNT', icon: 'Mt', color: '',
+    title: 'Méthodes de SNT : lire un document technique, écrire un programme',
+    html: `
+<h3>1. Répondre aux questions sur un document</h3>
+<ul><li>Repère les <b>mots-clés</b> techniques (protocole, adresse IP, serveur, donnée, métadonnée…) et donne leur <b>définition</b>.</li>
+<li>Réponds avec une phrase complète, puis un <b>exemple concret</b> (tirée du document ou de la vie quotidienne).</li>
+<li>Pour un <b>enjeu</b> (vie privée, environnement, sécurité) : avantage + limite + solution.</li></ul>
+<h3>2. Écrire un algorithme ou un programme Python</h3>
+<ol><li><b>Comprendre</b> : quelles entrées ? quelle sortie attendue ? Fais un exemple à la main.</li>
+<li><b>Décomposer</b> en étapes (pseudo-code) : variables, conditions (si… alors… sinon), boucles (pour, tant que).</li>
+<li><b>Coder</b> : bonne indentation, noms de variables clairs, deux-points après if / for / while / def.</li>
+<li><b>Tester</b> avec plusieurs valeurs, dont un cas limite (0, liste vide…).</li></ol>
+${B('ex', '<b>Exemple</b> : afficher les nombres pairs de 0 à 10.<br><span class="code">for i in range(0, 11, 2):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)</span>')}
+<h3>3. Lire un programme : le tableau de suivi</h3>
+<ul><li>Fais un tableau avec une colonne par variable et une ligne par étape.</li>
+<li>Exécute le programme « à la main » ligne par ligne.</li></ul>
+${B('warn', 'Erreurs fréquentes : oublier les <b>deux-points</b>, mauvaise <b>indentation</b>, confondre <b>=</b> (affectation) et <b>==</b> (comparaison), <span class="code">range(5)</span> va de 0 à 4.')}`,
+    cards: [
+      ['4 étapes pour programmer', 'Comprendre, décomposer, coder, tester'],
+      ['= et ==', 'Affectation / comparaison'],
+      ['range(5)', '0, 1, 2, 3, 4'],
+      ['Après if / for / while / def', 'Deux-points et indentation'],
+      ['Tableau de suivi', 'Une colonne par variable, une ligne par étape'],
+      ['Répondre sur un enjeu', 'Avantage + limite + solution'],
+    ],
+    qcm: [
+      { q: 'range(3) donne :', o: ['0, 1, 2', '1, 2, 3', '0, 1, 2, 3', '3'], a: 0, e: 'S’arrête avant 3.' },
+      { q: 'En Python, == sert à :', o: ['comparer', 'affecter', 'additionner', 'afficher'], a: 0, e: '= affecte une valeur.' },
+      { q: 'Après une ligne « if x > 0 », il faut :', o: ['les deux-points puis un bloc indenté', 'un point-virgule', 'rien', 'des accolades'], a: 0, e: 'Syntaxe Python.' },
+      { q: 'Pour vérifier un programme, on le teste :', o: ['avec plusieurs valeurs, dont des cas limites', 'une seule fois', 'jamais', 'sans données'], a: 0, e: 'Ex. 0 ou liste vide.' },
+    ],
+},
+};
+
+FR_CH.push(METH.fr); SES_CH.push(METH.ses); PC_CH.push(METH.pc); SNT_CH.push(METH.snt);
+
 const SUBJECTS = [
   { id: 'maths', name: 'Maths', icon: 'sigma', color: '#4F46E5', special: true },
   { id: 'fr', name: 'Français', icon: 'book', color: '#B4533A', chapters: FR_CH },
@@ -1580,8 +2257,8 @@ const SUBJECTS = [
   { id: 'snt', name: 'SNT', icon: 'monitor', color: '#3B5BA9', chapters: SNT_CH },
   { id: 'svt', name: 'SVT', icon: 'leaf', color: '#4D7C2A', chapters: SVT_CH },
   { id: 'emc', name: 'EMC', icon: 'scale', color: '#5F6B7A', chapters: [] },
-  { id: 'en', name: 'Anglais', icon: 'lang', color: '#2F5D9E', chapters: [] },
-  { id: 'es', name: 'Espagnol', icon: 'lang', color: '#B23A48', chapters: [] },
+  { id: 'en', name: 'Anglais', icon: 'lang', color: '#2F5D9E', chapters: EN_CH },
+  { id: 'es', name: 'Espagnol', icon: 'lang', color: '#B23A48', chapters: ES_CH },
 ];
 const SUBJ_CHAPTERS = SUBJECTS.flatMap(s => (s.chapters || []).map(c => Object.assign(c, { subj: s.id, color: s.color })));
 CHAPTERS.forEach(c => { c.color = SUBJECTS[0].color; });
