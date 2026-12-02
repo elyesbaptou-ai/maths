@@ -318,10 +318,52 @@ const CHAPTERS = [
       ['x² = −9 : solutions ?', 'Aucune : un carré est toujours ≥ 0. S = ∅.'],
     ],
   },
+  {
+    id: 'methode', title: 'Méthodes : rédiger, résoudre, lire un graphique, vérifier', short: 'Méthodes', icon: 'Mt', color: '#636E72',
+    html: `
+<h3>1. Rédiger une solution</h3>
+<ul><li>Annonce ce que tu fais : « On résout… », « On calcule l’image de 3 par f : »</li>
+<li>Une étape par ligne, reliées par <b>⇔</b> (équivalence) ou <b>donc</b>.</li>
+<li>Termine par une <b>phrase réponse</b> ou un ensemble de solutions : <b>S = {…}</b>.</li></ul>
+<div class="box ex">On résout 3x − 7 = x + 5.<br>3x − x = 5 + 7 ⇔ 2x = 12 ⇔ x = 6.<br>Donc <b>S = {6}</b>.</div>
+<h3>2. Résoudre une équation : quelle méthode ?</h3>
+<ul><li><b>Premier degré</b> (ax + b = cx + d) : regrouper les x d’un côté, les nombres de l’autre.</li>
+<li><b>Avec des x²</b> : tout passer à gauche (= 0), <b>factoriser</b> (facteur commun ou identité remarquable), puis <b>produit nul</b>.</li>
+<li><b>Avec des fractions</b> : produit en croix, ou valeurs interdites puis quotient nul.</li>
+<li>Ne <b>jamais diviser par x</b> : on perdrait la solution 0.</li></ul>
+<h3>3. Lire un graphique</h3>
+<ul><li><b>Image de a</b> : on part de a sur l’axe des <b>abscisses</b>, on monte jusqu’à la courbe, on lit l’<b>ordonnée</b>.</li>
+<li><b>Antécédents de k</b> : on trace la droite y = k, on lit les <b>abscisses</b> des points d’intersection.</li>
+<li><b>f(x) &lt; k</b> : abscisses des points de la courbe <b>en dessous</b> de y = k ; réponse sous forme d’<b>intervalle</b> (crochets selon &lt; ou ≤).</li>
+<li>Toujours écrire : « Graphiquement, on lit… ».</li></ul>
+<h3>4. Démontrer (parité, divisibilité)</h3>
+<ol><li>Écrire l’hypothèse : n pair ⇔ n = 2k ; n impair ⇔ n = 2k + 1 (k entier).</li>
+<li>Remplacer et développer.</li>
+<li>Mettre sous la forme 2 × (entier) → pair, ou 2 × (entier) + 1 → impair.</li>
+<li>Conclure par une phrase.</li></ol>
+<h3>5. Vérifier son résultat</h3>
+<ul><li>Remplacer la solution dans l’équation de départ.</li>
+<li>Contrôler avec la calculatrice (tableau de valeurs, graphique).</li>
+<li>Vérifier la cohérence : une image est unique, un carré est positif, une valeur interdite ne peut pas être solution.</li></ul>`,
+    cards: [
+      ['Fin d’une résolution d’équation', 'Écrire S = {…}'],
+      ['Équation avec des x²', 'Tout à gauche, factoriser, produit nul'],
+      ['Pourquoi ne pas diviser par x ?', 'On perdrait la solution x = 0'],
+      ['Lire l’image de a', 'Partir de a en abscisse, lire l’ordonnée'],
+      ['Lire les antécédents de k', 'Abscisses des intersections avec y = k'],
+      ['n impair s’écrit', 'n = 2k + 1, k entier'],
+      ['Vérifier une solution', 'La remplacer dans l’équation de départ'],
+    ],
+  },
 ];
 
 // ---------- QCM (tout le programme depuis septembre) ----------
 const QCM = [
+  { c: 'methode', q: 'Pour résoudre x² = 5x, on commence par :', o: ['tout passer à gauche et factoriser', 'diviser par x', 'prendre la racine', 'développer'], a: 0, e: 'x² − 5x = 0 ⇔ x(x − 5) = 0 ⇔ x = 0 ou x = 5.' },
+  { c: 'methode', q: 'Pour lire les antécédents de 2 sur un graphique, on lit :', o: ['les abscisses des intersections avec y = 2', 'l’ordonnée du point d’abscisse 2', 'l’origine', 'la pente'], a: 0, e: 'Antécédents → abscisses.' },
+  { c: 'methode', q: 'Pour démontrer qu’un nombre est impair, on l’écrit sous la forme :', o: ['2 × (entier) + 1', '2 × (entier)', '3 × (entier)', 'entier²'], a: 0, e: 'Impair = 2k + 1.' },
+  { c: 'methode', q: 'À la fin d’une résolution d’équation, on écrit :', o: ['S = {…}', 'CQFD seulement', 'rien', 'f(x) = …'], a: 0, e: 'L’ensemble des solutions.' },
+  { c: 'methode', q: 'Pour vérifier une solution, on :', o: ['la remplace dans l’équation de départ', 'la multiplie par 2', 'la recopie', 'change de méthode'], a: 0, e: 'Les deux membres doivent être égaux.' },
   { c: 'calcul', q: 'La valeur interdite de (3x + 1)/(x + 7) est :', o: ['−7', '7', '−1/3', 'aucune'], a: 0, e: 'Le dénominateur x + 7 s\'annule pour x = −7 : on ne peut pas diviser par 0.' },
   { c: 'calcul', q: '(x − 5)/(x + 2) = 0 a pour solution(s) :', o: ['S = {5}', 'S = {−2}', 'S = {5 ; −2}', 'S = ∅'], a: 0, e: 'Numérateur nul : x = 5, et 5 ≠ −2 (valeur interdite). S = {5}.' },
   { c: 'calcul', q: '(4x − 8)/(x − 2) = 0 a pour solution(s) :', o: ['S = {2}', 'S = ∅', 'S = {−2}', 'S = {4 ; 2}'], a: 1, e: '4x − 8 = 0 ⇔ x = 2, mais 2 est la valeur interdite (dénominateur nul). Donc S = ∅.' },
