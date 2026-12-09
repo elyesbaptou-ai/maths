@@ -864,6 +864,74 @@ ${B('def', '<b>Aléa</b> : phénomène dangereux qui peut se produire.<br><b>Enj
     ],
   },
   {
+    id: 'hg-energie', short: 'Énergie', icon: 'En', color: '#2C3E50',
+    title: 'Géographie : des ressources énergétiques sous pression',
+    html: `
+<p><b>Thème 1, chapitre 2.</b> <b>Problématique</b> : comment répondre aux besoins énergétiques croissants des sociétés humaines sans pour autant nuire à l’environnement ?</p>
+${B('prop', '<b>Accroche</b> : l’<b>invasion de l’Ukraine par la Russie (24 février 2022)</b> a bouleversé le marché mondial de l’énergie. L’énergie est une <b>ressource vitale</b> : elle assure la survie de l’homme au quotidien (chauffage, ballon d’eau chaude, gazinière…).')}
+<h3>1. Des ressources énergétiques particulièrement convoitées</h3>
+<h4>A. Des ressources inégalement réparties</h4>
+<ul><li><b>Énergies fossiles</b> (pétrole, gaz, charbon) : réserves <b>inégalement réparties</b> ; le charbon est concentré dans <b>6 pays</b>, qui ont <b>82 %</b> des réserves mondiales.</li>
+<li><b>Commerce mondial</b> : les énergies fossiles sont vendues à l’échelle mondiale (charbon, gaz, pétrole).</li>
+<li><b>Énergie nucléaire</b> : un peu plus de <b>10 % de l’électricité mondiale</b>, utilisée surtout par les pays riches.</li>
+<li><b>Énergies renouvelables</b> : hydraulique, solaire, éolien, géothermie et biomasse, environ <b>10 %</b> de la production énergétique mondiale.</li>
+<li><b>Hausse de la consommation</b> : la demande énergétique a été multipliée par <b>3 environ entre 1970 et 2017</b> (de 5 à 13 milliards de tonnes équivalent pétrole).</li>
+<li><b>Une forte dépendance</b> : les sociétés restent <b>dépendantes des énergies fossiles</b>.</li></ul>
+<h4>B. L’accès aux énergies, un reflet du développement</h4>
+<ul><li><b>Accès inégal à l’électricité</b> : dans les pays du Nord, plus de <b>80 %</b> de la population y a accès.</li>
+<li><b>Niveaux de développement inégaux</b> : l’Amérique, l’Europe, la Russie et l’Océanie ont un <b>IDH élevé ou très élevé</b>.</li>
+<li><b>Développement moyen ou faible</b> : surtout en <b>Afrique subsaharienne</b> et en <b>Asie du Sud</b>, où une grande partie de la population n’a pas accès à l’électricité.</li>
+<li><b>Lien entre développement et énergie</b> : plus un pays est développé, plus sa population a accès à l’énergie, grâce aux <b>moyens financiers</b> et aux <b>infrastructures</b>.</li></ul>
+<h3>2. Les ressources énergétiques, sources de tensions</h3>
+<h4>A. Des tensions économiques</h4>
+<ul><li><b>Hausse des prix</b> : plus de consommation et <b>épuisement des réserves</b>.</li>
+<li><b>Prix instables</b> : le prix du pétrole (en dollars) a été multiplié par <b>5 depuis 1971</b>, au rythme des crises économiques et géopolitiques (ex : 2008).</li>
+<li><b>Rôle des pays producteurs</b> : l’<b>OPEP</b> (Organisation des pays exportateurs de pétrole) et les grands producteurs (Russie, États-Unis, Arabie saoudite) contrôlent les quantités produites et <b>influencent les prix</b>.</li>
+<li><b>Grandes firmes pétrolières</b> : elles exploitent les gisements et vendent les carburants.</li>
+<li><b>Conséquences</b> : la hausse des prix de l’énergie <b>ralentit la croissance</b> des économies et <b>augmente l’inflation</b>. Ex de la France : en 2022, les carburants ont dépassé <b>2 € le litre</b>.</li></ul>
+<h4>B. Des tensions géopolitiques</h4>
+<ul><li><b>Zones de tensions</b> : océan glacial <b>Arctique</b>, <b>Afrique du Nord</b>, <b>Moyen-Orient</b> et <b>mer de Chine</b>.</li>
+<li><b>Course aux ressources</b> : les firmes pétrolières cherchent à s’approprier les réserves d’énergie inexploitées.</li>
+<li><b>Forte concurrence</b> : les entreprises se disputent les <b>licences d’exploitation</b> accordées par les États.</li>
+<li><b>Espaces stratégiques</b> : les réserves sont dans le sous-sol des pays, dans leur <b>ZEE</b> ou dans les eaux internationales.</li>
+<li><b>Des tensions plutôt que des guerres</b> : les ressources énergétiques provoquent des <b>rivalités</b>, mais rarement des guerres à elles seules.</li></ul>
+<h4>C. Des tensions environnementales</h4>
+<ul><li><b>Changement climatique</b> : plus on consomme d’énergie (fossile), plus on émet de <b>CO₂</b>, ce qui accélère le réchauffement climatique.</li>
+<li><b>Principaux pollueurs</b> : Chine, États-Unis, Inde, Russie, Union européenne.</li>
+<li><b>Effets inégaux</b> : entre 2000 et 2017, les émissions ont baissé de <b>6 %</b> en Amérique du Nord et dans l’UE, mais augmenté ailleurs dans le monde.</li>
+<li><b>Objectif difficile</b> : limiter le réchauffement à <b>+1,5 °C</b> (accord de <b>Glasgow, COP26, 2021</b>).</li>
+<li><b>Désaccords entre États</b> : les pays d’Europe du Nord reprochent aux grandes puissances de ne pas faire assez d’efforts ; les <b>pays du Sud</b> demandent aux pays riches de <b>financer davantage</b> la lutte contre le réchauffement.</li></ul>
+${B('def', '<b>À retenir</b> : ressources <b>inégalement réparties</b> et accès <b>inégal</b> (lié au développement) ; trois types de tensions : <b>économiques</b> (prix, OPEP, inflation), <b>géopolitiques</b> (Arctique, Moyen-Orient, mer de Chine, ZEE), <b>environnementales</b> (CO₂, +1,5 °C, COP26).')}`,
+    cards: [
+      ['Problématique du chapitre énergie', 'Comment répondre aux besoins énergétiques croissants des sociétés sans nuire à l’environnement ?'],
+      ['Événement de 2022 qui a bouleversé le marché de l’énergie', 'L’invasion de l’Ukraine par la Russie (24 février 2022)'],
+      ['Énergies renouvelables (5)', 'Hydraulique, solaire, éolien, géothermie, biomasse'],
+      ['Évolution de la demande énergétique 1970-2017', 'Multipliée par 3 environ (de 5 à 13 milliards de tonnes équivalent pétrole)'],
+      ['Part du nucléaire', 'Un peu plus de 10 % de l’électricité mondiale'],
+      ['OPEP', 'Organisation des pays exportateurs de pétrole : contrôle les quantités produites et influence les prix'],
+      ['Prix du pétrole depuis 1971', 'Multiplié par 5, avec de fortes variations liées aux crises'],
+      ['Conséquences économiques de la hausse des prix de l’énergie', 'Ralentit la croissance et augmente l’inflation'],
+      ['Zones de tensions énergétiques', 'Arctique, Afrique du Nord, Moyen-Orient, mer de Chine'],
+      ['ZEE', 'Zone économique exclusive : espace maritime où un État exploite les ressources'],
+      ['Objectif de la COP26', 'Limiter le réchauffement à +1,5 °C (Glasgow, 2021)'],
+      ['Principaux émetteurs de CO₂', 'Chine, États-Unis, Inde, Russie, Union européenne'],
+    ],
+    qcm: [
+      { q: 'Quel événement de 2022 a bouleversé le marché mondial de l’énergie ?', o: ['L’invasion de l’Ukraine par la Russie', 'La COP26', 'Le Covid-19', 'La crise de 2008'], a: 0, e: 'Le 24 février 2022.' },
+      { q: 'Entre 1970 et 2017, la demande énergétique mondiale a été multipliée par environ :', o: ['3', '10', '1,5', '30'], a: 0, e: 'De 5 à 13 milliards de tonnes équivalent pétrole.' },
+      { q: 'Laquelle n’est PAS une énergie renouvelable ?', o: ['Le gaz naturel', 'La géothermie', 'La biomasse', 'L’éolien'], a: 0, e: 'Le gaz est une énergie fossile.' },
+      { q: 'Le nucléaire produit environ :', o: ['un peu plus de 10 % de l’électricité mondiale', '80 % de l’électricité mondiale', '1 %', 'la moitié de l’énergie mondiale'], a: 0, e: 'Utilisé surtout par les pays riches.' },
+      { q: 'L’OPEP est :', o: ['l’Organisation des pays exportateurs de pétrole', 'une firme pétrolière française', 'un accord sur le climat', 'une ONG écologiste'], a: 0, e: 'Elle influence les prix en contrôlant la production.' },
+      { q: 'Une hausse des prix de l’énergie a pour conséquence :', o: ['un ralentissement de la croissance et plus d’inflation', 'une baisse de l’inflation', 'plus de croissance partout', 'aucun effet'], a: 0, e: 'Ex : la France en 2022, carburants au-dessus de 2 €/L.' },
+      { q: 'Laquelle n’est PAS une zone de tensions énergétiques citée dans le cours ?', o: ['L’Europe du Nord', 'L’Arctique', 'Le Moyen-Orient', 'La mer de Chine'], a: 0, e: 'Les zones citées : Arctique, Afrique du Nord, Moyen-Orient, mer de Chine.' },
+      { q: 'Les régions où l’accès à l’électricité est le plus faible sont :', o: ['l’Afrique subsaharienne et l’Asie du Sud', 'l’Europe et l’Océanie', 'l’Amérique du Nord', 'la Russie'], a: 0, e: 'Ce sont aussi les régions à IDH faible ou moyen.' },
+      { q: 'L’objectif de l’accord de Glasgow (COP26, 2021) est de limiter le réchauffement à :', o: ['+1,5 °C', '+5 °C', '+0,5 °C', '+3 °C'], a: 0, e: 'Un objectif difficile à atteindre.' },
+      { q: 'Que demandent les pays du Sud aux pays riches ?', o: ['De financer davantage la lutte contre le réchauffement', 'D’arrêter d’acheter leur pétrole', 'De quitter l’OPEP', 'De construire des centrales à charbon'], a: 0, e: 'Désaccords entre États sur la répartition des efforts.' },
+      { q: 'Entre 2000 et 2017, les émissions de l’Amérique du Nord et de l’UE ont :', o: ['baissé de 6 %', 'doublé', 'augmenté de 6 %', 'disparu'], a: 0, e: 'Mais elles ont augmenté dans d’autres régions du monde.' },
+      { q: 'Pourquoi un pays développé a-t-il un meilleur accès à l’énergie ?', o: ['Grâce à ses moyens financiers et ses infrastructures', 'Parce qu’il a toujours plus de réserves', 'Parce qu’il ne consomme pas de fossiles', 'Par hasard'], a: 0, e: 'Accès à l’énergie et développement vont ensemble.' },
+    ],
+  },
+  {
     id: 'hg-methodes', short: 'Méthodes HG', icon: 'Mt', color: '#27AE60',
     title: 'Méthodes : étude de document, croquis, question problématisée',
     html: `
@@ -2246,6 +2314,45 @@ ${B('warn', 'Erreurs fréquentes : oublier les <b>deux-points</b>, mauvaise <b>i
 },
 };
 
+const SES_SCI = {
+  id: 'ses-sciences', short: 'Éco, socio, science po', icon: 'Sc', color: '#6C5CE7',
+  title: 'Bilan : sciences économiques, sociologie, sciences politiques',
+  html: `
+<p>Les trois disciplines des SES étudient la société, mais avec des <b>objets</b>, des <b>méthodes</b> et une <b>vision de l’homme</b> différents.</p>
+<table class="tbl"><tr><th></th><th>Sciences économiques</th><th>Sociologie</th></tr>
+<tr><td><b>Objet</b></td><td>La <b>production des richesses</b>, leur utilisation, leur répartition</td><td>Le <b>comportement des hommes et des femmes en société</b></td></tr>
+<tr><td><b>Questions</b></td><td>Comment produire efficacement ? Comment utiliser (consommer, investir) efficacement les ressources ? Comment répartir, allouer efficacement les <b>ressources rares</b> ? (le marché)</td><td>Comment des individus <b>font-ils société</b> ? Comment expliquer, comprendre les comportements sociaux ?</td></tr>
+<tr><td><b>Méthodes</b></td><td><b>Modèle</b> reposant sur des <b>hypothèses simplificatrices</b> : rareté des ressources, rationalité des comportements individuels. Modèle = représentation simplifiée de la réalité.</td><td><b>Observation</b>, <b>enquêtes qualitatives</b> (entretiens) et <b>quantitatives</b> (questionnaires, statistiques)</td></tr>
+<tr><td><b>Raisonnement</b></td><td><b>Hypothético-déductif</b> : poser des hypothèses puis dérouler le raisonnement. Expliquer les phénomènes économiques à partir des <b>choix des individus</b>, supposés rationnels, calculateurs (coûts / avantages) et intéressés.</td><td><b>Inductif</b> : partir de l’observation de faits particuliers pour en tirer des <b>généralités</b>. Expliquer et comprendre les comportements replacés dans leur <b>contexte</b>, sensibles aux <b>contraintes sociales</b>.</td></tr>
+<tr><td><b>Vision de l’homme</b></td><td><b>Homo œconomicus</b> : individu rationnel, calculateur et intéressé</td><td><b>Homo sociologicus</b> : individu soumis à des contraintes sociales</td></tr>
+<tr><td><b>Définition</b></td><td>Science des <b>choix rationnels</b> en situation de <b>rareté</b></td><td>Science des <b>comportements contraints</b> par l’environnement social</td></tr></table>
+${B('def', '<b>Les sciences politiques</b> forment la troisième discipline : elles étudient le <b>pouvoir</b>, l’État, les institutions, les élections et la participation politique. Complète la colonne avec ce que ton professeur a donné en cours.')}
+${B('prop', '<b>Lien avec les chapitres</b> : le <b>marché</b> utilise la démarche économique (modèle, homo œconomicus) ; la <b>socialisation</b> et Durkheim utilisent la démarche sociologique (contraintes sociales, enquêtes).')}`,
+  cards: [
+    ['Objet des sciences économiques', 'La production des richesses, leur utilisation et leur répartition'],
+    ['Objet de la sociologie', 'Le comportement des hommes et des femmes en société'],
+    ['Hypothèses du modèle économique', 'Rareté des ressources et rationalité des comportements individuels'],
+    ['Modèle', 'Représentation simplifiée de la réalité'],
+    ['Raisonnement hypothético-déductif', 'Poser des hypothèses puis en déduire des conséquences'],
+    ['Raisonnement inductif', 'Partir de faits particuliers observés pour en tirer des généralités'],
+    ['Homo œconomicus', 'Individu rationnel, calculateur et intéressé'],
+    ['Homo sociologicus', 'Individu soumis à des contraintes sociales'],
+    ['Définition des sciences économiques', 'Science des choix rationnels en situation de rareté'],
+    ['Définition de la sociologie', 'Science des comportements contraints par l’environnement social'],
+    ['Méthodes de la sociologie', 'Observation, enquêtes qualitatives et quantitatives'],
+  ],
+  qcm: [
+    { q: 'L’objet des sciences économiques est :', o: ['la production, l’utilisation et la répartition des richesses', 'le comportement des individus en société', 'le pouvoir politique', 'l’histoire des peuples'], a: 0, e: 'La socio étudie les comportements en société.' },
+    { q: 'L’homo sociologicus est un individu :', o: ['soumis à des contraintes sociales', 'rationnel et calculateur', 'totalement libre', 'qui maximise son profit'], a: 0, e: 'L’homo œconomicus, lui, est rationnel et calculateur.' },
+    { q: 'Le raisonnement de la sociologie est surtout :', o: ['inductif', 'hypothético-déductif', 'mathématique uniquement', 'religieux'], a: 0, e: 'On part de l’observation de faits particuliers.' },
+    { q: 'Les deux hypothèses du modèle économique sont :', o: ['rareté des ressources et rationalité', 'abondance et altruisme', 'contraintes sociales et normes', 'pouvoir et élections'], a: 0, e: 'Le modèle simplifie la réalité à partir de ces hypothèses.' },
+    { q: 'Un entretien approfondi avec 20 personnes est une enquête :', o: ['qualitative', 'quantitative', 'hypothético-déductive', 'économique'], a: 0, e: 'Quantitative = questionnaires sur un grand nombre, statistiques.' },
+    { q: 'La science économique est définie comme :', o: ['la science des choix rationnels en situation de rareté', 'la science des comportements contraints', 'la science du pouvoir', 'la science des marchés financiers seulement'], a: 0, e: 'Les ressources sont rares, il faut choisir.' },
+    { q: '« Comment des individus font-ils société ? » est une question de :', o: ['sociologie', 'sciences économiques', 'sciences politiques', 'physique'], a: 0, e: 'C’est la question fondatrice de la sociologie.' },
+    { q: 'Un modèle est :', o: ['une représentation simplifiée de la réalité', 'une copie exacte de la réalité', 'une loi votée', 'une enquête de terrain'], a: 0, e: 'Il repose sur des hypothèses simplificatrices.' },
+  ],
+};
+SES_CH.push(SES_SCI);
 FR_CH.push(METH.fr); SES_CH.push(METH.ses); PC_CH.push(METH.pc); SNT_CH.push(METH.snt);
 
 const FR_DISSERT = {
