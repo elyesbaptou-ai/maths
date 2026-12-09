@@ -1189,7 +1189,14 @@ function qEqQuotient() {
 
 // ---------- modes ----------
 const MODES = {
-  eval: { name: 'Éval blanche', desc: 'Comme demain : QCM + intervalles + 4 exos fonctions', icon: 'clipboard', n: 20, color: '#E84393',
+  evalall: { name: 'Éval blanche · tout le programme', desc: 'Tous les chapitres : QCM, nombres, intervalles, fonctions, calcul, vecteurs', icon: 'clipboard', n: 20, color: '#E84393',
+    plan: () => [qQCM, qQCM, () => qQCM('vecteurs'), () => qQCM('vecteurs'), () => qQCM('methode'),
+      qNature, qParity, () => pick([qPrime, qMultiple])(),
+      () => pick([qIneqToInterval, qIntervalToIneq])(), qAbsValue, qInterUnion,
+      qGraphImage, () => qGraphAntecedents(true), qGraphEqG, qGraphIneqK,
+      qCalcImage, qCalcAntecedentAffine,
+      qDevelop, qProductNul, qEqQuotient] },
+  eval: { name: 'Éval blanche fonctions', desc: 'QCM + intervalles + exos fonctions', icon: 'clipboard', n: 20, color: '#E84393',
     plan: () => [qQCM, qQCM, qQCM, () => qQCM('fonctions'), () => qQCM('graph'), qNature,
       () => pick([qIneqToInterval, qIntervalToIneq])(), qInterUnion, qAbsValue,
       () => pick([() => qGraphAntecedents(true), qGraphZero])(), qGraphIneqK, () => pick([qGraphImage, qGraphCount])(),

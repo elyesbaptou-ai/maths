@@ -315,3 +315,7 @@ button, a, input, summary { touch-action: manipulation; }
 .chipbtn:active { opacity: .7; }
 .item.agenda { align-items: flex-start; }
 h2 .count { display: inline-block; min-width: 20px; padding: 1px 7px; margin-left: 6px; border-radius: 999px; background: var(--sunk); color: var(--muted); font-size: 12px; font-weight: 650; text-align: center; vertical-align: 2px; }
+
+/* exercices rédigés */
+#inp:is(textarea) { font-size: 16px; line-height: 1.5; resize: vertical; min-height: 140px; }
+.evalcard p { margin: 6px 0 14px; opacity: .9; }
