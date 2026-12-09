@@ -242,6 +242,7 @@ const METHOD = {
 
 // Rappel de cours pour les QCM
 const RAPPEL = {
+  vecteurs: 'AB⃗ : direction (AB), sens de A vers B, norme AB. AB⃗ = CD⃗ ⇔ ABDC parallélogramme ⇔ [AD] et [BC] ont le même milieu. ku⃗ : même direction, sens selon le signe de k, norme |k|‖u⃗‖.',
   methode: 'Rédiger une étape par ligne avec ⇔, conclure par S = {…}. x² : tout à gauche, factoriser, produit nul. Image : lire l’ordonnée ; antécédents : lire les abscisses. Vérifier en remplaçant.',
   ensembles: 'ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ. Décimal = a/10ⁿ ; rationnel = a/b (b ≠ 0) ; √2 et π sont irrationnels. Toujours simplifier avant de classer.',
   intervalles: 'Crochet tourné vers le nombre = inclus. Côté ∞ toujours ouvert. ∩ = ET (commun), ∪ = OU (tout). |x − a| ≤ r ⇔ x ∈ [a − r ; a + r].',
@@ -1239,6 +1240,7 @@ function chapterPool(chap) {
     arith: [qParity, qPrime, qMultiple, () => qQCM('arith')],
     calcul: MODES.calcul.pool,
     methode: [() => qQCM('methode')],
+    vecteurs: [() => qQCM('vecteurs')],
   };
   return m[chap];
 }

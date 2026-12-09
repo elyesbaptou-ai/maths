@@ -355,10 +355,50 @@ const CHAPTERS = [
       ['Vérifier une solution', 'La remplacer dans l’équation de départ'],
     ],
   },
+  {
+    id: 'vecteurs', title: 'Vecteurs : translation, égalité, produit par un réel', short: 'Vecteurs', icon: 'AB', color: '#D63031',
+    html: `
+<h3>1. Translation et vecteur</h3>
+<div class="box def"><b>Définition</b> : soit A et B deux points du plan. La translation qui transforme A en B est appelée <b>translation de vecteur AB⃗</b>.</div>
+<div class="box prop"><b>Propriété</b> : si A et B sont distincts, le vecteur AB⃗ est caractérisé par :<br>• sa <b>direction</b> : celle de la droite (AB) ;<br>• son <b>sens</b> : de A vers B ;<br>• sa <b>norme</b> : la longueur AB, notée ‖AB⃗‖ (double barre).</div>
+<div class="box warn">AB⃗ et BA⃗ ont la <b>même direction</b> et la <b>même norme</b>, mais <b>pas le même sens</b>.</div>
+<h3>2. Égalité de deux vecteurs</h3>
+<div class="box def"><b>Définition</b> : AB⃗ = CD⃗ signifie que D est l’image de C par la translation de vecteur AB⃗.</div>
+<div class="box prop">AB⃗ = CD⃗ si et seulement si :<br>• AB⃗ et CD⃗ ont la même direction, le même sens et la même norme ;<br>• <b>ABDC est un parallélogramme</b> (attention à l’ordre des lettres) ;<br>• les segments <b>[AD] et [BC] ont le même milieu</b>.</div>
+<div class="box ex">Pour montrer que ABDC est un parallélogramme, il suffit de montrer que AB⃗ = CD⃗.</div>
+<h3>3. Représentants, vecteur nul</h3>
+<div class="box def">Un vecteur u⃗ a une infinité de <b>représentants</b> : tous les AB⃗, CD⃗… égaux entre eux.<br>Le vecteur dont les représentants sont AA⃗, BB⃗, CC⃗… est le <b>vecteur nul</b>, noté <b>0⃗</b>.</div>
+<h3>4. Produit d’un vecteur par un réel</h3>
+<div class="box def">Soit k un réel non nul et u⃗ un vecteur non nul. <b>ku⃗</b> est le vecteur qui a :<br>• la <b>même direction</b> que u⃗ ;<br>• le <b>même sens</b> si k &gt; 0, le <b>sens contraire</b> si k &lt; 0 ;<br>• pour norme <b>|k| × ‖u⃗‖</b>.</div>
+<div class="box prop"><b>Règles de calcul</b> (u⃗, v⃗ vecteurs, k, k′ réels) :<br>• k(u⃗ + v⃗) = ku⃗ + kv⃗ &nbsp; ex. : 3(u⃗ + v⃗) = 3u⃗ + 3v⃗<br>• (k + k′)u⃗ = ku⃗ + k′u⃗ &nbsp; ex. : (3 + 5)u⃗ = 3u⃗ + 5u⃗ = 8u⃗<br>• k(k′u⃗) = (kk′)u⃗ &nbsp; ex. : 3(5u⃗) = 15u⃗<br>• 0u⃗ = 0⃗ et k0⃗ = 0⃗</div>`,
+    cards: [
+      ['Les 3 caractéristiques de AB⃗', 'Direction (droite (AB)), sens (de A vers B), norme (AB)'],
+      ['Notation de la norme', '‖AB⃗‖'],
+      ['AB⃗ et BA⃗', 'Même direction et norme, sens contraires'],
+      ['AB⃗ = CD⃗ ⇔ quel parallélogramme ?', 'ABDC'],
+      ['AB⃗ = CD⃗ ⇔ quels segments ont le même milieu ?', '[AD] et [BC]'],
+      ['Vecteur nul', '0⃗ = AA⃗ = BB⃗…'],
+      ['Sens de ku⃗ si k < 0', 'Contraire de u⃗'],
+      ['Norme de ku⃗', '|k| × ‖u⃗‖'],
+      ['3(5u⃗) =', '15u⃗'],
+      ['(3 + 5)u⃗ =', '8u⃗'],
+    ],
+  },
+
 ];
 
 // ---------- QCM (tout le programme depuis septembre) ----------
 const QCM = [
+  { c: 'vecteurs', q: 'Le vecteur AB⃗ a pour sens :', o: ['de A vers B', 'de B vers A', 'aucun', 'celui de (AB) dans les deux sens'], a: 0, e: 'Le sens va de l’origine A vers l’extrémité B.' },
+  { c: 'vecteurs', q: 'AB⃗ et BA⃗ ont :', o: ['même direction et norme, sens contraires', 'tout en commun', 'des directions différentes', 'des normes différentes'], a: 0, e: 'Seul le sens change.' },
+  { c: 'vecteurs', q: 'AB⃗ = CD⃗ équivaut à :', o: ['ABDC est un parallélogramme', 'ABCD est un parallélogramme', 'AB = CD seulement', '(AB) ⊥ (CD)'], a: 0, e: 'Attention à l’ordre : A, B, D, C.' },
+  { c: 'vecteurs', q: 'AB⃗ = CD⃗ équivaut à : les segments … ont le même milieu.', o: ['[AD] et [BC]', '[AB] et [CD]', '[AC] et [BD]', '[AB] et [BC]'], a: 0, e: 'Les diagonales du parallélogramme ABDC.' },
+  { c: 'vecteurs', q: 'La norme de AB⃗ se note :', o: ['‖AB⃗‖', '|AB|²', '(AB)', '[AB]'], a: 0, e: 'Double barre : c’est la longueur AB.' },
+  { c: 'vecteurs', q: 'Si k = −2, le vecteur ku⃗ :', o: ['a le sens contraire de u⃗ et une norme 2 fois plus grande', 'a le même sens que u⃗', 'est nul', 'a une autre direction'], a: 0, e: 'k < 0 : sens contraire ; norme |k| × ‖u⃗‖.' },
+  { c: 'vecteurs', q: '3(5u⃗) = ', o: ['15u⃗', '8u⃗', '35u⃗', '3u⃗ + 5'], a: 0, e: 'k(k′u⃗) = (kk′)u⃗.' },
+  { c: 'vecteurs', q: '(3 + 5)u⃗ = ', o: ['8u⃗', '15u⃗', '3u⃗ × 5u⃗', '35u⃗'], a: 0, e: '(k + k′)u⃗ = ku⃗ + k′u⃗.' },
+  { c: 'vecteurs', q: '0 × u⃗ = ', o: ['0⃗', 'u⃗', '−u⃗', '0'], a: 0, e: 'On obtient le vecteur nul (un vecteur, pas un nombre).' },
+  { c: 'vecteurs', q: 'Le vecteur nul a pour représentants :', o: ['AA⃗, BB⃗, CC⃗…', 'AB⃗ et BA⃗', 'aucun', 'les vecteurs de norme 1'], a: 0, e: '0⃗ = AA⃗.' },
   { c: 'methode', q: 'Pour résoudre x² = 5x, on commence par :', o: ['tout passer à gauche et factoriser', 'diviser par x', 'prendre la racine', 'développer'], a: 0, e: 'x² − 5x = 0 ⇔ x(x − 5) = 0 ⇔ x = 0 ou x = 5.' },
   { c: 'methode', q: 'Pour lire les antécédents de 2 sur un graphique, on lit :', o: ['les abscisses des intersections avec y = 2', 'l’ordonnée du point d’abscisse 2', 'l’origine', 'la pente'], a: 0, e: 'Antécédents → abscisses.' },
   { c: 'methode', q: 'Pour démontrer qu’un nombre est impair, on l’écrit sous la forme :', o: ['2 × (entier) + 1', '2 × (entier)', '3 × (entier)', 'entier²'], a: 0, e: 'Impair = 2k + 1.' },
