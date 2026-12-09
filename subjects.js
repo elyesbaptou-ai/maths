@@ -251,7 +251,7 @@ ${B('warn', 'Le titre est <b>ironique et bouleversant</b> : pour les nazis, les 
 ${B('def', '<b>Auteur</b> : Yasmina Khadra, pseudonyme de <b>Mohammed Moulessehoul</b>, écrivain algérien (ancien officier de l\'armée, il a pris les prénoms de sa femme).<br><b>Genre</b> : roman, 2016.<br><b>Lieu</b> : <b>Cuba</b>, La Havane, à la fin de l\'ère Castro.<br><b>Thèmes</b> : la musique (la rumba), la vieillesse, la liberté, l\'amour, un pays qui change.')}
 <h3>Résumé (début du roman)</h3>
 <p><b>Juan Del Monte Jonava</b>, surnommé <b>« Don Fuego »</b>, est un chanteur de rumba d'une soixantaine d'années, célèbre dans les cabarets de La Havane. Avec l'essoufflement du régime castriste et les privatisations, il <b>perd son travail</b>. Errant dans la ville, il rencontre <b>Mayensi</b>, une jeune fille mystérieuse qui a fui sa campagne, et en tombe amoureux. Le roman suit ce dernier élan de vie d'un homme vieillissant dans un Cuba en pleine transformation.</p>
-${B('warn', 'Complète cette fiche avec ce que ton professeur a dit en cours (passages étudiés, fin du livre).')}
+${B('prop', '<b>Fin du roman</b> (fiche méthode du professeur) : Dom Fuego finit par <b>faire le deuil</b> de sa vie passée et de sa dernière histoire d’amour. En dissertation, c’est un exemple de héros qui <b>réussit</b> sa quête, et de personnage <b>en crise</b> qui fait réfléchir sur l’homme.')}
 <h3>Pistes d'analyse</h3>
 <ul><li>Un <b>narrateur à la 1re personne</b> (Don Fuego) : focalisation interne, nostalgie.</li>
 <li>Le titre : un pays où l'on a perdu ses repères, où la foi et l'espoir semblent absents.</li>
@@ -284,7 +284,7 @@ ${B('def', '<b>Auteur</b> : <b>Fabrice Caro</b>, dit <b>Fabcaro</b> (né en 1973
 <p><b>Le point de départ.</b> Cyril, le narrateur, est un père de famille et professeur dans un lycée. Au supermarché, un homme lui passe devant à la caisse. Agacé, Cyril lui souhaite intérieurement le pire. Quelques instants plus tard, l'homme s'effondre, foudroyé (un AVC). Cyril s'en veut, et se demande s'il n'y est pas pour quelque chose.</p>
 <p><b>Une série inquiétante.</b> D'autres incidents suivent : le chien du voisin, qui aboyait sans cesse, meurt ; un automobiliste pressé qui l'a doublé finit dans le fossé ; une collègue désagréable du lycée meurt à son tour. Tous ont un point commun : ils avaient agacé Cyril. Il finit par se croire doté d'un <b>pouvoir terrible</b> : faire mourir ceux qui l'énervent. Ce doute le plonge dans une <b>angoisse existentielle</b>.</p>
 <p><b>En toile de fond, le deuil.</b> Cyril vient de perdre sa <b>mère</b>. Avec son frère <b>Laurent</b>, il doit vider la <b>maison de son enfance</b>, mais il repousse sans cesse le moment : c'est un champion de la procrastination. Approchent aussi les <b>fêtes de Noël</b> : les cadeaux, le repas chez son frère et sa belle-sœur… et la peur de « tuer » quelqu'un d'autre, sa belle-sœur par exemple.</p>
-${B('warn', 'La fin n\'est pas racontée ici : appuie-toi sur ta lecture et sur ce qui a été vu en classe.')}
+${B('prop', '<b>Fin du roman</b> (fiche méthode du professeur) : Cyril, le professeur d’histoire dépressif, <b>sort de sa dépression</b>. En dissertation, c’est un exemple de héros qui <b>réussit</b>, et de personnage confronté à une situation douloureuse qui se bat pour s’en sortir.')}
 <h3>Les personnages</h3>
 <ul>
 <li><b>Cyril</b> : narrateur, professeur, marié, deux enfants. Un anti-héros ordinaire, râleur et lâche, au regard <b>sarcastique</b> sur le monde.</li>
@@ -432,7 +432,7 @@ ${B('def', '<b>Auteur</b> : <b>Max de Paz</b>, né en <b>2002</b>, étudiant par
 <p><b>Le quotidien de la rue.</b> Il raconte ses journées : le froid, la faim, les pièces qu'on donne ou qu'on refuse, le regard (ou l'indifférence) des passants, la police, les disputes pour les meilleurs emplacements. Il présente ses compagnons : <b>Philippe</b>, <b>Moussa</b>, <b>Tamás</b>.</p>
 <p><b>Son histoire.</b> Peu à peu, par petites touches, il révèle comment il en est arrivé là : une famille qui s'est défaite, un frère aîné tombé dans l'alcool et la drogue, la chute dans la rue.</p>
 <p><b>Élise.</b> Il rencontre <b>Élise</b>, une jeune femme de la rue, poétesse « écorchée vive ». Elle prend une place à part dans sa vie et lui redonne de l'espoir. Sa <b>colère</b>, d'abord retenue, se transforme en <b>révolte</b> contre l'injustice.</p>
-${B('warn', 'La fin n\'est pas racontée ici : appuie-toi sur ta lecture et sur le travail fait en classe.')}
+${B('prop', '<b>Fin du récit</b> (fiche méthode du professeur) : le jeune SDF <b>ne parvient pas à sortir de la rue</b> et <b>commet l’irréparable</b> à la fin. En dissertation, c’est un exemple de héros qui <b>échoue</b>, mais qui reste intéressant car il fait réfléchir sur la société.')}
 <h3>Les personnages</h3>
 <ul>
 <li><b>Le narrateur</b> : jeune sans-abri d'une vingtaine d'années, lucide, drôle et en colère.</li>
@@ -2247,6 +2247,147 @@ ${B('warn', 'Erreurs fréquentes : oublier les <b>deux-points</b>, mauvaise <b>i
 };
 
 FR_CH.push(METH.fr); SES_CH.push(METH.ses); PC_CH.push(METH.pc); SNT_CH.push(METH.snt);
+
+const FR_DISSERT = {
+    id: 'fr-dissert', short: 'Dissertation', icon: 'Di', color: '#6C5CE7',
+    title: 'Fiche méthode : la dissertation sur le roman',
+    html: `
+${B('def', '<b>Objectifs</b> : produire un raisonnement sur les œuvres lues cette année (<i>Bel-Ami</i> de Maupassant, <i>La plus précieuse des marchandises</i> de J.-C. Grumberg et les quatre romans du prix LDM : <i>Dieu n’habite pas La Havane</i>, <i>Fort Alamo</i>, <i>Le Nom sur le mur</i>, <i>La Manche</i>).<br>Organiser son développement en 2 ou 3 parties qui répondent à la problématique. Montrer sa connaissance des œuvres, sa réflexion et sa rédaction.')}
+<h3>1. Comprendre le sujet</h3>
+<ul><li>Le sujet est une <b>question</b>, parfois appuyée sur une <b>citation</b>.</li>
+<li><b>Étape 1</b> : souligner les <b>mots-clés</b> et les <b>définir</b>.</li>
+<li><b>Étape 2</b> : <b>reformuler</b> le sujet pour en tirer une <b>problématique</b>.</li>
+<li>La problématique <b>induit le plan</b>.</li></ul>
+<h3>2. Choisir son plan</h3>
+<ul><li>Le sujet invite à <b>définir</b> ou à <b>commenter</b> (« à quelles conditions… », « comment… ») → <b>plan thématique</b>, en 2 ou 3 parties organisées de façon logique et progressive.</li>
+<li>Le sujet appelle une réponse par <b>oui ou non</b>, invite à un <b>débat</b> → <b>plan dialectique</b> en 3 parties : <b>thèse, antithèse, synthèse</b>.</li></ul>
+${B('ex', '<b>Sujet 1</b> : « À quelles conditions, selon vous, un personnage de roman ou de récit parvient-il à éveiller et retenir votre intérêt ? »<br>« À quelles conditions » appelle une définition → <b>plan thématique</b>. Mots-clés : « personnage de roman, de récit », « éveiller l’intérêt » du lecteur.<br>Problématique : quels personnages retiennent notre intérêt ? Quels critères retenir ?<br><b>I.</b> Un personnage en crise ou ambigu nous invite à réfléchir sur l’homme (Duroy dans <i>Bel-Ami</i>, Dom Fuego dans <i>Dieu n’habite pas La Havane</i>).<br><b>II.</b> Un personnage confronté à une situation douloureuse, qui se bat pour s’en sortir, peut être un modèle (le jeune SDF narrateur de <i>La Manche</i> ; le professeur d’histoire dépressif de <i>Fort Alamo</i>).<br><b>III.</b> Un personnage en quête de vérité nous fait réfléchir sur l’homme et la société (Hervé Le Tellier reconstituant l’histoire du résistant André Chaix dans <i>Le Nom sur le mur</i> ; le conte de Grumberg inspiré de la Shoah, qui interroge le choix du père d’abandonner son bébé).')}
+${B('ex', '<b>Sujet 2</b> : « Attendez-vous des héros de roman ou de récit qu’ils réussissent ? »<br>La question appelle oui ou non → <b>plan dialectique</b>. Mots-clés : « héros » (personnages principaux), « réussir » (la quête finit bien, le personnage obtient ce qu’il cherchait).<br>Problématique : faut-il que le personnage réussisse pour être intéressant ? Que dire des personnages négatifs qui réussissent ?<br><b>I.</b> Les héros qui réussissent (Dom Fuego finit par faire le deuil de sa vie passée et de son dernier amour ; Cyril, dans <i>Fort Alamo</i>, sort de sa dépression).<br><b>II.</b> Les héros qui échouent (André Chaix, résistant tué en 1944 ; le jeune SDF de <i>La Manche</i>, qui ne parvient pas à sortir de la rue et commet l’irréparable à la fin).<br><b>III.</b> Réussite ou échec, le personnage reste intéressant car il fait réfléchir sur la nature humaine et la société (l’arrivisme de Duroy, qui réussit mais reste ambigu ; le bébé jeté du train par son père, qui survit).')}
+<h3>3. Le plan détaillé (au brouillon)</h3>
+<ul><li>Trouver les <b>sous-parties</b> : ce seront les paragraphes (§) à rédiger.</li>
+<li>Plan en 3 parties : au moins <b>2 §</b> par partie (6 § en tout). Plan en 2 parties : <b>3 §</b> par partie (6 § en tout).</li>
+<li>Un § bien développé fait <b>15 à 20 lignes</b> et s’appuie sur un <b>exemple précis</b> d’un roman lu dans l’année.</li></ul>
+${B('warn', 'Ces consignes (6 §, 15-20 lignes) valent pour un devoir de 4 h en Première. En Seconde, adapte la longueur au temps donné, mais garde la même structure.')}
+<h3>4. Rédiger</h3>
+<ul><li><b>Structure</b> : introduction, développement en 2 ou 3 parties, conclusion.</li>
+<li><b>Présentation</b> : sauter une ligne après l’introduction, entre les grandes parties et avant la conclusion. Un <b>alinéa</b> à chaque paragraphe. Entre deux § d’une même partie : aller à la ligne <b>sans sauter de ligne</b>.</li></ul>
+<p><b>L’introduction</b> en trois points :</p>
+<ol><li><b>Amorce</b> en lien avec le sujet.</li>
+<li><b>Reprise du sujet</b> (mots-clés définis) avec la <b>problématique</b>. Une citation se recopie en entier, avec le nom de l’auteur.</li>
+<li><b>Annonce du plan</b> : seulement les grandes parties. Pour un plan dialectique, on peut les formuler en questions.</li></ol>
+<p><b>Le paragraphe</b> a toujours la même structure :</p>
+<ol><li><b>Idée principale</b> annoncée en une courte phrase.</li>
+<li><b>Exemple précis</b> tiré d’une œuvre, <b>expliqué et argumenté</b> en fonction de la partie.</li>
+<li><b>Phrase bilan</b> qui synthétise et répond au sujet et au thème de la partie.</li></ol>
+<p><b>La conclusion</b> fait le bilan, répond à la problématique, et peut finir par une <b>ouverture</b>.</p>
+${B('prop', '<b>Connecteurs utiles</b> : d’abord, de plus, en outre (ajout) ; cependant, pourtant, néanmoins (opposition) ; ainsi, c’est pourquoi, donc (conséquence) ; par exemple, c’est le cas de (illustration) ; certes… mais (concession).')}`,
+    cards: [
+      ['Première étape face au sujet', 'Souligner les mots-clés et les définir'],
+      ['« À quelles conditions… » appelle un plan', 'Thématique'],
+      ['Question à laquelle on répond oui ou non', 'Plan dialectique : thèse, antithèse, synthèse'],
+      ['Combien de § en tout ?', '6 (2 par partie en 3 parties, 3 par partie en 2 parties)'],
+      ['Longueur d’un § développé', '15 à 20 lignes, avec un exemple précis'],
+      ['Les 3 temps de l’introduction', 'Amorce, reprise du sujet + problématique, annonce du plan'],
+      ['Structure d’un paragraphe', 'Idée, exemple expliqué, phrase bilan'],
+      ['Annonce du plan', 'Seulement les grandes parties, pas les sous-parties'],
+      ['Où saute-t-on une ligne ?', 'Après l’intro, entre les parties, avant la conclusion'],
+      ['Héros qui échoue (prix LDM)', 'André Chaix ; le jeune SDF de La Manche'],
+      ['Héros qui réussit (prix LDM)', 'Dom Fuego (fait son deuil) ; Cyril (sort de sa dépression)'],
+    ],
+    qcm: [
+      { q: 'Le sujet « À quelles conditions un personnage éveille-t-il notre intérêt ? » appelle :', o: ['un plan thématique', 'un plan dialectique', 'un plan chronologique', 'aucun plan'], a: 0, e: 'Il demande de définir des conditions, pas de débattre.' },
+      { q: '« Attendez-vous des héros qu’ils réussissent ? » appelle :', o: ['un plan dialectique', 'un plan thématique', 'un résumé', 'un commentaire'], a: 0, e: 'On peut répondre oui ou non : on débat.' },
+      { q: 'Les trois parties d’un plan dialectique :', o: ['thèse, antithèse, synthèse', 'introduction, développement, conclusion', 'idée, exemple, bilan', 'amorce, problématique, plan'], a: 0, e: 'Thèse, antithèse, synthèse.' },
+      { q: 'Dans l’annonce du plan, on donne :', o: ['les grandes parties seulement', 'toutes les sous-parties', 'les exemples', 'la conclusion'], a: 0, e: 'Les sous-parties ne s’annoncent pas.' },
+      { q: 'Un paragraphe de dissertation se termine par :', o: ['une phrase bilan qui répond au sujet', 'une citation', 'une question', 'un nouvel exemple'], a: 0, e: 'Idée, exemple expliqué, bilan.' },
+      { q: 'Entre deux paragraphes d’une même partie :', o: ['on va à la ligne sans sauter de ligne', 'on saute deux lignes', 'on écrit un titre', 'on ne va pas à la ligne'], a: 0, e: 'On saute une ligne seulement entre les grandes parties.' },
+      { q: 'Un sujet donné sous forme de citation se reprend dans l’introduction :', o: ['intégralement, avec le nom de l’auteur', 'en résumé', 'pas du tout', 'en conclusion seulement'], a: 0, e: 'On recopie la citation et on cite l’auteur.' },
+      { q: 'Exemple de héros qui échoue selon la fiche :', o: ['le jeune SDF de La Manche', 'Cyril dans Fort Alamo', 'Dom Fuego', 'Duroy'], a: 0, e: 'Il ne sort pas de la rue et commet l’irréparable.' },
+      { q: 'Duroy, dans Bel-Ami, est cité en III du sujet 2 car :', o: ['il réussit mais reste ambigu', 'il échoue', 'il meurt', 'il est résistant'], a: 0, e: 'Son arrivisme fait réfléchir sur la société.' },
+      { q: 'Un § bien développé (devoir de Première) fait :', o: ['15 à 20 lignes', '3 lignes', '1 page et demie', '50 lignes'], a: 0, e: 'Avec un exemple précis d’un roman lu.' },
+    ],
+  };
+
+const FR_ORAL = {
+    id: 'fr-oral', short: 'Oral et éloquence', icon: 'Or', color: '#0984E3',
+    title: 'Méthodes pour l’oral : prendre la parole, argumenter, convaincre',
+    html: `
+<h3>1. Préparer son oral</h3>
+<ul><li><b>Une idée par phrase</b>. Un oral se comprend à l’oreille : phrases courtes, plan simple.</li>
+<li>Écrire sur une fiche <b>des mots-clés</b>, pas un texte entier : on ne lit pas, on parle.</li>
+<li><b>Rédiger en entier</b> seulement la première et la dernière phrase : c’est là qu’on a le plus de stress.</li>
+<li><b>S’entraîner à voix haute</b>, chronomètre en main, si possible devant quelqu’un ou en s’enregistrant.</li></ul>
+<h3>2. Structurer son discours</h3>
+<ol><li><b>Accroche</b> : une question, un chiffre, une courte anecdote, une citation. Jamais « Alors euh, je vais vous parler de… ».</li>
+<li><b>Annonce</b> : « Je vais d’abord…, puis…, enfin… ». Le public sait où il va.</li>
+<li><b>Développement</b> : 2 ou 3 arguments, chacun avec un <b>exemple précis</b> (une œuvre, un fait, un chiffre).</li>
+<li><b>Transitions dites à voix haute</b> : « Voilà pour le premier point ; voyons maintenant… ».</li>
+<li><b>Conclusion</b> : on répond clairement à la question, puis une phrase forte ou une ouverture.</li></ol>
+${B('def', '<b>Les trois leviers de la persuasion</b> (Aristote) :<br><b>Ethos</b> : l’image de l’orateur (crédible, calme, honnête).<br><b>Logos</b> : la logique des arguments et des preuves.<br><b>Pathos</b> : les émotions qu’on suscite chez le public.')}
+<h3>3. La voix et le corps</h3>
+<ul><li><b>Débit</b> : plus lent qu’à l’écrit dans sa tête. Le stress fait accélérer : ralentir volontairement.</li>
+<li><b>Volume et articulation</b> : parler pour le fond de la salle, finir ses mots.</li>
+<li><b>Les silences</b> : une pause avant une idée importante la met en valeur. Un silence vaut mieux qu’un « euh ».</li>
+<li><b>Le regard</b> : balayer toute la salle, regarder le jury, pas sa feuille ni le plafond.</li>
+<li><b>La posture</b> : debout, appuis stables, mains visibles (pas dans les poches, pas de stylo qu’on tripote).</li>
+<li><b>L’intonation</b> : varier la hauteur de voix ; une voix monotone endort.</li></ul>
+<h3>4. Les procédés de l’éloquence</h3>
+<ul><li><b>Question rhétorique</b> : « Peut-on vraiment rester indifférent ? » Elle implique le public.</li>
+<li><b>Anaphore</b> : répéter un mot en début de phrase pour marteler une idée (« Nous voulons…, nous voulons…, nous voulons… »).</li>
+<li><b>Rythme ternaire</b> : trois éléments, plus facile à retenir et plus percutant.</li>
+<li><b>Exemple concret</b> ou anecdote : on se souvient d’une histoire plus que d’une idée abstraite.</li>
+<li><b>Antithèse</b> : opposer deux idées pour frapper (« Ce n’est pas un échec, c’est une leçon »).</li>
+<li><b>Adresse au public</b> : « vous », « nous », pour créer un lien.</li></ul>
+<h3>5. Argumenter et débattre à l’oral</h3>
+<ul><li>Formuler une <b>thèse claire</b> dès le début : « Je pense que…, pour deux raisons. »</li>
+<li><b>Concession puis réfutation</b> : « Certes…, mais… ». Reconnaître un point adverse rend crédible.</li>
+<li><b>Écouter</b> l’autre jusqu’au bout et <b>reformuler</b> : « Si je comprends bien, tu dis que… ».</li>
+<li>Critiquer l’<b>idée</b>, jamais la personne.</li></ul>
+<h3>6. Répondre aux questions du jury</h3>
+<ul><li>Prendre <b>deux secondes</b> pour réfléchir : c’est normal et bien vu.</li>
+<li>Si on n’a pas compris : « Pouvez-vous reformuler la question ? »</li>
+<li>Si on ne sait pas : le dire honnêtement, puis proposer une piste : « Je ne suis pas sûr, mais je pense que… ».</li>
+<li>Réponse courte et précise, appuyée sur un exemple.</li></ul>
+<h3>7. Gérer le stress</h3>
+<ul><li><b>Respiration</b> avant de commencer : inspirer 4 secondes, expirer 6 secondes, plusieurs fois.</li>
+<li>Connaître <b>par cœur la première phrase</b> : une fois lancé, le stress baisse.</li>
+<li>Le stress est normal et invisible en grande partie pour le public.</li>
+<li>En cas de trou : regarder sa fiche, reprendre la dernière idée, continuer. Personne ne connaît ton texte.</li></ul>
+<h3>8. Lecture à voix haute d’un texte</h3>
+<ul><li>Respecter la <b>ponctuation</b> : petite pause à la virgule, vraie pause au point.</li>
+<li>Faire les <b>liaisons</b> obligatoires et, en poésie, compter les syllabes (e muet prononcé devant consonne).</li>
+<li>Mettre le <b>ton</b> selon le registre : ironique, pathétique, comique.</li>
+<li>Lever les yeux de temps en temps vers le public.</li></ul>
+${B('warn', '<b>À éviter</b> : lire sa feuille, parler trop vite, les tics (« euh », « du coup », « genre », « voilà »), tourner le dos au public, s’excuser au début (« désolé, je suis pas très préparé »).')}`,
+    cards: [
+      ['Ethos', 'L’image et la crédibilité de l’orateur'],
+      ['Logos', 'La logique : arguments et preuves'],
+      ['Pathos', 'Les émotions suscitées chez le public'],
+      ['Que mettre sur sa fiche d’oral ?', 'Des mots-clés, pas un texte entier'],
+      ['Phrases à rédiger en entier', 'La première et la dernière'],
+      ['Remplacer un « euh » par', 'Un silence'],
+      ['Anaphore', 'Répétition d’un mot en début de phrase pour marteler'],
+      ['Question rhétorique', 'Question qui n’attend pas de réponse, implique le public'],
+      ['Concession', '« Certes…, mais… » : on reconnaît un point adverse'],
+      ['Où regarder ?', 'Toute la salle, le jury, pas la feuille'],
+      ['Question non comprise', '« Pouvez-vous reformuler la question ? »'],
+      ['Contre le stress', 'Respirer lentement, connaître sa 1re phrase par cœur'],
+    ],
+    qcm: [
+      { q: 'Le pathos, c’est :', o: ['faire appel aux émotions du public', 'la crédibilité de l’orateur', 'la logique des arguments', 'la conclusion'], a: 0, e: 'Ethos = orateur, logos = raison, pathos = émotions.' },
+      { q: 'L’ethos désigne :', o: ['l’image et la crédibilité de l’orateur', 'les émotions', 'les preuves chiffrées', 'le plan'], a: 0, e: 'Être crédible, calme, honnête.' },
+      { q: 'Sur sa fiche d’oral, il vaut mieux écrire :', o: ['des mots-clés', 'tout le texte', 'rien du tout', 'uniquement la bibliographie'], a: 0, e: 'On parle, on ne lit pas.' },
+      { q: 'Pour remplacer un « euh » :', o: ['marquer un silence', 'dire « du coup »', 'parler plus vite', 'regarder sa feuille'], a: 0, e: 'Un silence paraît maîtrisé.' },
+      { q: '« Nous voulons la paix, nous voulons la justice, nous voulons l’avenir » utilise :', o: ['une anaphore et un rythme ternaire', 'une litote', 'une métaphore filée', 'un oxymore'], a: 0, e: 'Répétition en début de groupe, trois éléments.' },
+      { q: 'Face à une question du jury qu’on ne comprend pas :', o: ['demander de reformuler', 'répondre au hasard', 'se taire', 'changer de sujet'], a: 0, e: 'C’est légitime et bien perçu.' },
+      { q: '« Certes, les réseaux sociaux isolent, mais ils créent aussi des liens » est :', o: ['une concession suivie d’une réfutation', 'une question rhétorique', 'une anaphore', 'une accroche'], a: 0, e: 'Certes… mais : on reconnaît puis on nuance.' },
+      { q: 'Une bonne accroche d’oral :', o: ['une question, un chiffre ou une anecdote', '« Alors euh je vais parler de… »', 'des excuses', 'la conclusion'], a: 0, e: 'Elle capte l’attention dès la première phrase.' },
+      { q: 'Quand on stresse, le débit a tendance à :', o: ['accélérer, il faut ralentir', 'ralentir', 'rester identique', 'disparaître'], a: 0, e: 'Ralentir volontairement.' },
+      { q: 'Dans un débat, on critique :', o: ['l’idée, pas la personne', 'la personne', 'le jury', 'rien'], a: 0, e: 'Argumenter, ce n’est pas attaquer.' },
+    ],
+  };
+
+FR_CH.push(FR_DISSERT, FR_ORAL);
 
 const SUBJECTS = [
   { id: 'maths', name: 'Maths', icon: 'sigma', color: '#4F46E5', special: true },
