@@ -201,6 +201,12 @@ async function sendFeedback(name, msg) {
   const r = await fetch(WEBHOOK, { method: 'POST', body: fd });
   if (!r.ok) throw new Error('HTTP ' + r.status);
 }
+const SUBJ_TITLE = { fr: 'le français', hg: "l'histoire-géo", pc: 'la physique-chimie', ses: 'les SES', snt: 'la SNT', svt: 'les SVT', emc: "l'EMC", en: "l'anglais", es: "l'espagnol" };
+function weakChapters(chs) {
+  const sc = c => { const st = chapStat(c.id); return st.a ? st.c / st.a : -1; };
+  const todo = chs.filter(c => !chapStat(c.id).a);
+  return (todo.length ? shuffle(todo) : [...chs].sort((a, b) => sc(a) - sc(b))).slice(0, 2);
+}
 function SubjectPage(id) {
   const s = SUBJECTS.find(x => x.id === id);
   if (!subjOn(s)) {
@@ -210,21 +216,44 @@ function SubjectPage(id) {
     el.querySelector('.back').onclick = goSubjects;
     return el;
   }
-  const el = h(`<div class="page sub"><div class="topbar"><button class="back">‹ Matières</button><span>${s.name}</span><span></span></div>
-    <header class="chhead"><span class="ic xl" style="--c:${s.color}">${icon(s.icon)}</span><h1>${s.name}</h1></header>
-    <div class="list big">${s.chapters.map(c => { const st = chapStat(c.id); return `<button class="item" data-c="${c.id}"><span class="ic" style="--c:${c.color}">${c.icon}</span><span class="grow"><b>${c.short}</b><small class="muted">${c.title}</small><div class="bar"><i style="width:${pct(st.c, st.a)}%;background:${c.color}"></i></div></span><span class="chev">›</span></button>`; }).join('')}</div>
-    <section><h2>S'entraîner sur toute la matière</h2>
-      <button class="mode wide" id="seval"><span class="mi">${icon('clipboard')}</span><span><b>Éval blanche · tous les chapitres</b><small>20 questions : QCM, restitution et exercices rédigés · notée sur 20</small></span></button>
-      <div class="grid2" style="margin-top:12px">
-        <button class="mode" id="prac"><span class="mi">${icon('redo')}</span><b>Exercices</b><small>10 exercices à rédiger, avec corrigé</small></button>
-        <button class="mode" id="all"><span class="mi">${icon('check')}</span><b>QCM</b><small>15 questions sur toute la matière</small></button>
+  const chs = s.chapters, st = streak();
+  const tot = chs.reduce((t, c) => { const x = chapStat(c.id); t.a += x.a; t.c += x.c; return t; }, { a: 0, c: 0 });
+  const best = (S.sbest || {})[s.id];
+  const nEx = chs.reduce((n, c) => n + exosOf(c).length, 0);
+  const tile = (k, ic, name, desc) => `<button class="mode" data-k="${k}"><span class="mi">${icon(ic)}</span><b>${name}</b><small>${desc}</small></button>`;
+  const el = h(`<div class="page">
+    <header class="hero">
+      <button class="backlink" id="toSubj">‹ Matières</button>
+      <div class="row between"><div><div class="hello">${s.name} · ${chs.length} chapitres</div><h1>Révise ${SUBJ_TITLE[s.id] || s.name}</h1></div>
+      <div class="flame" title="Jours de révision d'affilée">${icon('flame')}${st} j</div></div>
+      <div class="evalcard">
+        <div class="eyebrow">Éval blanche</div>
+        <p>20 questions sur tous les chapitres : QCM, questions de cours et exercices rédigés, notée sur 20.</p>
+        <button class="btn white" data-k="seval">Lancer l'éval blanche · 20 questions</button>
+      </div>
+    </header>
+    <section>
+      <div class="stats3">
+        <div><b>${chs.filter(c => chapStat(c.id).a).length}/${chs.length}</b><span>chapitres travaillés</span></div>
+        <div><b>${pct(tot.c, tot.a)} %</b><span>réussite sur ${tot.a} rép.</span></div>
+        <div><b>${best == null ? '—' : num(best) + '/20'}</b><span>meilleure éval</span></div>
       </div>
     </section>
+    <section><h2>S'entraîner</h2>
+      <div class="grid2">
+        ${tile('prac', 'redo', 'Exercices', `10 exercices à rédiger, avec corrigé (${nEx} au total)`)}
+        ${tile('subj', 'check', 'QCM', '15 questions sur toute la matière')}
+        ${tile('rest', 'book', 'Questions de cours', '10 notions à retrouver de mémoire')}
+        ${tile('weak', 'target', 'Points faibles', 'QCM sur tes chapitres les moins réussis')}
+      </div>
+    </section>
+    <section><h2>Progression par chapitre</h2>
+      <div class="list">${chs.map(c => { const x = chapStat(c.id); return `<button class="item" data-c="${c.id}"><span class="ic" style="--c:${c.color}">${c.icon}</span><span class="grow"><b>${c.short}</b><div class="bar"><i style="width:${pct(x.c, x.a)}%;background:${c.color}"></i></div></span><span class="muted">${x.a ? pct(x.c, x.a) + '%' : 'à faire'}</span></button>`; }).join('')}</div>
+    </section>
+    <section><button class="btn ghost full" data-k="expr">${icon('timer')}Révision express · 10 questions</button></section>
   </div>`);
-  el.querySelector('.back').onclick = goSubjects;
-  el.querySelector('#all').onclick = () => startQuiz('subj:' + s.id);
-  el.querySelector('#prac').onclick = () => startQuiz('prac:' + s.id);
-  el.querySelector('#seval').onclick = () => startQuiz('seval:' + s.id);
+  el.querySelector('#toSubj').onclick = goSubjects;
+  el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => startQuiz(b.dataset.k + ':' + s.id));
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { chapTab = 'fiche'; push(() => Chapter(b.dataset.c)); });
   return el;
 }
@@ -398,11 +427,17 @@ function startQuiz(mode, chap, replace) {
   const sub = sid ? SUBJECTS.find(s => s.id === sid) : null;
   const ch = chap ? findChap(chap) : null;
   if (mode === 'mistakes') qs = shuffle(S.mistakes).slice(0, 10).map(m => JSON.parse(m));
-  else if (sub) qs = kind === 'prac' ? practiceSession(sub.chapters, 10) : kind === 'seval' ? evalSession(sub.chapters) : subjSession(sub.chapters, 15);
+  else if (sub) {
+    const C = sub.chapters, rest = n => shuffle(C.flatMap(c => c.cards.map(x => cardQ(c, x)))).slice(0, n);
+    qs = kind === 'prac' ? practiceSession(C, 10) : kind === 'seval' ? evalSession(C) : kind === 'rest' ? rest(10)
+      : kind === 'weak' ? subjSession(weakChapters(C), 10)
+      : kind === 'expr' ? shuffle(subjSession(C, 5).concat(rest(3), shuffle(C.flatMap(c => exosOf(c).map(e => exoQ(c, e)))).slice(0, 2)))
+      : subjSession(C, 15);
+  }
   else if (ch && ch.subj) qs = mode === 'prac' ? practiceSession([ch], 8) : subjSession([ch], 10);
   else qs = buildSession(mode, chap);
   if (!qs.length) { alert("Bravo, tu n'as plus aucune erreur à revoir."); if (replace) popTo(stack.length - 1); return; }
-  const title = ch ? ch.short + (mode === 'prac' ? ' · exercices' : '') : mode === 'mistakes' ? 'Mes erreurs' : sub ? (kind === 'seval' ? 'Éval blanche · ' : kind === 'prac' ? 'Exercices · ' : 'QCM · ') + sub.name : MODES[mode].name;
+  const title = ch ? ch.short + (mode === 'prac' ? ' · exercices' : '') : mode === 'mistakes' ? 'Mes erreurs' : sub ? ({ seval: 'Éval blanche · ', prac: 'Exercices · ', rest: 'Questions de cours · ', weak: 'Points faibles · ', expr: 'Express · ' }[kind] || 'QCM · ') + sub.name : MODES[mode].name;
   const run = { mode, chap, qs, i: 0, score: 0, results: [], title };
   quizDirty = false;
   if (replace) { stack[stack.length - 1] = () => Quiz(run); render(); window.scrollTo(0, 0); } else push(() => Quiz(run));
@@ -524,6 +559,7 @@ function Quiz(run) {
 function Result(run) {
   const n = run.qs.length, sc = run.score, note = Math.round(20 * sc / n * 2) / 2;
   const graded = ['eval', 'eval2', 'evalhard', 'evalall'].includes(run.mode) || (run.mode || '').startsWith('seval:');
+  if ((run.mode || '').startsWith('seval:')) { const k = run.mode.slice(6); S.sbest = S.sbest || {}; S.sbest[k] = Math.max(S.sbest[k] ?? 0, note); save(); }
   if (['eval', 'eval2', 'evalhard', 'evalall'].includes(run.mode)) { S.bestEval = Math.max(S.bestEval ?? 0, note); S.evals.push({ d: todayStr(), note }); save(); }
   const msg = note >= 16 ? 'Excellent, tu es prêt(e).' : note >= 12 ? 'Bien joué. Revois tes erreurs.' : note >= 8 ? "C'est en progrès, refais une série." : 'Relis les fiches puis réessaie.';
   const wrong = run.results.filter(r => !r.ok);
