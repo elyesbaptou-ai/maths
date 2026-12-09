@@ -1,14 +1,5 @@
 [
   {
-    "id": "mx51hfny",
-    "type": "Oral",
-    "subj": "svt",
-    "chap": null,
-    "date": "2026-12-03",
-    "title": "",
-    "note": "Exposés"
-  },
-  {
     "id": "mx51p7og",
     "type": "DST",
     "subj": [
@@ -19,34 +10,6 @@
     "date": "2026-12-15",
     "title": "",
     "note": "jsp quel chapitres faut réviser je vais voir et je vous dis"
-  },
-  {
-    "id": "mx51rim9",
-    "type": "Évaluation",
-    "subj": [
-      "fr"
-    ],
-    "chap": [
-      "fr-khadra",
-      "fr-alamo",
-      "fr-roman"
-    ],
-    "date": "2026-12-07",
-    "title": "",
-    "note": "sur les livres, j’ajoute toute les fiches demain soir"
-  },
-  {
-    "id": "mx51rutt",
-    "type": "Évaluation",
-    "subj": [
-      "ses"
-    ],
-    "chap": [
-      "ses-marche"
-    ],
-    "date": "2026-12-08",
-    "title": "",
-    "note": ""
   },
   {
     "id": "mx51s9vf",
