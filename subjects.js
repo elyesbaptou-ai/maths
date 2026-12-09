@@ -2352,7 +2352,65 @@ ${B('prop', '<b>Lien avec les chapitres</b> : le <b>marché</b> utilise la déma
     { q: 'Un modèle est :', o: ['une représentation simplifiée de la réalité', 'une copie exacte de la réalité', 'une loi votée', 'une enquête de terrain'], a: 0, e: 'Il repose sur des hypothèses simplificatrices.' },
   ],
 };
-SES_CH.push(SES_SCI);
+const SES_CALC = {
+  id: 'ses-calculs', short: 'Formules de calcul', icon: '%', color: '#E17055',
+  title: 'SES : les calculs et leurs phrases modèles',
+  html: `
+<p>Pour chaque question chiffrée : repère le <b>mot-clé</b>, fais le <b>bon calcul</b>, puis rédige avec la <b>phrase modèle</b>. Exemple suivi : les femmes licenciées à la Fédération française de savate (FFSavate).</p>
+<h3>1. Une part (une seule année)</h3>
+${B('def', '« Quelle <b>part</b> / quel % / quel poids représente X <b>dans</b> Y en 2013 ? »<br><b>% de répartition</b> = (Élément / Ensemble) × 100')}
+<p><i>Phrase modèle</i> : En 2013, en France, les femmes représentent 30,2 % des licenciés de la FFSavate. <b>Ne pas écrire le mot « part »</b> dans la phrase.</p>
+<h3>2. L’évolution d’une part (deux %)</h3>
+${B('def', '« Calculez l’<b>évolution de la part</b> / du pourcentage entre 2013 et 2024 »<br><b>Points de %</b> = % arrivée − % départ')}
+<p><i>Phrase modèle</i> : Entre 2013 et 2024, en France, la part des femmes parmi les licenciés a augmenté de <b>8,7 points de pourcentage</b>, passant de 30,2 % à 38,9 %.</p>
+${B('warn', 'Quand on compare deux pourcentages, on parle en <b>points</b>, jamais en %.')}
+<h3>3. L’évolution d’un nombre : taux de variation</h3>
+${B('def', '« À l’aide d’un <b>taux de variation</b> » / « de combien (en %) a augmenté le <b>nombre</b> »<br><b>Taux de variation</b> = ((VA − VD) / VD) × 100<br>VA = valeur d’arrivée, VD = valeur de départ.')}
+<p><i>Phrase modèle</i> : Entre 2013 et 2024, en France, le nombre de femmes licenciées a augmenté de <b>52 %</b>.</p>
+<h3>4. Multiplié par : coefficient multiplicateur</h3>
+${B('def', '« <b>Par combien</b> a été multiplié… » / « à l’aide d’un <b>coefficient multiplicateur</b> »<br><b>CM</b> = VA / VD')}
+<p><i>Phrase modèle</i> : Entre 2013 et 2024, en France, le nombre de femmes licenciées a été <b>multiplié par 1,52</b>.</p>
+<h3>5. Indice base 100</h3>
+${B('def', '« Calculez l’<b>indice</b> (base 100 en 2013) » / « s’il y avait eu 100… »<br><b>Indice</b> = (VA / VD) × 100')}
+<p><i>Phrase modèle</i> : S’il y avait eu 100 femmes licenciées en 2013 en France, il y en aurait eu <b>152</b> en 2024.</p>
+<h3>6. La signification d’un chiffre</h3>
+${B('def', '« Donnez la <b>signification</b> de 14 719 » : une phrase avec <b>5 éléments</b> : <b>source + date + lieu + qui/quoi + chiffre avec unité</b>.')}
+<p><i>Phrase modèle</i> : Selon le ministère des Sports, en 2013, en France, 14 719 femmes étaient licenciées à la Fédération française de savate.</p>
+<h3>Récapitulatif</h3>
+<table class="tbl"><tr><th>Mot-clé</th><th>Calcul</th><th>Résultat de l’exemple</th></tr>
+<tr><td>Part (1 année)</td><td>Élément / Ensemble × 100</td><td>30,2 %</td></tr>
+<tr><td>Évolution d’une part</td><td>% arrivée − % départ</td><td>+8,7 points</td></tr>
+<tr><td>Évolution d’un nombre</td><td>(VA − VD) / VD × 100</td><td>+52 %</td></tr>
+<tr><td>Multiplié par</td><td>VA / VD</td><td>× 1,52</td></tr>
+<tr><td>Indice base 100</td><td>VA / VD × 100</td><td>152</td></tr>
+<tr><td>Signification</td><td>source + date + lieu + qui/quoi + chiffre</td><td>14 719 femmes</td></tr></table>
+${B('prop', '<b>Astuce</b> : les trois calculs d’évolution d’un nombre se déduisent l’un de l’autre. CM = 1,52 ⇔ indice = 152 ⇔ taux de variation = +52 %. Taux de variation = indice − 100 = (CM − 1) × 100.')}`,
+  cards: [
+    ['Calcul d’une part (% de répartition)', '(Élément / Ensemble) × 100'],
+    ['Évolution d’une part entre deux années', 'En points de % : % arrivée − % départ'],
+    ['Taux de variation', '((VA − VD) / VD) × 100'],
+    ['Coefficient multiplicateur', 'CM = VA / VD'],
+    ['Indice base 100', 'I = (VA / VD) × 100'],
+    ['Les 5 éléments d’une phrase de signification', 'Source + date + lieu + qui/quoi + chiffre avec unité'],
+    ['Mot à ne pas écrire dans la phrase d’une part', 'Le mot « part »'],
+    ['Passer d’un CM à un taux de variation', 'Taux = (CM − 1) × 100'],
+    ['Passer d’un indice à un taux de variation', 'Taux = indice − 100'],
+    ['« De combien (en %) a augmenté le nombre » : quel calcul ?', 'Un taux de variation'],
+  ],
+  qcm: [
+    { q: '« Quelle part représentent les femmes dans les licenciés en 2013 ? » Quel calcul ?', o: ['(Élément / Ensemble) × 100', '(VA − VD) / VD × 100', 'VA / VD', '% arrivée − % départ'], a: 0, e: 'Une seule année : % de répartition.' },
+    { q: 'Une part passe de 30,2 % à 38,9 %. L’évolution est de :', o: ['+8,7 points de pourcentage', '+8,7 %', '+28,8 %', '× 1,29'], a: 0, e: 'Entre deux %, on parle en points.' },
+    { q: 'Le taux de variation se calcule :', o: ['((VA − VD) / VD) × 100', '(VA / VD) × 100', 'VA − VD', '((VA − VD) / VA) × 100'], a: 0, e: 'On divise toujours par la valeur de départ.' },
+    { q: 'Un nombre passe de 200 à 300. Le coefficient multiplicateur est :', o: ['1,5', '50', '150', '0,67'], a: 0, e: 'CM = 300 / 200 = 1,5.' },
+    { q: 'Un nombre passe de 200 à 300. L’indice base 100 de l’arrivée vaut :', o: ['150', '50', '1,5', '300'], a: 0, e: 'I = 300 / 200 × 100 = 150.' },
+    { q: 'Un indice de 152 correspond à un taux de variation de :', o: ['+52 %', '+152 %', '+1,52 %', '−48 %'], a: 0, e: 'Taux = indice − 100.' },
+    { q: 'Un coefficient multiplicateur de 0,8 signifie :', o: ['une baisse de 20 %', 'une hausse de 80 %', 'une baisse de 80 %', 'une hausse de 8 %'], a: 0, e: '(0,8 − 1) × 100 = −20 %.' },
+    { q: 'Une phrase de signification contient :', o: ['source, date, lieu, qui/quoi, chiffre avec unité', 'seulement le chiffre', 'le calcul détaillé', 'une opinion personnelle'], a: 0, e: '5 éléments obligatoires.' },
+    { q: '« S’il y avait eu 100… en 2013, il y en aurait eu… » : c’est la phrase modèle de :', o: ['l’indice base 100', 'la part', 'les points de %', 'la signification'], a: 0, e: 'Indice = VA / VD × 100.' },
+    { q: '« Par combien a été multiplié le nombre de licenciés ? » Quel calcul ?', o: ['VA / VD', 'VA − VD', '(VA − VD) / VD × 100', 'Élément / Ensemble × 100'], a: 0, e: 'C’est le coefficient multiplicateur.' },
+  ],
+};
+SES_CH.push(SES_SCI, SES_CALC);
 FR_CH.push(METH.fr); SES_CH.push(METH.ses); PC_CH.push(METH.pc); SNT_CH.push(METH.snt);
 
 const FR_DISSERT = {

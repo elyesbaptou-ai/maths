@@ -141,6 +141,15 @@ const EXOS = {
     { q: "Quel type de raisonnement utilise la sociologie ?", k: ["inductif", "induction", "raisonnement inductif"], r: "Le raisonnement <b>inductif</b> : partir de faits observés pour en tirer des généralités." },
     { q: "Explique en 4 lignes la différence de méthode entre l’économie et la sociologie.", r: "L’économie construit des modèles, représentations simplifiées de la réalité fondées sur des hypothèses (rareté, rationalité), et raisonne de façon hypothético-déductive. La sociologie part du terrain : observation, enquêtes qualitatives (entretiens) et quantitatives (questionnaires), et raisonne de façon inductive." },
   ],
+  'ses-calculs': [
+    { q: "Dans une classe de 180 élèves, 45 font du sport en club. Quel pourcentage cela représente-t-il ?", k: ["25", "25 %", "25%", "+25", "+25 %", "+25%"], r: "45 / 180 × 100 = <b>25 %</b>. Phrase : dans cette classe, 25 % des élèves font du sport en club." },
+    { q: "Un nombre passe de 200 à 260. Calcule le taux de variation.", k: ["30", "30 %", "30%", "+30", "+30 %", "+30%"], r: "(260 − 200) / 200 × 100 = <b>+30 %</b>." },
+    { q: "Un nombre passe de 200 à 260. Calcule le coefficient multiplicateur.", k: ["1,3", "1.3", "1,30", "x1,3", "×1,3"], r: "CM = 260 / 200 = <b>1,3</b>." },
+    { q: "Un nombre passe de 200 à 260. Calcule l’indice base 100 de l’arrivée.", k: ["130"], r: "I = 260 / 200 × 100 = <b>130</b>." },
+    { q: "Une part passe de 12 % à 18 %. De combien a-t-elle évolué ?", k: ["6 points", "+6 points", "6 points de pourcentage", "+6 points de pourcentage", "6 pts", "+6 pts"], r: "18 − 12 = <b>+6 points de pourcentage</b> (et non +6 %)." },
+    { q: "Un coefficient multiplicateur vaut 0,75. Quel est le taux de variation ?", k: ["-25", "-25 %", "-25%"], r: "(0,75 − 1) × 100 = <b>−25 %</b> : une baisse de 25 %." },
+    { q: "Rédige la phrase de signification : « 2,1 millions », source INSEE, 2022, France, nombre de chômeurs.", r: "Selon l’INSEE, en 2022, en France, on comptait 2,1 millions de chômeurs. (Source + date + lieu + qui/quoi + chiffre avec unité.)" },
+  ],
   'ses-methode': [
     { q: "Un prix passe de 80 € à 100 €. Calcule le taux de variation.", k: ["25", "25 %", "+25", "+25 %", "25%"], r: "(100 − 80) / 80 × 100 = <b>+25 %</b>." },
     { q: "Une part passe de 20 % à 25 %. Exprime l’évolution correctement.", r: "Hausse de <b>5 points de pourcentage</b> (et non de 5 %)." },
