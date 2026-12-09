@@ -84,6 +84,13 @@ const EXOS = {
     { q: "Pourquoi un même séisme fait-il plus de victimes dans un pays pauvre ? Rédige 4 lignes.", r: "Les pays pauvres (IDH faible) sont plus vulnérables : constructions non parasismiques, moins de prévision et de prévention, secours moins efficaces, faible résilience. Les pays riches ont des normes, de l’information et des moyens pour se relever." },
     { q: "Différence entre prévision et prévention ?", r: "Prévision : détecter et annoncer l’aléa. Prévention : informer la population et réduire l’exposition." },
   ],
+  'hg-energie': [
+    { q: "Donne la problématique du chapitre sur les ressources énergétiques.", r: "Comment répondre aux besoins énergétiques croissants des sociétés humaines sans pour autant nuire à l’environnement ?" },
+    { q: "Que signifie OPEP ?", k: ["organisation des pays exportateurs de petrole", "organisation des pays exportateurs de pétrole"], r: "Organisation des pays exportateurs de pétrole." },
+    { q: "Par combien la demande énergétique a-t-elle été multipliée entre 1970 et 2017 ?", k: ["3", "x3", "×3", "trois", "par 3"], r: "Par 3 environ (de 5 à 13 milliards de tonnes équivalent pétrole)." },
+    { q: "Rédige un paragraphe : montre que l’accès à l’énergie est un reflet du développement.", r: "L’accès à l’énergie dépend du niveau de développement. Dans les pays du Nord (Amérique, Europe, Russie, Océanie), à IDH élevé, plus de 80 % de la population a accès à l’électricité. À l’inverse, en Afrique subsaharienne et en Asie du Sud, où l’IDH est moyen ou faible, une grande partie de la population n’y a pas accès. Plus un pays est développé, plus il a les moyens financiers et les infrastructures pour fournir de l’énergie à sa population." },
+    { q: "Présente les trois types de tensions liées à l’énergie, avec un exemple pour chacune.", r: "Économiques : prix instables (pétrole ×5 depuis 1971), rôle de l’OPEP, inflation (carburants à plus de 2 €/L en France en 2022).<br>Géopolitiques : rivalités dans l’Arctique, au Moyen-Orient, en mer de Chine ; concurrence pour les licences d’exploitation.<br>Environnementales : émissions de CO₂ et réchauffement ; désaccords entre États sur l’objectif de +1,5 °C (COP26, Glasgow 2021)." },
+  ],
   'hg-methodes': [
     { q: "Que signifie TOLE pour un croquis ?", r: "Titre, Orientation, Légende, Échelle." },
     { q: "Présente ce document en une phrase : un extrait de discours de Périclès rapporté par Thucydide, Ve siècle av. J.-C.", r: "Ce document est un extrait de discours de Périclès, stratège athénien, rapporté par l’historien Thucydide au Ve siècle av. J.-C. ; il fait l’éloge de la démocratie athénienne." },
@@ -128,6 +135,11 @@ const EXOS = {
     { q: "Explique ce qui se passe si la demande est supérieure à l’offre.", r: "Il y a pénurie : les acheteurs acceptent de payer plus, le prix augmente, la demande baisse et l’offre augmente jusqu’au prix d’équilibre." },
     { q: "Rédige un paragraphe AEI : quel est l’effet d’une taxe sur les producteurs ?", r: "A : une taxe fait monter le prix et baisser la quantité échangée.<br>E : elle augmente les coûts de production, donc l’offre diminue (la courbe se déplace vers la gauche) ; le nouvel équilibre a un prix plus haut et une quantité plus faible.<br>I : par exemple la taxe sur les boissons sucrées rend ces produits plus chers et réduit leur consommation." },
     { q: "Différence entre monopole et duopole, avec un exemple.", r: "Monopole : un seul vendeur (SNCF historiquement). Duopole : deux vendeurs (Airbus et Boeing)." },
+  ],
+  'ses-sciences': [
+    { q: "Compare l’homo œconomicus et l’homo sociologicus.", r: "L’homo œconomicus (sciences économiques) est un individu rationnel, calculateur et intéressé qui compare coûts et avantages. L’homo sociologicus (sociologie) est un individu soumis à des contraintes sociales : ses comportements s’expliquent par son contexte social." },
+    { q: "Quel type de raisonnement utilise la sociologie ?", k: ["inductif", "induction", "raisonnement inductif"], r: "Le raisonnement <b>inductif</b> : partir de faits observés pour en tirer des généralités." },
+    { q: "Explique en 4 lignes la différence de méthode entre l’économie et la sociologie.", r: "L’économie construit des modèles, représentations simplifiées de la réalité fondées sur des hypothèses (rareté, rationalité), et raisonne de façon hypothético-déductive. La sociologie part du terrain : observation, enquêtes qualitatives (entretiens) et quantitatives (questionnaires), et raisonne de façon inductive." },
   ],
   'ses-methode': [
     { q: "Un prix passe de 80 € à 100 €. Calcule le taux de variation.", k: ["25", "25 %", "+25", "+25 %", "25%"], r: "(100 − 80) / 80 × 100 = <b>+25 %</b>." },
