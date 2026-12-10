@@ -2645,7 +2645,7 @@ const SES_EVAL = {
   id: 'ses-eval', short: 'Éval du 11 décembre', icon: 'Év', color: '#0984E3',
   title: 'Éval de SES : formules, courbes, raisonnement et cours',
   html: `
-${B('warn', 'Le professeur a annoncé : <b>des formules</b>, <b>des courbes à faire</b>, <b>du raisonnement</b> et <b>du cours</b>. Prends une règle et un crayon pour les graphiques, et une calculatrice.')}
+${B('warn', 'Éval d’<b>économie uniquement</b> (pas de socialisation). Le professeur a annoncé : <b>des formules</b>, <b>des courbes à faire</b>, <b>du raisonnement</b> et <b>du cours</b>. Prends une règle et un crayon pour les graphiques, et une calculatrice.')}
 <h3>1. Les formules</h3>
 <table class="tbl"><tr><th>Question</th><th>Calcul</th><th>Phrase</th></tr>
 <tr><td>Part, %, poids (1 année)</td><td><b>Élément / Ensemble × 100</b></td><td>« En 2013, en France, X représente 30,2 % de Y. »</td></tr>
@@ -2684,12 +2684,12 @@ ${B('prop', 'Lecture : sans taxe, P* = 3 € et Q* = 60. Avec la taxe, le prix m
 <ul><li><b>Pénurie</b> (D &gt; O) → les acheteurs sont prêts à payer plus → le <b>prix monte</b> → la demande baisse et l’offre augmente → retour à l’<b>équilibre</b>.</li>
 <li><b>Surplus</b> (O &gt; D) → les vendeurs baissent leurs prix → la demande augmente et l’offre baisse → équilibre. C’est l’<b>autorégulation</b> du marché (Walras).</li>
 <li><b>Taxe</b> → produire coûte plus cher → l’offre diminue → le prix d’équilibre monte → la quantité échangée baisse.</li>
-<li><b>Socialisation</b> : milieu social → normes et valeurs transmises (famille, école) → goûts et pratiques différents (alimentation, loisirs).</li></ul>
+<li><b>Subvention</b> → produire coûte moins cher → l’offre augmente → le prix d’équilibre baisse → la quantité échangée augmente.</li></ul>
 ${B('def', 'Méthode <b>AEI</b> pour rédiger : <b>Affirmer</b> l’idée avec le vocabulaire du cours, <b>Expliquer</b> le mécanisme, <b>Illustrer</b> avec un chiffre ou un exemple du document.')}
 <h3>4. Le cours à savoir</h3>
-<ul><li><b>Économie / sociologie</b> : objets, méthodes, raisonnement <b>hypothético-déductif</b> / <b>inductif</b>, <b>homo œconomicus</b> / <b>homo sociologicus</b>.</li>
+<ul><li><b>La science économique</b> : étudie la production, l’utilisation et la répartition des richesses ; « science des choix rationnels en situation de rareté » ; raisonnement <b>hypothético-déductif</b> ; <b>homo œconomicus</b> (rationnel, calculateur, intéressé).</li>
 <li><b>Marché</b> : modèle, hypothèses (concurrence, rationalité), monopole / duopole / concurrence, offre, demande, équilibre, taxe, subvention.</li>
-<li><b>Socialisation</b> : normes, valeurs, primaire / secondaire, instances, Durkheim et le fait social, socialisation différenciée.</li></ul>`,
+<li><b>Pourquoi taxer ou subventionner</b> : recettes, réduire une consommation nocive ou la pollution / soutenir une activité, la compétitivité, les produits non polluants.</li></ul>`,
   cards: [
     ['Axe des ordonnées d’un graphique offre / demande', 'Le prix'],
     ['Axe des abscisses d’un graphique offre / demande', 'La quantité'],
@@ -2718,8 +2718,8 @@ ${B('def', 'Méthode <b>AEI</b> pour rédiger : <b>Affirmer</b> l’idée avec l
   ],
 };
 SES_CH.unshift(SES_EVAL);
-DSTS.push({ subj: 'ses', date: '2026-12-11', title: 'Éval de SES', label: 'Éval blanche', chap: 'ses-eval', chaps: ['ses-eval', 'ses-calculs', 'ses-marche', 'ses-sciences', 'ses-socia', 'ses-methode'],
-  pointsLabel: 'Au programme', points: ['formules', 'courbes à faire', 'raisonnement', 'cours'] });
+DSTS.push({ subj: 'ses', date: '2026-12-11', title: 'Éval de SES', label: 'Éval blanche', chap: 'ses-eval', chaps: ['ses-eval', 'ses-calculs', 'ses-marche', 'ses-methode'],
+  pointsLabel: 'Au programme', points: ['économie uniquement', 'formules', 'courbes à faire', 'raisonnement', 'cours'] });
 FR_CH.push(METH.fr); SES_CH.push(METH.ses); PC_CH.push(METH.pc); SNT_CH.push(METH.snt);
 
 const FR_DISSERT = {
