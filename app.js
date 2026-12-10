@@ -210,9 +210,9 @@ function dstCard(sid) {
   const when = new Date(d.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   return `<section><div class="evalcard dstcard">
     <div class="eyebrow">${d.title} · ${when} · ${n <= 0 ? "aujourd'hui" : n === 1 ? 'demain' : 'dans ' + n + ' jours'}</div>
-    <p>Chapitres : ${d.points.join(' · ')}.</p>
-    <button class="btn white" data-k="dst">DST blanc · 20 questions</button>
-    <div class="row gap" style="margin-top:8px"><button class="btn ghost grow" data-c="${d.chap}">Fiche DST</button><button class="btn ghost grow" data-x="${d.chap}">Exercices de calcul</button></div>
+    <p>${d.pointsLabel || "Chapitres"} : ${d.points.join(' · ')}.</p>
+    <button class="btn white" data-k="dst">${d.label || 'DST blanc'} · 20 questions</button>
+    <div class="row gap" style="margin-top:8px"><button class="btn ghost grow" data-c="${d.chap}">Fiche de révision</button><button class="btn ghost grow" data-x="${d.chap}">Exercices corrigés</button></div>
   </div></section>`;
 }
 function weakChapters(chs) {
@@ -452,7 +452,7 @@ function startQuiz(mode, chap, replace) {
   else if (ch && ch.subj) qs = mode === 'prac' ? practiceSession([ch], 8) : subjSession([ch], 10);
   else qs = buildSession(mode, chap);
   if (!qs.length) { alert("Bravo, tu n'as plus aucune erreur à revoir."); if (replace) popTo(stack.length - 1); return; }
-  const title = ch ? ch.short + (mode === 'prac' ? ' · exercices' : '') : mode === 'mistakes' ? 'Mes erreurs' : sub ? ({ dst: 'DST blanc · ', seval: 'Éval blanche · ', prac: 'Exercices · ', rest: 'Questions de cours · ', weak: 'Points faibles · ', expr: 'Express · ' }[kind] || 'QCM · ') + sub.name : MODES[mode].name;
+  const title = ch ? ch.short + (mode === 'prac' ? ' · exercices' : '') : mode === 'mistakes' ? 'Mes erreurs' : sub ? ({ dst: ((dstOf(sub.id) || {}).label || 'DST blanc') + ' · ', seval: 'Éval blanche · ', prac: 'Exercices · ', rest: 'Questions de cours · ', weak: 'Points faibles · ', expr: 'Express · ' }[kind] || 'QCM · ') + sub.name : MODES[mode].name;
   const run = { mode, chap, qs, i: 0, score: 0, results: [], title };
   quizDirty = false;
   if (replace) { stack[stack.length - 1] = () => Quiz(run); render(); window.scrollTo(0, 0); } else push(() => Quiz(run));
