@@ -2707,7 +2707,7 @@ ${B('def', 'Méthode <b>AEI</b> pour rédiger : <b>Affirmer</b> l’idée avec l
   qcm: [
     { q: 'Sur un graphique offre / demande, le prix se place :', o: ['en ordonnée (axe vertical)', 'en abscisse (axe horizontal)', 'sur les deux axes', 'dans la légende seulement'], a: 0, e: 'La quantité est en abscisse.' },
     { q: 'Prix 1 à 5 € ; demande 100, 80, 60, 40, 20 ; offre 20, 40, 60, 80, 100. Le prix d’équilibre est :', o: ['3 €', '1 €', '5 €', '2 €'], a: 0, e: 'À 3 €, offre = demande = 60.' },
-    { q: 'Avec ce même tableau, à 2 € il y a :', o: ['une pénurie de 40 unités', 'un surplus de 40 unités', 'l’équilibre', 'une pénurie de 80 unités'], a: 0, e: 'D = 80 et O = 40 : D > O, le prix va monter.' },
+    { q: 'Prix (€) : 1, 2, 3, 4, 5. Demande : 100, 80, 60, 40, 20. Offre : 20, 40, 60, 80, 100. À 2 €, il y a :', o: ['une pénurie de 40 unités', 'un surplus de 40 unités', 'l’équilibre', 'une pénurie de 80 unités'], a: 0, e: 'D = 80 et O = 40 : D > O, le prix va monter.' },
     { q: 'Une taxe sur les producteurs :', o: ['déplace l’offre vers la gauche, le prix monte', 'déplace la demande vers la droite', 'déplace l’offre vers la droite, le prix baisse', 'ne change rien'], a: 0, e: 'Produire coûte plus cher : l’offre diminue.' },
     { q: 'Un nombre passe de 200 à 250. Le taux de variation est :', o: ['+25 %', '+50 %', '+20 %', '×25'], a: 0, e: '(250 − 200) / 200 × 100.' },
     { q: 'Un taux de variation de +30 % correspond à un coefficient multiplicateur de :', o: ['1,3', '30', '0,3', '3'], a: 0, e: 'CM = 1 + 30/100.' },
