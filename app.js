@@ -202,6 +202,19 @@ async function sendFeedback(name, msg) {
   if (!r.ok) throw new Error('HTTP ' + r.status);
 }
 const SUBJ_TITLE = { fr: 'le français', hg: "l'histoire-géo", pc: 'la physique-chimie', ses: 'les SES', snt: 'la SNT', svt: 'les SVT', emc: "l'EMC", en: "l'anglais", es: "l'espagnol" };
+function dstOf(sid) { return (typeof DSTS === 'undefined' ? [] : DSTS).find(d => d.subj === sid && d.date >= todayStr()); }
+function dstCard(sid) {
+  const d = dstOf(sid);
+  if (!d) return '';
+  const n = Math.ceil((new Date(d.date + 'T08:00:00') - new Date()) / 864e5);
+  const when = new Date(d.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  return `<section><div class="evalcard dstcard">
+    <div class="eyebrow">${d.title} · ${when} · ${n <= 0 ? "aujourd'hui" : n === 1 ? 'demain' : 'dans ' + n + ' jours'}</div>
+    <p>Chapitres : ${d.points.join(' · ')}.</p>
+    <button class="btn white" data-k="dst">DST blanc · 20 questions</button>
+    <div class="row gap" style="margin-top:8px"><button class="btn ghost grow" data-c="${d.chap}">Fiche DST</button><button class="btn ghost grow" data-x="${d.chap}">Exercices de calcul</button></div>
+  </div></section>`;
+}
 function weakChapters(chs) {
   const sc = c => { const st = chapStat(c.id); return st.a ? st.c / st.a : -1; };
   const todo = chs.filter(c => !chapStat(c.id).a);
@@ -232,6 +245,7 @@ function SubjectPage(id) {
         <button class="btn white" data-k="seval">Lancer l'éval blanche · 20 questions</button>
       </div>
     </header>
+    ${dstCard(s.id)}
     <section>
       <div class="stats3">
         <div><b>${chs.filter(c => chapStat(c.id).a).length}/${chs.length}</b><span>chapitres travaillés</span></div>
@@ -254,6 +268,7 @@ function SubjectPage(id) {
   </div>`);
   el.querySelector('#toSubj').onclick = goSubjects;
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => startQuiz(b.dataset.k + ':' + s.id));
+  el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => startQuiz('prac', b.dataset.x));
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { chapTab = 'fiche'; push(() => Chapter(b.dataset.c)); });
   return el;
 }
@@ -429,7 +444,7 @@ function startQuiz(mode, chap, replace) {
   if (mode === 'mistakes') qs = shuffle(S.mistakes).slice(0, 10).map(m => JSON.parse(m));
   else if (sub) {
     const C = sub.chapters, rest = n => shuffle(C.flatMap(c => c.cards.map(x => cardQ(c, x)))).slice(0, n);
-    qs = kind === 'prac' ? practiceSession(C, 10) : kind === 'seval' ? evalSession(C) : kind === 'rest' ? rest(10)
+    qs = kind === 'prac' ? practiceSession(C, 10) : kind === 'seval' ? evalSession(C) : kind === 'dst' ? evalSession((dstOf(sub.id) || { chaps: [] }).chaps.map(findChap).filter(Boolean)) : kind === 'rest' ? rest(10)
       : kind === 'weak' ? subjSession(weakChapters(C), 10)
       : kind === 'expr' ? shuffle(subjSession(C, 5).concat(rest(3), shuffle(C.flatMap(c => exosOf(c).map(e => exoQ(c, e)))).slice(0, 2)))
       : subjSession(C, 15);
@@ -437,7 +452,7 @@ function startQuiz(mode, chap, replace) {
   else if (ch && ch.subj) qs = mode === 'prac' ? practiceSession([ch], 8) : subjSession([ch], 10);
   else qs = buildSession(mode, chap);
   if (!qs.length) { alert("Bravo, tu n'as plus aucune erreur à revoir."); if (replace) popTo(stack.length - 1); return; }
-  const title = ch ? ch.short + (mode === 'prac' ? ' · exercices' : '') : mode === 'mistakes' ? 'Mes erreurs' : sub ? ({ seval: 'Éval blanche · ', prac: 'Exercices · ', rest: 'Questions de cours · ', weak: 'Points faibles · ', expr: 'Express · ' }[kind] || 'QCM · ') + sub.name : MODES[mode].name;
+  const title = ch ? ch.short + (mode === 'prac' ? ' · exercices' : '') : mode === 'mistakes' ? 'Mes erreurs' : sub ? ({ dst: 'DST blanc · ', seval: 'Éval blanche · ', prac: 'Exercices · ', rest: 'Questions de cours · ', weak: 'Points faibles · ', expr: 'Express · ' }[kind] || 'QCM · ') + sub.name : MODES[mode].name;
   const run = { mode, chap, qs, i: 0, score: 0, results: [], title };
   quizDirty = false;
   if (replace) { stack[stack.length - 1] = () => Quiz(run); render(); window.scrollTo(0, 0); } else push(() => Quiz(run));
@@ -558,7 +573,7 @@ function Quiz(run) {
 }
 function Result(run) {
   const n = run.qs.length, sc = run.score, note = Math.round(20 * sc / n * 2) / 2;
-  const graded = ['eval', 'eval2', 'evalhard', 'evalall'].includes(run.mode) || (run.mode || '').startsWith('seval:');
+  const graded = ['eval', 'eval2', 'evalhard', 'evalall'].includes(run.mode) || /^(seval|dst):/.test(run.mode || '');
   if ((run.mode || '').startsWith('seval:')) { const k = run.mode.slice(6); S.sbest = S.sbest || {}; S.sbest[k] = Math.max(S.sbest[k] ?? 0, note); save(); }
   if (['eval', 'eval2', 'evalhard', 'evalall'].includes(run.mode)) { S.bestEval = Math.max(S.bestEval ?? 0, note); S.evals.push({ d: todayStr(), note }); save(); }
   const msg = note >= 16 ? 'Excellent, tu es prêt(e).' : note >= 12 ? 'Bien joué. Revois tes erreurs.' : note >= 8 ? "C'est en progrès, refais une série." : 'Relis les fiches puis réessaie.';

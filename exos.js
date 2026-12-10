@@ -62,29 +62,39 @@ const EXOS = {
   ],
   // ---------- Histoire-Géo ----------
   'hg-period': [
+    { q: "Pourquoi dit-on que les noms des périodes sont des constructions des historiens ? Donne l’exemple de la Belle Époque.", r: "Les noms des périodes sont donnés après coup par les historiens. Ex : la « Belle Époque » (1900-1914) est une expression née après la Première Guerre mondiale : les Français ont compris a posteriori qu’ils avaient vécu une période favorable." },
     { q: "Cite les 4 grandes périodes de l’histoire avec leur date de début.", r: "Antiquité (invention de l’écriture, vers 3500 av. J.-C.), Moyen Âge (476), époque moderne (1492), époque contemporaine (1789)." },
     { q: "En quel siècle est l’année 1789 ?", k: ["xviiie", "18e", "xviii", "18eme", "xviiie siecle", "18e siecle"], r: "Le <b>XVIIIe siècle</b> (1701-1800)." },
     { q: "Pourquoi les historiens découpent-ils le temps en périodes ? Pourquoi ce découpage n’est-il pas universel ?", r: "Pour se repérer et donner du sens aux évolutions. Mais il est construit à partir de l’histoire européenne : la Chine, par exemple, se découpe en dynasties (221 av. J.-C. premier empereur, 1911 République)." },
   ],
   'hg-athenes': [
+    { q: "Qu’est-ce que l’ostracisme ?", k: ["bannir", "bannissement"], r: "Un vote de l’Ecclésia qui permet de <b>bannir</b> un citoyen jugé dangereux pour la démocratie." },
     { q: "Définis isonomie, Ecclésia, Boulè, Héliée.", r: "Isonomie : égalité des citoyens devant la loi. Ecclésia : assemblée des citoyens qui vote les lois. Boulè : conseil de 500 citoyens tirés au sort qui prépare les lois. Héliée : tribunal populaire." },
     { q: "Question problématisée (5-6 lignes) : la démocratie athénienne est-elle vraiment démocratique ?", r: "Oui pour les citoyens : isonomie, vote à l’Ecclésia, tirage au sort, misthos qui permet aux pauvres de participer. Mais c’est une démocratie limitée : femmes, esclaves et métèques sont exclus, soit une minorité de la population. Elle est aussi impérialiste : Athènes domine la ligue de Délos et prélève un tribut (phoros) sur ses alliés." },
   ],
   'hg-rome': [
+    { q: "Explique en 4 lignes pourquoi la République romaine disparaît au Ier siècle av. J.-C.", r: "Les conquêtes rendent l’immense territoire difficile à gouverner pour un régime fait pour une cité. Elles enrichissent des généraux qui se disputent le pouvoir, comme Marc Antoine et Octave. En 31 av. J.-C., Octave gagne à Actium et devient seul maître de Rome ; en 27 av. J.-C., il fonde le Principat." },
+    { q: "Comment Auguste laisse-t-il croire que la République n’a pas disparu ?", r: "Il garde le Sénat et la formule SPQR, se fait appeler Princeps (premier des citoyens) et se présente comme le restaurateur de la paix et de la République, tout en concentrant tous les pouvoirs et en prenant le titre divin d’Augustus." },
     { q: "Que se passe-t-il le 16 janvier 27 av. J.-C. ?", r: "Octave reçoit le titre d’Auguste : c’est le début de l’Empire." },
     { q: "Explique en 3 lignes comment Rome intègre les peuples conquis.", r: "Par la romanisation (villes, routes, langue latine, culte impérial) et par l’extension de la citoyenneté, jusqu’à l’édit de Caracalla (212) qui l’accorde à tous les hommes libres de l’Empire." },
     { q: "En quelle année Théodose fait-il du christianisme la religion officielle ?", k: ["392"], r: "<b>392</b>." },
   ],
   'hg-medit': [
+    { q: "Montre en un paragraphe que la Méditerranée est un carrefour commercial aux XIIe-XIIIe siècles.", r: "À partir du XIe siècle, Venise, Gênes et Pise dominent le commerce : elles signent des accords avec les Byzantins et les musulmans et créent des comptoirs (Constantinople, Alexandrie, Tunis, Acre, Antioche). Elles importent épices, soie et pierres précieuses, transportées en convois, puis revendues aux foires de Champagne et dans les villes du Rhin. La Méditerranée relie ainsi l’Europe, l’Asie et l’Afrique." },
+    { q: "Décris la chapelle palatine de Palerme et explique pourquoi c’est un exemple de syncrétisme.", r: "Elle mêle un plan en croix (chrétien latin), des mosaïques dorées (byzantines) et des décors géométriques en marbre (musulmans) : trois cultures fusionnent dans un même monument, c’est le syncrétisme de la Sicile normande." },
     { q: "Place dans l’ordre : prise de Jérusalem, appel de Clermont, sac de Constantinople, Saladin reprend Jérusalem. Donne les dates.", r: "Appel de Clermont (1095), prise de Jérusalem (1099), Saladin reprend Jérusalem (1187), sac de Constantinople (1204)." },
     { q: "Montre en 4 lignes que la Méditerranée médiévale est aussi un lieu d’échanges.", r: "Malgré les conflits (croisades, Reconquista), les civilisations échangent : commerce (Venise, Gênes), traductions de textes grecs et arabes à Tolède et Palerme, syncrétisme artistique comme la chapelle palatine de Palerme." },
   ],
   'hg-risques': [
+    { q: "Distingue volcan explosif et volcan effusif avec un exemple pour chacun.", r: "Explosif : explosions violentes, le plus dangereux (mont Saint Helens, États-Unis). Effusif : coulées de lave, généralement moins dangereux (Piton de la Fournaise, La Réunion)." },
+    { q: "Montre que la gestion du risque sur le long terme est difficile (changement climatique).", r: "Le changement climatique multiplie canicules, incendies et montée des eaux. Les COP fixent des objectifs et la transition environnementale cherche à réduire les gaz à effet de serre, mais les intérêts divergent : en 2017, Donald Trump annonce le retrait des États-Unis de l’accord de Paris." },
     { q: "Définis aléa, enjeux, vulnérabilité et risque.", r: "Aléa : phénomène dangereux possible. Enjeux : personnes et biens menacés. Vulnérabilité : fragilité face à l’aléa. Risque = aléa × vulnérabilité." },
     { q: "Pourquoi un même séisme fait-il plus de victimes dans un pays pauvre ? Rédige 4 lignes.", r: "Les pays pauvres (IDH faible) sont plus vulnérables : constructions non parasismiques, moins de prévision et de prévention, secours moins efficaces, faible résilience. Les pays riches ont des normes, de l’information et des moyens pour se relever." },
     { q: "Différence entre prévision et prévention ?", r: "Prévision : détecter et annoncer l’aléa. Prévention : informer la population et réduire l’exposition." },
   ],
   'hg-energie': [
+    { q: "Rédige un paragraphe : la transition énergétique est-elle réussie ?", r: "Elle est engagée mais incomplète. La part du pétrole baisse (41 % en 1965, 31 % en 2016) et les renouvelables progressent fortement (production ×100 entre 2000 et 2018), grâce aux aides publiques. Mais les volumes de fossiles consommés augmentent encore, le gaz de schiste se développe, les renouvelables ne couvrent que 15 % des besoins en 2020 et les engagements de la COP26 sont insuffisants pour limiter le réchauffement à +1,5 °C." },
+    { q: "Quelle part des besoins énergétiques mondiaux les renouvelables couvrent-elles en 2020 ?", k: ["15", "15 %", "15%"], r: "Environ <b>15 %</b>." },
     { q: "Donne la problématique du chapitre sur les ressources énergétiques.", r: "Comment répondre aux besoins énergétiques croissants des sociétés humaines sans pour autant nuire à l’environnement ?" },
     { q: "Que signifie OPEP ?", k: ["organisation des pays exportateurs de petrole", "organisation des pays exportateurs de pétrole"], r: "Organisation des pays exportateurs de pétrole." },
     { q: "Par combien la demande énergétique a-t-elle été multipliée entre 1970 et 2017 ?", k: ["3", "x3", "×3", "trois", "par 3"], r: "Par 3 environ (de 5 à 13 milliards de tonnes équivalent pétrole)." },
@@ -96,6 +106,20 @@ const EXOS = {
     { q: "Présente ce document en une phrase : un extrait de discours de Périclès rapporté par Thucydide, Ve siècle av. J.-C.", r: "Ce document est un extrait de discours de Périclès, stratège athénien, rapporté par l’historien Thucydide au Ve siècle av. J.-C. ; il fait l’éloge de la démocratie athénienne." },
   ],
   // ---------- Physique-Chimie ----------
+  'pc-dst': [
+    { q: "On dissout 12,5 g de sucre pour obtenir 250 mL de solution. Calcule Cm en g/L.", k: ["50", "50 g/l", "50g/l", "50 g.l-1"], r: "Cm = m / V = 12,5 / 0,250 = <b>50 g/L</b> (V converti en L)." },
+    { q: "À partir d’une solution mère à 50 g/L, on veut 100 mL de solution fille à 5 g/L. Quel volume V0 de solution mère faut-il prélever (en mL) ?", k: ["10", "10 ml", "10ml"], r: "V0 = C1 × V1 / C0 = 5 × 100 / 50 = <b>10 mL</b>." },
+    { q: "Quel est le facteur de dilution pour passer de 50 g/L à 5 g/L ?", k: ["10"], r: "F = C0 / C1 = 50 / 5 = <b>10</b>." },
+    { q: "Convertis 0,79 g/mL en kg/m³.", k: ["790", "790 kg/m3", "790 kg/m³", "790 kg.m-3"], r: "1 g/mL = 1 000 kg/m³, donc 0,79 g/mL = <b>790 kg/m³</b>." },
+    { q: "20,0 mL d’un liquide ont une masse de 18,4 g. Calcule sa masse volumique en g/mL.", k: ["0,92", "0.92", "0,92 g/ml", "0.92 g/ml"], r: "ρ = m / V = 18,4 / 20,0 = <b>0,92 g/mL</b>." },
+    { q: "Sur un oscillogramme, 5 périodes durent 10 ms. Calcule la fréquence en Hz.", k: ["500", "500 hz", "500hz"], r: "T = 10 / 5 = 2 ms = 0,002 s ; f = 1 / T = <b>500 Hz</b>." },
+    { q: "Un son a une fréquence de 25 kHz. Est-il audible par l’homme ?", k: ["non", "ultrason", "ultrasons", "non, ultrason", "non c'est un ultrason"], r: "Non : 25 kHz &gt; 20 kHz, c’est un <b>ultrason</b>." },
+    { q: "Un randonneur entend l’écho de son cri 0,50 s après l’avoir poussé (v = 340 m/s). À quelle distance (en m) est la falaise ?", k: ["85", "85 m", "85m"], r: "Le son fait l’aller-retour : 2d = v × Δt = 340 × 0,50 = 170 m, donc d = <b>85 m</b>." },
+    { q: "Quel test permet d’identifier le dioxyde de carbone ?", k: ["eau de chaux"], r: "L’<b>eau de chaux</b> se trouble." },
+    { q: "Rédige le protocole pour préparer 100,0 mL d’une solution fille 10 fois moins concentrée que la solution mère, en nommant la verrerie.", r: "V0 = V1 / F = 100,0 / 10 = 10,0 mL. Prélever 10,0 mL de solution mère avec une <b>pipette jaugée</b> de 10,0 mL et une propipette ; les verser dans une <b>fiole jaugée</b> de 100,0 mL ; compléter avec de l’eau distillée jusqu’au <b>trait de jauge</b> ; boucher et retourner pour homogénéiser." },
+    { q: "Rédige le protocole pour préparer 250,0 mL d’une solution de sulfate de cuivre à 8,0 g/L par dissolution.", r: "m = Cm × V = 8,0 × 0,2500 = 2,0 g. Peser 2,0 g de soluté sur une <b>balance</b> (coupelle, spatule) ; les introduire dans une <b>fiole jaugée</b> de 250,0 mL avec un entonnoir, rincer ; remplir aux 3/4 d’eau distillée et agiter jusqu’à dissolution ; compléter jusqu’au <b>trait de jauge</b> ; boucher et homogénéiser." },
+    { q: "Explique la différence entre la masse volumique d’une solution et sa concentration massique.", r: "La masse volumique ρ = m(solution) / V(solution) concerne toute la solution ; la concentration massique Cm = m(soluté) / V(solution) ne concerne que le soluté dissous. Ex : de l’eau sucrée peut avoir ρ ≈ 1 040 g/L mais Cm = 100 g/L." },
+  ],
   'pc-mesure': [
     { q: "Combien de chiffres significatifs dans 0,0250 ?", k: ["3", "trois"], r: "<b>3</b> (les zéros de gauche ne comptent pas, le zéro final compte)." },
     { q: "On mesure x = 9,78 m/s² avec u(x) = 0,05 m/s². La valeur de référence est 9,81 m/s². La mesure est-elle compatible ?", r: "|9,78 − 9,81| = 0,03 ≤ 0,05 : <b>oui, compatible</b>." },

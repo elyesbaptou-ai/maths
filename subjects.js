@@ -627,6 +627,7 @@ const HG_CH = [
     id: 'hg-period', short: 'Périodisation', icon: 'Pé', color: '#B7791F',
     title: 'Histoire : la périodisation (pourquoi découper le temps ?)',
     html: `
+<p>Depuis longtemps on mesure le temps (calendriers, horloges, montres). La <b>périodisation</b> se met en place au <b>XIXe siècle</b>, par besoin pratique (travail, fêtes religieuses…).</p>
 <p><b>Problématique</b> : pourquoi le découpage du temps utilisé en France ne va-t-il pas de soi ?</p>
 <h3>1. Les 4 grandes périodes (découpage français)</h3>
 <table class="tbl"><tr><th>Période</th><th>Début</th><th>Fin</th></tr>
@@ -644,7 +645,10 @@ const HG_CH = [
 ${B('def', '<b>Calendrier grégorien</b> (1582) : calendrier solaire utilisé en Occident. Un siècle commence l\'année 1 : le XVIIIe siècle = <b>1701-1800</b>.')}
 <ul><li>Les historiens adaptent : le « <b>siècle des Lumières</b> » va de <b>1715</b> (mort de Louis XIV) à <b>1789</b>.</li>
 <li><b>Dynasties</b> : Tudor (1485-1603), Stuart (à partir de 1603).</li>
-<li><b>Époques</b> : entre-deux-guerres (1918-1939), Trente Glorieuses (1945-1975).</li></ul>
+<li><b>Époques</b> : entre-deux-guerres (1918-1939), Trente Glorieuses (1945-1975).</li>
+<li>Pour les historiens, le XXe siècle commence vraiment en <b>1914</b> (début de la Grande Guerre) : on découpe selon des <b>ruptures politiques ou militaires</b>.</li>
+<li>La « <b>Belle Époque</b> » (1900-1914) : expression née <b>après</b> la Première Guerre mondiale ; les Français ont pris conscience après coup d’avoir vécu une période favorable.</li></ul>
+<p>Quel que soit le découpage, l’outil essentiel est la <b>frise chronologique</b>.</p>
 ${B('warn', 'Les noms des périodes sont des <b>constructions des historiens</b>, faites après coup : la périodisation n\'est pas naturelle.')}`,
     cards: [
       ['Les 4 périodes de l\'histoire', 'Antiquité, Moyen Âge, époque moderne, époque contemporaine'],
@@ -672,7 +676,8 @@ ${B('warn', 'Les noms des périodes sont des <b>constructions des historiens</b>
     id: 'hg-athenes', short: 'Athènes', icon: 'Α', color: '#2D98DA',
     title: 'Histoire : l\'empreinte athénienne (démocratie et impérialisme)',
     html: `
-<p><b>Problématique</b> : pourquoi la démocratie athénienne et l'Empire romain sont-ils encore des modèles aujourd'hui ?</p>
+<p><b>Thème 1, chapitre 1 : la Méditerranée antique, les empreintes grecques et romaines.</b></p>
+<p><b>Problématique</b> : comment se fait-il que la démocratie athénienne et l’Empire romain, apparus dans l’Antiquité, soient encore des modèles politiques et culturels influents de nos jours ?</p>
 ${B('def', '<b>Cité</b> : une ville et son territoire, avec une autorité politique. <b>Démocratie</b> : <i>dêmos</i> (peuple) + <i>kratos</i> (pouvoir).')}
 <h3>1. La naissance de la démocratie</h3>
 <ul><li>Vers 700 av. J.-C. : Athènes est une <b>oligarchie</b> (pouvoir d'une minorité d'aristocrates).</li>
@@ -681,8 +686,9 @@ ${B('def', '<b>Cité</b> : une ville et son territoire, avec une autorité polit
 <tr><td><b>Ecclésia</b></td><td>assemblée des citoyens : vote les lois, la guerre, le budget, l'ostracisme</td></tr>
 <tr><td><b>Boulè</b></td><td>conseil de <b>500</b> citoyens tirés au sort : prépare les lois</td></tr>
 <tr><td><b>Magistrats</b></td><td>exécutent : <b>stratèges</b> (élus, armée), archontes</td></tr>
-<tr><td><b>Héliée</b></td><td>tribunal populaire (justice)</td></tr></table>
-${B('warn', 'Seuls les <b>citoyens</b> votent : hommes, libres, nés de parents athéniens, majeurs. Femmes, esclaves et métèques (étrangers) sont exclus.')}
+<tr><td><b>Héliée</b></td><td>tribunal populaire (juge les infractions)</td></tr>
+<tr><td><b>Ostracisme</b></td><td>vote permettant de <b>bannir</b> un citoyen jugé dangereux pour la démocratie</td></tr></table>
+${B('warn', 'Seuls les <b>citoyens</b> votent : hommes, libres, nés de parents athéniens, de plus de <b>18 ans</b>. Femmes, esclaves et métèques (étrangers) sont exclus.')}
 <h3>2. Face aux Perses, Athènes devient puissante</h3>
 <ul><li><b>490</b> : victoire de <b>Marathon</b> ; <b>480</b> : victoire navale de <b>Salamine</b>.</li>
 <li><b>478</b> : <b>ligue de Délos</b>, alliance militaire de cités contre les Perses ; les alliés versent un tribut (<b>phoros</b>) → Athènes domine : c'est l'<b>impérialisme</b>.</li></ul>
@@ -721,21 +727,28 @@ ${B('warn', 'Seuls les <b>citoyens</b> votent : hommes, libres, nés de parents 
     id: 'hg-rome', short: 'Rome', icon: 'R', color: '#C0392B',
     title: 'Histoire : l\'empreinte romaine (de la République à l\'Empire)',
     html: `
-<h3>1. Auguste et le Principat</h3>
+<h3>1. Au Ier siècle av. J.-C., de la République à l’Empire</h3>
+<ul><li>La <b>République</b> (<i>res publica</i>, « chose publique ») est gouvernée par le <b>Sénat</b> au nom du peuple. Dès le <b>IIe siècle av. J.-C.</b>, elle traverse de graves crises.</li>
+<li>Les <b>conquêtes</b> fragilisent un régime prévu pour une simple cité : gouverner un territoire immense devient difficile.</li>
+<li>En <b>70 av. J.-C.</b> (date du cours), la citoyenneté est donnée à tous les hommes libres d’Italie : de <b>400 000 à 1 million</b> de citoyens.</li>
+<li>Les conquêtes enrichissent les <b>généraux</b>, qui se disputent le pouvoir : rivalité entre <b>Marc Antoine</b> et <b>Octave</b>.</li></ul>
+<h3>2. Auguste et le Principat</h3>
 <ul><li><b>31 av. J.-C.</b> : Octave bat Marc-Antoine à <b>Actium</b>.</li>
 <li><b>16 janvier 27 av. J.-C.</b> : le Sénat lui donne le titre d'<b>Auguste</b> → naissance de l'<b>Empire</b> (le <b>Principat</b>).</li>
-<li>Il garde les institutions républicaines (Sénat, <b>SPQR</b> = <i>Senatus PopulusQue Romanus</i>) mais concentre les pouvoirs et prépare sa succession (Tibère).</li></ul>
+<li>Il garde les institutions républicaines (Sénat, <b>SPQR</b> = <i>Senatus PopulusQue Romanus</i>) mais concentre les pouvoirs et prépare sa succession (Tibère).</li>
+<li>Ses titres : <b>Princeps</b> (« le premier » des citoyens) et <b>Augustus</b> (titre divin). Il se présente comme le <b>restaurateur de la paix et de la République</b> : il laisse croire que la République n’a pas disparu.</li></ul>
 ${B('ex', '<b>Statue d\'Auguste de Prima Porta</b> : général victorieux (<i>imperator</i>), geste de l\'<b>adlocutio</b> (prise de parole), cuirasse rappelant la victoire sur les Parthes, Cupidon = descendance de Vénus via Jules César → propagande.')}
-<h3>2. Un immense empire organisé</h3>
+<h3>3. Un immense empire organisé</h3>
 <ul><li>En Italie, tous les hommes libres sont citoyens romains. Le reste est divisé en <b>provinces</b> : <b>sénatoriales</b> (pacifiées, ex : Gaule narbonnaise) et <b>impériales</b> (avec armée, ex : Bretagne).</li>
-<li>Le <b>limes</b> = frontière fortifiée (ex : <b>mur d'Hadrien</b>). Armée : légionnaires + auxiliaires.</li>
-<li>3 sortes de cités : de <b>droit romain</b>, de <b>droit latin</b>, <b>pérégrines</b> (habitants sujets).</li>
-<li><b>Édit de Caracalla (212)</b> : citoyenneté à <b>tous les hommes libres</b> de l'Empire.</li></ul>
-<h3>3. La romanisation</h3>
+<li>Le <b>limes</b> = frontière fortifiée (ex : <b>mur d'Hadrien</b>). Armée : <b>légionnaires</b> romains + soldats locaux (<b>auxiliaires</b>), qui obtiennent la citoyenneté après leur service.</li>
+<li>La <b>cité</b> est le centre de la vie politique et culturelle. 3 sortes : de <b>droit romain</b> (tous les hommes libres sont citoyens), de <b>droit latin</b> (seuls les anciens magistrats deviennent citoyens), <b>pérégrines</b> (habitants libres = sujets de l’empereur, pas citoyens).</li>
+<li><b>Édit de Caracalla (212)</b> : citoyenneté à <b>tous les hommes libres</b> de l'Empire → fin des différences entre cités, la romanisation se renforce.</li></ul>
+<h3>4. La romanisation, un brassage culturel et religieux</h3>
 <ul><li>Villes sur le modèle romain : plan en <b>damier</b>, forum, théâtre, amphithéâtre, aqueduc. Ex : <b>Nîmes</b> (colonie en 27 av. J.-C. : Maison carrée, arènes, pont du Gard).</li>
 <li>« <b>Du pain et des jeux</b> » (<i>panem et circenses</i>) offerts par l'empereur.</li>
-<li><b>Culte impérial</b> obligatoire ; les dieux locaux restent honorés (brassage religieux).</li></ul>
-<h3>4. Un empire qui se christianise</h3>
+<li><b>Culte impérial</b> (hommage à l’empereur et à sa famille), auquel tous doivent participer ; les <b>cultes locaux</b> sont conservés, surtout dans les campagnes (sanctuaires des dieux locaux) : c’est un <b>brassage religieux</b>.</li></ul>
+<h3>5. Un empire qui se christianise : Constantin</h3>
+<p>Étude de document du cours : montrer que <b>Constantin</b> s’assure le <b>contrôle de l’Empire</b> et <b>consolide la place de l’Église</b>.</p>
 <table class="tbl"><tr><th>Date</th><th>Événement</th></tr>
 <tr><td>312</td><td>Constantin vainc au pont Milvius</td></tr>
 <tr><td>313</td><td><b>Édit de Milan</b> : liberté de culte pour les chrétiens</td></tr>
@@ -772,7 +785,9 @@ ${B('ex', '<b>Statue d\'Auguste de Prima Porta</b> : général victorieux (<i>im
     id: 'hg-medit', short: 'Méditerranée médiévale', icon: 'Mé', color: '#8E44AD',
     title: 'Histoire : la Méditerranée médiévale, carrefour de trois civilisations',
     html: `
-<p><b>Problématique</b> : pourquoi les 3 civilisations de la Méditerranée aux XIIe-XIIIe s. entretiennent-elles des relations aussi paradoxales ?</p>
+<p><b>Thème 1, chapitre 2 : la Méditerranée médiévale, espace d’échanges et de conflits à la croisée de trois civilisations.</b></p>
+<p>Dans l’Antiquité, la Méditerranée était unie dans l’Empire romain (un régime, une langue, le latin, puis une religion, le christianisme). Au Moyen Âge, elle est partagée entre <b>trois civilisations</b>. Aux <b>XIIe-XIIIe siècles</b> (Moyen Âge central), l’Occident chrétien et le monde musulman sont <b>en expansion</b>, l’Empire byzantin est <b>affaibli</b>.</p>
+<p><b>Problématique</b> : pourquoi les trois civilisations présentes sur les rives de la Méditerranée aux XIIe et XIIIe siècles entretiennent-elles des relations aussi paradoxales ?</p>
 <table class="tbl"><tr><th>Civilisation</th><th>Religion</th><th>Centre</th></tr>
 <tr><td>Occident chrétien</td><td>catholique (pape)</td><td>Rome</td></tr>
 <tr><td>Empire byzantin</td><td>chrétien orthodoxe</td><td>Constantinople</td></tr>
@@ -787,14 +802,26 @@ ${B('def', '<b>Croisade</b> : expédition militaire et religieuse des chrétiens
 <tr><td>1146</td><td><b>Bernard de Clairvaux</b> prêche la 2e croisade à <b>Vézelay</b></td></tr>
 <tr><td><b>1187</b></td><td><b>Saladin</b> reprend Jérusalem (Hattin)</td></tr>
 <tr><td><b>1204</b></td><td>4e croisade : <b>sac de Constantinople</b> par les croisés</td></tr>
-<tr><td><b>1291</b></td><td>Chute d'Acre : fin des États latins</td></tr></table>
+<tr><td><b>1291</b></td><td>Chute d'Acre, après l’échec de la 8e croisade : fin des États latins</td></tr></table>
+<p>Aux XIIe-XIIIe siècles, <b>six autres croisades</b> sont lancées pour défendre les États latins. Le sac de Constantinople (1204) marque la <b>rupture définitive</b> entre chrétiens d’Orient et d’Occident.</p>
 <p>Ordres religieux et militaires : <b>Templiers</b>, Hospitaliers.</p>
 <h3>2. La Reconquista (péninsule Ibérique)</h3>
-<p>Reconquête chrétienne soutenue par le pape : <b>1085</b> prise de Tolède, <b>1212</b> Las Navas de Tolosa, <b>1492</b> prise de <b>Grenade</b> (fin de la Reconquista).</p>
-<h3>3. Des échanges</h3>
-<ul><li>Savants musulmans : mathématiques, médecine, astronomie.</li>
-<li>Centres de <b>traduction</b> (grec/arabe → latin) : <b>Tolède</b>, <b>Palerme</b>. Pierre le Vénérable fait traduire le Coran en latin.</li>
-<li><b>Sicile normande</b> : chrétiens, musulmans et juifs cohabitent (mais quartiers séparés, mariages mixtes interdits). La <b>chapelle palatine</b> de Palerme mêle art latin, byzantin et musulman = <b>syncrétisme</b>.</li></ul>`,
+<p>Reconquête progressive de la péninsule par les <b>royaumes chrétiens</b>, soutenue par le pape : <b>1085</b> prise de Tolède, <b>1212</b> victoire de Las Navas de Tolosa, <b>1492</b> prise de <b>Grenade</b> (fin de la Reconquista). Après 1212, seul le <b>royaume de Grenade</b> reste musulman.</p>
+<p>Dans certains royaumes chrétiens, les musulmans gardent des droits (ex : <b>charte des Maures</b>, Portugal, 1208).</p>
+<h3>3. Des échanges commerciaux intenses</h3>
+<ul><li>À partir du <b>XIe siècle</b>, le commerce méditerranéen est dominé par les villes italiennes : <b>Venise</b>, <b>Gênes</b>, <b>Pise</b>, qui signent des accords avec les Byzantins et les musulmans.</li>
+<li>Elles créent des <b>comptoirs</b> dans les grands ports : Constantinople, Alexandrie, Tunis, Acre, Antioche.</li>
+<li>On importe des <b>produits de luxe</b> : épices, soie, pierres précieuses. Les navires voyagent en <b>convois</b> (pirates) ; les marchands créent des <b>compagnies commerciales</b>.</li>
+<li>Les marchandises sont revendues dans les <b>foires de Champagne</b> et les villes du Rhin (Strasbourg) : la Méditerranée est un <b>carrefour</b> entre Europe, Asie et Afrique.</li>
+<li>Étude de document : <b>Venise</b>, grande puissance maritime, obtient des <b>privilèges commerciaux</b> (méthode : citer le texte entre guillemets avec les lignes, puis expliquer avec le cours).</li></ul>
+<h3>4. Une circulation des idées</h3>
+<ul><li>Les musulmans conservent et <b>traduisent du grec vers l’arabe</b> les œuvres antiques : <b>Aristote</b>, <b>Euclide</b>, <b>Pythagore</b>.</li>
+<li>Savants musulmans : mathématiques, médecine, astronomie, géographie ; les bibliothèques s’enrichissent.</li>
+<li>À partir du <b>XIIe siècle</b>, les chrétiens découvrent ces savoirs. Centres de <b>traduction</b> (grec/arabe → latin) : <b>Tolède</b>, <b>Palerme</b>. Les ouvrages sont étudiés dans les <b>universités</b>. En <b>1142</b>, première traduction latine du <b>Coran</b> (Pierre le Vénérable).</li></ul>
+<h3>5. Des espaces de côtoiement religieux</h3>
+<ul><li>Dans le monde musulman et les territoires reconquis (Espagne, Sicile, États latins), <b>chrétiens, musulmans et juifs cohabitent</b>.</li>
+<li><b>Sicile normande</b> : chrétiens, musulmans et juifs cohabitent (mais quartiers séparés, mariages mixtes interdits). Malgré tout, ils coopèrent (commerce, artisanat, métiers).</li>
+<li>La <b>chapelle palatine</b> de Palerme = <b>syncrétisme</b> : plan en croix (chrétien), mosaïques dorées (byzantines), décors géométriques en marbre (musulmans).</li></ul>`,
     cards: [
       ['Appel de Clermont', '27 novembre 1095, pape Urbain II : lancement de la 1re croisade'],
       ['Prise de Jérusalem', '15 juillet 1099'],
@@ -823,23 +850,30 @@ ${B('def', '<b>Croisade</b> : expédition militaire et religieuse des chrétiens
     id: 'hg-risques', short: 'Risques', icon: 'Ri', color: '#E67E22',
     title: 'Géographie : les sociétés face aux risques',
     html: `
-<p><b>Problématique</b> : les sociétés peuvent-elles s'adapter à des risques toujours plus nombreux et violents ?</p>
+<p><b>Thème 1 : sociétés et environnements, des équilibres fragiles. Chapitre 1.</b> Toutes les sociétés sont exposées aux risques, mais à des degrés différents : conséquences et réponses sont <b>inégales</b>.</p>
+<p><b>Problématique</b> : les sociétés humaines peuvent-elles s'adapter à des risques toujours plus nombreux et toujours plus violents ?</p>
 <h3>1. Le vocabulaire</h3>
-${B('def', '<b>Aléa</b> : phénomène dangereux qui peut se produire.<br><b>Enjeux</b> : vies et aménagements menacés.<br><b>Risque</b> = aléa × vulnérabilité (aléa + enjeux).<br><b>Catastrophe</b> : risque qui se réalise.<br><b>Vulnérabilité</b> : fragilité d\'une société face à un aléa.')}
+${B('def', '<b>Risque</b> (définition du cours) : danger pouvant menacer les populations et les aménagements.<br><b>Aléa</b> : phénomène dangereux qui peut se produire.<br><b>Enjeux</b> : vies et aménagements menacés.<br><b>Risque</b> = aléa × vulnérabilité (aléa + enjeux).<br><b>Catastrophe</b> : risque qui se réalise.<br><b>Vulnérabilité</b> : fragilité d\'une société face à un aléa.')}
 <h3>2. De nombreux risques</h3>
-<ul><li><b>Naturels</b> : séismes et volcans (plaques tectoniques, <b>ceinture de feu du Pacifique</b>, points chauds ; ex : séisme au Maroc 2023) ; <b>climatiques</b> : tempêtes, tornades (Grandes Plaines des États-Unis), <b>cyclones</b> (eaux &gt; 26 °C), inondations.</li>
-<li><b>Sanitaires</b> : épidémies (localisées) et <b>pandémies</b> (mondiales : VIH, Covid-19), favorisées par la mondialisation.</li>
-<li><b>Technologiques / industriels</b> : explosion du port de <b>Beyrouth (2020)</b>, marée noire de <b>Deepwater Horizon (2010)</b> dans le golfe du Mexique.</li></ul>
+<ul><li><b>Naturels</b> : séismes et volcans (limites des plaques tectoniques, <b>ceinture de feu du Pacifique</b> ; <b>points chauds</b> à l’intérieur des plaques, ex : Hawaï ; ex : séisme au Maroc 2023). Volcans <b>explosifs</b>, les plus dangereux (mont Saint Helens, États-Unis) ; volcans <b>effusifs</b>, coulées de lave, moins dangereux (Piton de la Fournaise, La Réunion) ; <b>climatiques</b> : tempêtes, tornades (Grandes Plaines des États-Unis), <b>cyclones</b> (eaux &gt; 26 °C), inondations.</li>
+<li><b>Sanitaires</b> : épidémies localisées, surtout en zone tropicale (ex : <b>paludisme</b>, transmis par les moustiques) et <b>pandémies</b> (mondiales : VIH/Sida, Covid-19), favorisées par la <b>mondialisation</b>.</li>
+<li><b>Technologiques / industriels</b>, en augmentation (production, stockage et transport de matières dangereuses) : explosions (port de <b>Beyrouth, 2020</b>), fuites (pollution de l’air, de l’eau, des sols), plateformes offshore (marée noire de <b>Deepwater Horizon, 2010</b>, golfe du Mexique).</li></ul>
 <h3>3. Une vulnérabilité inégale</h3>
 <table class="tbl"><tr><th></th><th>Pays pauvres (IDH faible)</th><th>Pays riches (IDH élevé)</th></tr>
 <tr><td>Bilan humain</td><td><b>élevé</b> (manque de prévention, de secours)</td><td>plus faible</td></tr>
 <tr><td>Bilan matériel</td><td>plus faible</td><td><b>très coûteux</b></td></tr></table>
-<p><b>IDH</b> = PIB/hab + espérance de vie + scolarisation. La <b>métropolisation</b> et la <b>littoralisation</b> augmentent les enjeux.</p>
+<p>Vulnérabilité <b>faible</b> dans les pays développés, <b>forte</b> en Afrique subsaharienne, au Moyen-Orient et en Asie du Sud. <b>IDH</b> = PIB/hab + espérance de vie + scolarisation. La <b>métropolisation</b> et la <b>littoralisation</b> augmentent les dégâts dans les régions très peuplées.</p>
+<p>Étude de cas du cours : la <b>forêt amazonienne</b>, un environnement fragile soumis aux pressions et aux risques.</p>
 <h3>4. Gérer les risques</h3>
-<ul><li><b>Prévision</b> : détecter le risque (surveillance).</li>
+<ul><li><b>Prévision</b> : détecter le risque (satellites, collecte d’informations).</li>
 <li><b>Prévention</b> : informer, limiter la construction en zone à risque, normes.</li>
 <li><b>Gestion de crise</b> : coordonner les secours, limiter les dégâts.</li>
-<li><b>Résilience</b> : capacité d'une société à se relever après une catastrophe.</li></ul>`,
+<li><b>Résilience</b> : capacité d'une société à se relever après une catastrophe. Avec le temps, la <b>mémoire du risque</b> peut diminuer.</li></ul>
+<h3>5. Gérer sur le long terme</h3>
+<ul><li><b>Changement climatique</b> : plus de canicules, d’incendies, montée du niveau de la mer.</li>
+<li><b>COP</b> et accords internationaux pour limiter le réchauffement ; <b>transition environnementale</b> : adapter les sociétés et réduire les gaz à effet de serre.</li>
+<li><b>Intérêts divergents</b> : certains États privilégient l’économie (ex : retrait des États-Unis de l’<b>accord de Paris</b>, annoncé par Donald Trump en <b>2017</b>).</li></ul>
+${B('prop', '<b>Conclusion</b> : toutes les sociétés font face à des risques variés, mais leur vulnérabilité dépend de leur développement et du changement climatique. Elles gèrent les risques en <b>amont</b> (prévision, prévention) et en <b>aval</b> (secours, éducation) : l’adaptation est possible mais demande de gros efforts financiers et de comportement.')}`,
     cards: [
       ['Aléa', 'Phénomène dangereux qui peut se produire'],
       ['Enjeux', 'Personnes et biens menacés'],
@@ -868,40 +902,55 @@ ${B('def', '<b>Aléa</b> : phénomène dangereux qui peut se produire.<br><b>Enj
     title: 'Géographie : des ressources énergétiques sous pression',
     html: `
 <p><b>Thème 1, chapitre 2.</b> <b>Problématique</b> : comment répondre aux besoins énergétiques croissants des sociétés humaines sans pour autant nuire à l’environnement ?</p>
-${B('prop', '<b>Accroche</b> : l’<b>invasion de l’Ukraine par la Russie (24 février 2022)</b> a bouleversé le marché mondial de l’énergie. L’énergie est une <b>ressource vitale</b> : elle assure la survie de l’homme au quotidien (chauffage, ballon d’eau chaude, gazinière…).')}
+${B('prop', '<b>Accroche</b> : l’<b>invasion de l’Ukraine par la Russie (24 février 2022)</b> a bouleversé le marché mondial de l’énergie : l’UE achète beaucoup moins de gaz et de pétrole russes et le prix des hydrocarbures flambe. L’énergie est une <b>ressource vitale</b> : elle assure la survie de l’homme au quotidien (chauffage, ballon d’eau chaude, gazinière…).')}
 <h3>1. Des ressources énergétiques particulièrement convoitées</h3>
 <h4>A. Des ressources inégalement réparties</h4>
 <ul><li><b>Énergies fossiles</b> (pétrole, gaz, charbon) : réserves <b>inégalement réparties</b> ; le charbon est concentré dans <b>6 pays</b>, qui ont <b>82 %</b> des réserves mondiales.</li>
 <li><b>Commerce mondial</b> : les énergies fossiles sont vendues à l’échelle mondiale (charbon, gaz, pétrole).</li>
-<li><b>Énergie nucléaire</b> : un peu plus de <b>10 % de l’électricité mondiale</b>, utilisée surtout par les pays riches.</li>
+<li><b>Énergie nucléaire</b> : plus de <b>10 % de l’électricité mondiale</b>, utilisée dans une <b>quinzaine de pays</b> (chiffre du cours), principalement riches.</li>
 <li><b>Énergies renouvelables</b> : hydraulique, solaire, éolien, géothermie et biomasse, environ <b>10 %</b> de la production énergétique mondiale.</li>
-<li><b>Hausse de la consommation</b> : la demande énergétique a été multipliée par <b>3 environ entre 1970 et 2017</b> (de 5 à 13 milliards de tonnes équivalent pétrole).</li>
+<li><b>Hausse de la consommation</b> : la demande énergétique a presque <b>triplé entre 1970 et 2017</b> (de 5 à 13 milliards de tonnes équivalent pétrole).</li>
 <li><b>Une forte dépendance</b> : les sociétés restent <b>dépendantes des énergies fossiles</b>.</li></ul>
 <h4>B. L’accès aux énergies, un reflet du développement</h4>
 <ul><li><b>Accès inégal à l’électricité</b> : dans les pays du Nord, plus de <b>80 %</b> de la population y a accès.</li>
 <li><b>Niveaux de développement inégaux</b> : l’Amérique, l’Europe, la Russie et l’Océanie ont un <b>IDH élevé ou très élevé</b>.</li>
-<li><b>Développement moyen ou faible</b> : surtout en <b>Afrique subsaharienne</b> et en <b>Asie du Sud</b>, où une grande partie de la population n’a pas accès à l’électricité.</li>
+<li><b>Développement moyen</b> : surtout en <b>Afrique australe</b> et en <b>Asie du Sud</b>. <b>Développement faible</b> : surtout en <b>Afrique subsaharienne</b>, où l’accès à l’électricité est <b>inférieur à 40 %</b>.</li>
 <li><b>Lien entre développement et énergie</b> : plus un pays est développé, plus sa population a accès à l’énergie, grâce aux <b>moyens financiers</b> et aux <b>infrastructures</b>.</li></ul>
 <h3>2. Les ressources énergétiques, sources de tensions</h3>
 <h4>A. Des tensions économiques</h4>
 <ul><li><b>Hausse des prix</b> : plus de consommation et <b>épuisement des réserves</b>.</li>
 <li><b>Prix instables</b> : le prix du pétrole (en dollars) a été multiplié par <b>5 depuis 1971</b>, au rythme des crises économiques et géopolitiques (ex : 2008).</li>
 <li><b>Rôle des pays producteurs</b> : l’<b>OPEP</b> (Organisation des pays exportateurs de pétrole) et les grands producteurs (Russie, États-Unis, Arabie saoudite) contrôlent les quantités produites et <b>influencent les prix</b>.</li>
-<li><b>Grandes firmes pétrolières</b> : elles exploitent les gisements et vendent les carburants.</li>
-<li><b>Conséquences</b> : la hausse des prix de l’énergie <b>ralentit la croissance</b> des économies et <b>augmente l’inflation</b>. Ex de la France : en 2022, les carburants ont dépassé <b>2 € le litre</b>.</li></ul>
+<li><b>Grandes firmes pétrolières</b> : elles exploitent les gisements et vendent les carburants (<b>ExxonMobil, BP, Shell, Total, Gazprom</b>).</li>
+<li><b>Conséquences</b> : la hausse des prix de l’énergie <b>ralentit la croissance</b> des économies et <b>augmente l’inflation</b>. Ex de la France : en 2022, les carburants ont dépassé <b>2 € le litre</b> et l’inflation a atteint <b>5,6 %</b>.</li></ul>
 <h4>B. Des tensions géopolitiques</h4>
 <ul><li><b>Zones de tensions</b> : océan glacial <b>Arctique</b>, <b>Afrique du Nord</b>, <b>Moyen-Orient</b> et <b>mer de Chine</b>.</li>
 <li><b>Course aux ressources</b> : les firmes pétrolières cherchent à s’approprier les réserves d’énergie inexploitées.</li>
 <li><b>Forte concurrence</b> : les entreprises se disputent les <b>licences d’exploitation</b> accordées par les États.</li>
 <li><b>Espaces stratégiques</b> : les réserves sont dans le sous-sol des pays, dans leur <b>ZEE</b> ou dans les eaux internationales.</li>
-<li><b>Des tensions plutôt que des guerres</b> : les ressources énergétiques provoquent des <b>rivalités</b>, mais rarement des guerres à elles seules.</li></ul>
+<li><b>Des tensions plutôt que des guerres</b> : les ressources énergétiques provoquent des <b>rivalités</b>, mais ne sont pas forcément à l’origine des guerres.</li></ul>
+<p>Étude de cas du cours : l’<b>Arctique</b>, fragilité et attractivité.</p>
 <h4>C. Des tensions environnementales</h4>
 <ul><li><b>Changement climatique</b> : plus on consomme d’énergie (fossile), plus on émet de <b>CO₂</b>, ce qui accélère le réchauffement climatique.</li>
 <li><b>Principaux pollueurs</b> : Chine, États-Unis, Inde, Russie, Union européenne.</li>
 <li><b>Effets inégaux</b> : entre 2000 et 2017, les émissions ont baissé de <b>6 %</b> en Amérique du Nord et dans l’UE, mais augmenté ailleurs dans le monde.</li>
 <li><b>Objectif difficile</b> : limiter le réchauffement à <b>+1,5 °C</b> (accord de <b>Glasgow, COP26, 2021</b>).</li>
 <li><b>Désaccords entre États</b> : les pays d’Europe du Nord reprochent aux grandes puissances de ne pas faire assez d’efforts ; les <b>pays du Sud</b> demandent aux pays riches de <b>financer davantage</b> la lutte contre le réchauffement.</li></ul>
-${B('def', '<b>À retenir</b> : ressources <b>inégalement réparties</b> et accès <b>inégal</b> (lié au développement) ; trois types de tensions : <b>économiques</b> (prix, OPEP, inflation), <b>géopolitiques</b> (Arctique, Moyen-Orient, mer de Chine, ZEE), <b>environnementales</b> (CO₂, +1,5 °C, COP26).')}`,
+<h3>3. Une transition énergétique encore difficile et incomplète</h3>
+<h4>A. Une baisse de la consommation des énergies fossiles ?</h4>
+<ul><li>La <b>part</b> du pétrole baisse (<b>41 % en 1965 → 31 % en 2016</b>), celle du charbon aussi (<b>38 % → 28 %</b>) ; celle du <b>gaz augmente</b> (17 % → 21 %).</li>
+<li>Mais les <b>volumes</b> consommés augmentent : pétrole <b>3 333 Mtep en 1990 → 4 357 Mtep en 2020</b> (dépendance des grandes puissances, croissance économique).</li>
+<li>La consommation de gaz a <b>doublé</b> grâce au <b>gaz de schiste</b> (États-Unis, Canada), malgré ses conséquences environnementales.</li></ul>
+${B('warn', 'Même si la <b>part</b> de certaines énergies fossiles diminue, leur <b>consommation mondiale</b> continue d’augmenter.')}
+<h4>B. Une très faible part pour les énergies renouvelables</h4>
+<ul><li>Elles couvrent seulement <b>15 % des besoins</b> mondiaux en 2020, mais leur production a été <b>multipliée par 100</b> entre 2000 et 2018.</li>
+<li>Production concentrée : États-Unis, Canada, Brésil, UE, Chine, Inde, Japon.</li>
+<li>L’<b>éolien</b> se développe au début des années 2000, puis le <b>solaire</b> dans les années 2010, grâce aux aides financières et aux politiques publiques.</li>
+<li>Limites : les éoliennes causent une pollution visuelle et sonore (sur terre et en mer). Étude de cas du cours : les <b>États-Unis</b>.</li></ul>
+<h4>C. La recherche d’une meilleure efficacité énergétique</h4>
+<ul><li>Échelle <b>mondiale</b> : accords internationaux (COP26, Glasgow, 2021). Échelle <b>nationale</b> : campagnes de sensibilisation. Échelle <b>locale</b> : subventions pour la <b>rénovation énergétique</b> des logements.</li>
+<li>Limites : engagements de la COP26 <b>insuffisants</b> pour +1,5 °C d’ici 2100, habitudes difficiles à changer, rénovations pas encore généralisées.</li></ul>
+${B('def', '<b>À retenir</b> : ressources <b>inégalement réparties</b> et accès <b>inégal</b> (lié au développement) ; trois types de tensions : <b>économiques</b> (prix, OPEP, inflation), <b>géopolitiques</b> (Arctique, Moyen-Orient, mer de Chine, ZEE), <b>environnementales</b> (CO₂, +1,5 °C, COP26). Une <b>transition énergétique</b> en cours mais incomplète : le défi est de répondre à des besoins croissants en réduisant les fossiles et en augmentant les renouvelables.')}`,
     cards: [
       ['Problématique du chapitre énergie', 'Comment répondre aux besoins énergétiques croissants des sociétés sans nuire à l’environnement ?'],
       ['Événement de 2022 qui a bouleversé le marché de l’énergie', 'L’invasion de l’Ukraine par la Russie (24 février 2022)'],
@@ -2411,6 +2460,186 @@ ${B('prop', '<b>Astuce</b> : les trois calculs d’évolution d’un nombre se d
   ],
 };
 SES_CH.push(SES_SCI, SES_CALC);
+// Compléments tirés des diaporamas d'histoire-géo (cartes et QCM ajoutés aux chapitres existants)
+const HG_ADD = {
+  'hg-period': {
+    cards: [
+      ['Belle Époque', '1900-1914 : expression née après la Première Guerre mondiale'],
+      ['Début du XXe siècle pour les historiens', '1914, début de la Grande Guerre'],
+      ['Outil essentiel pour situer les périodes', 'La frise chronologique'],
+    ],
+    qcm: [
+      { q: 'L’expression « Belle Époque » (1900-1914) est apparue :', o: ['après la Première Guerre mondiale', 'en 1900', 'au Moyen Âge', 'pendant la Révolution française'], a: 0, e: 'Les noms d’époques sont donnés après coup.' },
+      { q: 'Pour les historiens, le XXe siècle commence vraiment en :', o: ['1914', '1901', '1900', '1945'], a: 0, e: 'Début de la Grande Guerre : une rupture militaire.' },
+      { q: 'Quand la périodisation se met-elle en place ?', o: ['Au XIXe siècle', 'Dans l’Antiquité', 'Au Moyen Âge', 'En 1945'], a: 0, e: 'Par besoin pratique (travail, fêtes religieuses).' },
+    ],
+  },
+  'hg-athenes': {
+    cards: [
+      ['Ostracisme', 'Vote permettant de bannir un citoyen jugé dangereux pour la démocratie'],
+      ['Qui participe à la vie politique à Athènes ?', 'Les citoyens : hommes libres de plus de 18 ans, nés de parents athéniens'],
+    ],
+    qcm: [
+      { q: 'L’ostracisme permet de :', o: ['bannir un citoyen jugé dangereux pour la démocratie', 'élire les stratèges', 'tirer au sort la Boulè', 'déclarer la guerre aux Perses'], a: 0, e: 'Un vote de l’Ecclésia.' },
+      { q: 'Qui est exclu de la vie politique athénienne ?', o: ['Les femmes, les esclaves et les métèques', 'Les stratèges', 'Les citoyens pauvres', 'Les hommes de plus de 18 ans'], a: 0, e: 'Seuls les citoyens masculins libres participent.' },
+    ],
+  },
+  'hg-rome': {
+    cards: [
+      ['Res publica', '« Chose publique » : la République romaine, gouvernée par le Sénat au nom du peuple'],
+      ['Pourquoi la République entre-t-elle en crise ?', 'Les conquêtes rendent l’immense territoire difficile à gouverner et enrichissent des généraux rivaux'],
+      ['Princeps', '« Le premier » des citoyens : titre d’Octave-Auguste'],
+      ['Cité de droit latin', 'Seuls les anciens magistrats deviennent citoyens romains'],
+      ['Cité pérégrine', 'Habitants libres mais sujets de l’empereur, pas citoyens'],
+    ],
+    qcm: [
+      { q: 'Quelle bataille fait d’Octave le seul maître de Rome ?', o: ['Actium (31 av. J.-C.)', 'Marathon (490 av. J.-C.)', 'Salamine (480 av. J.-C.)', 'Chéronée (338 av. J.-C.)'], a: 0, e: 'Il bat Marc Antoine et met fin à la République.' },
+      { q: 'Pendant la République, Rome est gouvernée par :', o: ['le Sénat au nom du peuple', 'un empereur', 'l’Ecclésia', 'un roi'], a: 0, e: 'Res publica = « chose publique ».' },
+      { q: 'Dans une cité de droit latin :', o: ['seuls les anciens magistrats deviennent citoyens', 'tous les hommes libres sont citoyens', 'personne n’est citoyen', 'seuls les soldats sont citoyens'], a: 0, e: 'Droit romain : tous citoyens ; pérégrine : sujets.' },
+      { q: 'Comment un soldat auxiliaire obtient-il la citoyenneté romaine ?', o: ['Après son service dans l’armée', 'À sa naissance', 'En payant un tribut', 'Jamais'], a: 0, e: 'L’armée diffuse la citoyenneté.' },
+      { q: 'Quelle était la rivalité majeure à la fin de la République ?', o: ['Marc Antoine contre Octave', 'Périclès contre Clisthène', 'Rome contre Sparte', 'Constantin contre Théodose'], a: 0, e: 'Elle se termine à Actium en 31 av. J.-C.' },
+    ],
+  },
+  'hg-medit': {
+    cards: [
+      ['Villes qui dominent le commerce méditerranéen', 'Venise, Gênes, Pise'],
+      ['Comptoir', 'Établissement commercial dans un port étranger (Constantinople, Alexandrie, Tunis, Acre, Antioche)'],
+      ['Produits de luxe importés', 'Épices, soie, pierres précieuses'],
+      ['Où sont revendues les marchandises ?', 'Foires de Champagne, villes du Rhin (Strasbourg)'],
+      ['Auteurs grecs traduits en arabe', 'Aristote, Euclide, Pythagore'],
+      ['1142', 'Première traduction latine du Coran'],
+      ['Chapelle palatine de Palerme', 'Syncrétisme : plan en croix (chrétien), mosaïques dorées (byzantines), décors géométriques en marbre (musulmans)'],
+      ['Après 1212, quel royaume reste musulman ?', 'Le royaume de Grenade (jusqu’en 1492)'],
+    ],
+    qcm: [
+      { q: 'Quelles villes dominent le commerce en Méditerranée à partir du XIe siècle ?', o: ['Venise, Gênes, Pise', 'Rome, Paris, Londres', 'Bagdad, Le Caire, Cordoue', 'Athènes, Sparte, Corinthe'], a: 0, e: 'Les villes italiennes signent des accords avec Byzantins et musulmans.' },
+      { q: 'Aux XIIe-XIIIe siècles, quelle civilisation est affaiblie ?', o: ['L’Empire byzantin', 'L’Occident chrétien', 'Le monde musulman', 'Aucune'], a: 0, e: 'Occident chrétien et monde musulman sont en expansion.' },
+      { q: 'Les musulmans traduisent les œuvres grecques :', o: ['du grec vers l’arabe', 'du latin vers le grec', 'de l’arabe vers le chinois', 'ils ne les traduisent pas'], a: 0, e: 'Puis Tolède et Palerme les traduisent en latin.' },
+      { q: 'Dans la chapelle palatine de Palerme, les mosaïques dorées sont d’influence :', o: ['byzantine', 'musulmane', 'romaine antique', 'grecque antique'], a: 0, e: 'Plan en croix = chrétien ; marbre géométrique = musulman.' },
+      { q: 'Les marchandises de Méditerranée sont revendues :', o: ['dans les foires de Champagne', 'uniquement à Venise', 'en Amérique', 'à Athènes'], a: 0, e: 'Et dans les villes du Rhin comme Strasbourg.' },
+      { q: 'Le sac de Constantinople (1204) provoque :', o: ['la rupture définitive entre chrétiens d’Orient et d’Occident', 'la fin de la Reconquista', 'la création des États latins', 'la prise de Jérusalem par Saladin'], a: 0, e: '4e croisade.' },
+    ],
+  },
+  'hg-risques': {
+    cards: [
+      ['Point chaud', 'Zone volcanique à l’intérieur d’une plaque (ex : Hawaï)'],
+      ['Volcan explosif vs effusif', 'Explosif : très dangereux (mont Saint Helens). Effusif : coulées de lave, moins dangereux (Piton de la Fournaise)'],
+      ['Exemple d’épidémie tropicale', 'Le paludisme, transmis par les moustiques'],
+      ['Régions les plus vulnérables', 'Afrique subsaharienne, Moyen-Orient, Asie du Sud'],
+      ['Exemple d’intérêts divergents face au climat', 'Retrait des États-Unis de l’accord de Paris annoncé par Donald Trump en 2017'],
+    ],
+    qcm: [
+      { q: 'Hawaï est un exemple de :', o: ['point chaud', 'ceinture de feu', 'risque industriel', 'cyclone'], a: 0, e: 'Volcanisme à l’intérieur d’une plaque.' },
+      { q: 'Le Piton de la Fournaise (La Réunion) est un volcan :', o: ['effusif', 'explosif', 'éteint', 'sous-marin uniquement'], a: 0, e: 'Coulées de lave, moins dangereux.' },
+      { q: 'Le paludisme est :', o: ['une épidémie transmise par les moustiques', 'une pandémie mondiale comme le Covid-19', 'un risque industriel', 'un risque climatique'], a: 0, e: 'Favorisé par les conditions tropicales.' },
+      { q: 'En 2017, Donald Trump annonce le retrait des États-Unis :', o: ['de l’accord de Paris', 'de l’OPEP', 'de la COP26', 'de l’ONU'], a: 0, e: 'Exemple d’intérêts économiques qui freinent l’action climatique.' },
+      { q: 'Avec le temps, après une catastrophe :', o: ['la mémoire du risque peut diminuer', 'le risque disparaît', 'l’aléa devient nul', 'la vulnérabilité augmente toujours'], a: 0, e: 'D’où l’importance de l’éducation.' },
+    ],
+  },
+  'hg-energie': {
+    cards: [
+      ['Part du pétrole dans la consommation (1965 → 2016)', '41 % → 31 %'],
+      ['Énergie fossile dont la part augmente', 'Le gaz (17 % → 21 %), grâce au gaz de schiste'],
+      ['Part des renouvelables en 2020', 'Environ 15 % des besoins énergétiques mondiaux'],
+      ['Grandes firmes pétrolières', 'ExxonMobil, BP, Shell, Total, Gazprom'],
+      ['Inflation en France en 2022', '5,6 % (carburants au-dessus de 2 €/L)'],
+      ['Accès à l’électricité en Afrique subsaharienne', 'Moins de 40 % de la population'],
+      ['Efficacité énergétique à 3 échelles', 'Mondiale : accords (COP26) ; nationale : sensibilisation ; locale : subventions pour la rénovation'],
+    ],
+    qcm: [
+      { q: 'Entre 1965 et 2016, la part du pétrole dans la consommation mondiale :', o: ['baisse (41 % → 31 %)', 'augmente (31 % → 41 %)', 'reste stable', 'tombe à 0'], a: 0, e: 'Mais les volumes consommés augmentent.' },
+      { q: 'Quelle énergie fossile voit sa part augmenter ?', o: ['Le gaz', 'Le charbon', 'Le pétrole', 'Aucune'], a: 0, e: 'Essor du gaz de schiste aux États-Unis et au Canada.' },
+      { q: 'En 2020, les renouvelables couvrent environ :', o: ['15 % des besoins mondiaux', '50 %', '80 %', '1 %'], a: 0, e: 'Production multipliée par 100 entre 2000 et 2018.' },
+      { q: 'Laquelle n’est PAS une grande firme pétrolière ?', o: ['Airbus', 'ExxonMobil', 'Total', 'Gazprom'], a: 0, e: 'Les firmes citées : ExxonMobil, BP, Shell, Total, Gazprom.' },
+      { q: 'Subventionner la rénovation énergétique des logements se fait à l’échelle :', o: ['locale', 'mondiale', 'continentale', 'aucune'], a: 0, e: 'Mondiale : accords ; nationale : campagnes de sensibilisation.' },
+      { q: 'Pourquoi la transition énergétique est-elle incomplète ?', o: ['Engagements insuffisants, habitudes difficiles à changer, rénovations rares', 'Parce qu’il n’y a plus de pétrole', 'Parce que les renouvelables n’existent pas', 'Parce que tous les pays sont d’accord'], a: 0, e: 'Les engagements de la COP26 ne suffisent pas pour +1,5 °C.' },
+    ],
+  },
+};
+HG_CH.forEach(c => { const a = HG_ADD[c.id]; if (a) { c.cards.push(...a.cards); c.qcm.push(...a.qcm); } });
+
+// ---------- DST commun de physique-chimie du 15 décembre ----------
+const PC_DST = {
+  id: 'pc-dst', short: 'DST du 15 décembre', icon: 'DST', color: '#E84118',
+  title: 'DST commun : espèces chimiques, solutions aqueuses, le son',
+  html: `
+${B('warn', '<b>Consignes du professeur</b> : maîtriser les <b>relations mathématiques</b>, les <b>conversions d’unités</b> et les <b>protocoles expérimentaux</b>. Apprendre les définitions ne suffit pas : il faut raisonner, justifier et se débrouiller seul. <b>Calculatrice indispensable.</b> Revois aussi tes exercices corrigés et tes TP.')}
+<h3>Ce qu’il faut savoir (liste du professeur)</h3>
+<table class="tbl"><tr><th>Chapitre</th><th>Notions</th></tr>
+<tr><td><b>1. Identification des espèces chimiques</b></td><td>Corps purs et mélanges · tests d’identification · masse volumique et conversions · chromatographie</td></tr>
+<tr><td><b>2. Composition des solutions aqueuses</b></td><td>Soluté, solvant, solution · concentration massique · masse volumique ≠ concentration massique · calculs de dissolution et de dilution · protocoles et choix de la verrerie</td></tr>
+<tr><td><b>3. Émission et perception du son</b></td><td>Émission et propagation · période, fréquence, lecture de graphique · hauteur, timbre, intensité · audible, infrasons, ultrasons · vitesse du son</td></tr></table>
+<h3>1. Les formules à connaître</h3>
+<table class="tbl"><tr><th>Grandeur</th><th>Formule</th><th>Unités</th></tr>
+<tr><td>Masse volumique</td><td><b>ρ = m / V</b></td><td>g/mL, g/L, kg/m³</td></tr>
+<tr><td>Densité</td><td><b>d = ρ / ρ<sub>eau</sub></b></td><td>sans unité</td></tr>
+<tr><td>Concentration massique</td><td><b>C<sub>m</sub> = m<sub>soluté</sub> / V<sub>solution</sub></b></td><td>g/L</td></tr>
+<tr><td>Dilution</td><td><b>C<sub>0</sub> × V<sub>0</sub> = C<sub>1</sub> × V<sub>1</sub></b></td><td>la masse de soluté se conserve</td></tr>
+<tr><td>Facteur de dilution</td><td><b>F = C<sub>0</sub> / C<sub>1</sub> = V<sub>1</sub> / V<sub>0</sub></b></td><td>sans unité, F &gt; 1</td></tr>
+<tr><td>Fréquence</td><td><b>f = 1 / T</b></td><td>f en Hz, T en s</td></tr>
+<tr><td>Vitesse</td><td><b>v = d / Δt</b></td><td>m/s, d en m, Δt en s</td></tr></table>
+${B('def', '<b>Masse volumique ≠ concentration massique</b> : ρ = masse de la <b>solution</b> / volume de solution ; C<sub>m</sub> = masse du <b>soluté</b> / volume de solution. Les deux s’expriment en g/L mais ne mesurent pas la même chose.')}
+<h3>2. Les conversions</h3>
+<ul><li>Volumes : <b>1 L = 1 dm³ = 1 000 mL = 1 000 cm³</b> ; 1 mL = 1 cm³ ; <b>1 m³ = 1 000 L</b>.</li>
+<li>Masses : 1 kg = 1 000 g ; 1 g = 1 000 mg.</li>
+<li>Masse volumique : <b>1 g/mL = 1 g/cm³ = 1 kg/L = 1 000 g/L = 1 000 kg/m³</b>. Eau : ρ = 1,0 g/mL.</li>
+<li>Temps et fréquence : 1 ms = 0,001 s ; 1 kHz = 1 000 Hz.</li></ul>
+${B('warn', 'Toujours <b>convertir avant de calculer</b> : V en L pour avoir C<sub>m</sub> en g/L, T en s pour avoir f en Hz.')}
+<h3>3. Les tests d’identification</h3>
+<table class="tbl"><tr><th>Espèce</th><th>Test</th><th>Résultat positif</th></tr>
+<tr><td>Eau</td><td>sulfate de cuivre anhydre (blanc)</td><td>devient <b>bleu</b></td></tr>
+<tr><td>Dioxyde de carbone</td><td>eau de chaux</td><td><b>se trouble</b></td></tr>
+<tr><td>Dioxygène</td><td>bûchette incandescente</td><td><b>se rallume</b></td></tr>
+<tr><td>Dihydrogène</td><td>flamme</td><td>petite <b>détonation</b></td></tr></table>
+<p>Un <b>corps pur</b> se reconnaît à ses caractéristiques physiques (température de fusion ou d’ébullition constante, masse volumique). Un <b>mélange</b> contient plusieurs espèces : homogène (une seule phase) ou hétérogène.</p>
+<h3>4. La chromatographie (CCM)</h3>
+<ul><li>Ligne de dépôt au <b>crayon</b>, au-dessus du niveau de l’<b>éluant</b> ; l’éluant monte par capillarité.</li>
+<li>Une espèce <b>pure</b> donne <b>une seule tache</b>. Deux taches à la <b>même hauteur</b> = même espèce : on identifie en comparant avec des références.</li></ul>
+<h3>5. Protocoles et verrerie</h3>
+<p><b>Dissolution</b> (préparer V d’une solution de concentration C<sub>m</sub>) : calculer m = C<sub>m</sub> × V ; peser m avec une <b>balance</b> (coupelle, spatule) ; verser dans une <b>fiole jaugée</b> avec un entonnoir et rincer ; remplir aux 3/4 d’eau distillée, agiter pour dissoudre ; compléter <b>jusqu’au trait de jauge</b> ; boucher et homogénéiser.</p>
+<p><b>Dilution</b> : calculer V<sub>0</sub> = C<sub>1</sub> × V<sub>1</sub> / C<sub>0</sub> ; prélever V<sub>0</sub> de solution mère avec une <b>pipette jaugée</b> (et une propipette) ; verser dans une <b>fiole jaugée</b> de volume V<sub>1</sub> ; compléter à l’eau distillée jusqu’au trait de jauge ; boucher et homogénéiser.</p>
+${B('def', '<b>Choix de la verrerie</b> : pour un volume <b>précis</b>, on utilise la <b>pipette jaugée</b> (prélever) et la <b>fiole jaugée</b> (préparer). Le bécher et l’éprouvette graduée ne sont <b>pas assez précis</b>.')}
+<h3>6. Le son</h3>
+<ul><li>Un son est produit par un objet qui <b>vibre</b> ; il se propage dans un <b>milieu matériel</b>, <b>pas dans le vide</b>. Vitesse dans l’air ≈ <b>340 m/s</b> ; plus rapide dans l’eau et les solides.</li>
+<li>Sur un graphique : mesurer <b>plusieurs périodes</b> puis diviser, pour plus de précision ; puis f = 1 / T.</li>
+<li><b>Hauteur</b> ↔ fréquence (aigu = f élevée) ; <b>timbre</b> ↔ forme du signal ; <b>intensité</b> ↔ amplitude, niveau sonore en <b>dB</b> (sonomètre).</li>
+<li><b>Audible</b> : 20 Hz à 20 kHz ; <b>infrasons</b> &lt; 20 Hz ; <b>ultrasons</b> &gt; 20 kHz.</li></ul>`,
+  cards: [
+    ['Masse volumique', 'ρ = m / V'],
+    ['Concentration massique', 'Cm = m(soluté) / V(solution), en g/L'],
+    ['Différence ρ et Cm', 'ρ : masse de la solution / volume ; Cm : masse du soluté / volume de solution'],
+    ['Relation de dilution', 'C0 × V0 = C1 × V1 (la masse de soluté se conserve)'],
+    ['Facteur de dilution', 'F = C0 / C1 = V1 / V0'],
+    ['1 g/mL en kg/m³', '1 000 kg/m³'],
+    ['1 m³ en L', '1 000 L'],
+    ['Verrerie pour prélever un volume précis', 'La pipette jaugée'],
+    ['Verrerie pour préparer une solution de volume précis', 'La fiole jaugée'],
+    ['Test du dioxyde de carbone', 'L’eau de chaux se trouble'],
+    ['Test de l’eau', 'Le sulfate de cuivre anhydre devient bleu'],
+    ['Infrasons et ultrasons', 'Infrasons < 20 Hz ; ultrasons > 20 kHz'],
+    ['Relation fréquence-période', 'f = 1 / T (f en Hz, T en s)'],
+    ['Vitesse du son dans l’air', 'Environ 340 m/s'],
+  ],
+  qcm: [
+    { q: 'On dissout 5 g de sel dans 250 mL de solution. Cm vaut :', o: ['20 g/L', '1,25 g/L', '50 g/L', '0,02 g/L'], a: 0, e: 'Cm = 5 / 0,250 = 20 g/L (V en L).' },
+    { q: 'Pour prélever précisément 10,0 mL de solution mère, on utilise :', o: ['une pipette jaugée', 'un bécher', 'une éprouvette graduée', 'un erlenmeyer'], a: 0, e: 'La verrerie jaugée est la plus précise.' },
+    { q: 'On dilue 10 fois une solution à 50 g/L. La concentration de la solution fille est :', o: ['5 g/L', '500 g/L', '60 g/L', '40 g/L'], a: 0, e: 'C1 = C0 / F = 50 / 10.' },
+    { q: 'Pour préparer 100 mL à 2 g/L à partir d’une solution à 20 g/L, on prélève :', o: ['10 mL', '1 mL', '20 mL', '50 mL'], a: 0, e: 'V0 = C1 × V1 / C0 = 2 × 100 / 20.' },
+    { q: '0,8 g/mL vaut :', o: ['800 kg/m³', '0,8 kg/m³', '8 kg/m³', '80 kg/m³'], a: 0, e: '1 g/mL = 1 000 kg/m³.' },
+    { q: 'Un liquide de 50 mL a une masse de 40 g. Sa masse volumique est :', o: ['0,80 g/mL', '1,25 g/mL', '2 000 g/mL', '90 g/mL'], a: 0, e: 'ρ = m / V = 40 / 50.' },
+    { q: 'La masse volumique d’une solution et sa concentration massique :', o: ['ne mesurent pas la même masse', 'sont toujours égales', 'n’ont pas d’unité', 'ne dépendent pas du volume'], a: 0, e: 'ρ : masse de solution ; Cm : masse de soluté.' },
+    { q: 'L’eau de chaux qui se trouble prouve la présence de :', o: ['dioxyde de carbone', 'dioxygène', 'eau', 'dihydrogène'], a: 0, e: 'Test caractéristique du CO₂.' },
+    { q: 'En CCM, une espèce pure donne :', o: ['une seule tache', 'deux taches', 'aucune tache', 'une tache sur la ligne de dépôt seulement'], a: 0, e: 'Un mélange donne plusieurs taches.' },
+    { q: 'Sur un oscillogramme, 4 périodes durent 8 ms. La fréquence est :', o: ['500 Hz', '2 Hz', '0,5 Hz', '2 000 Hz'], a: 0, e: 'T = 2 ms = 0,002 s ; f = 1 / 0,002.' },
+    { q: 'Un son de 30 kHz est :', o: ['un ultrason', 'un infrason', 'un son audible grave', 'un son audible aigu'], a: 0, e: 'Au-dessus de 20 kHz.' },
+    { q: 'Le timbre d’un son dépend :', o: ['de la forme du signal', 'de sa fréquence uniquement', 'de son amplitude uniquement', 'de la vitesse du son'], a: 0, e: 'Hauteur ↔ fréquence ; intensité ↔ amplitude.' },
+    { q: 'Le son ne se propage pas :', o: ['dans le vide', 'dans l’eau', 'dans l’air', 'dans les solides'], a: 0, e: 'Il a besoin d’un milieu matériel.' },
+    { q: 'Dans une dissolution, la dernière étape avant d’homogénéiser est :', o: ['compléter jusqu’au trait de jauge', 'peser le soluté', 'chauffer la solution', 'filtrer'], a: 0, e: 'Puis on bouche et on retourne la fiole.' },
+  ],
+};
+PC_CH.unshift(PC_DST);
+const DSTS = [{ subj: 'pc', date: '2026-12-15', title: 'DST commun de physique-chimie', chap: 'pc-dst', chaps: ['pc-dst', 'pc-especes', 'pc-solutions', 'pc-son'],
+  points: ['Identification des espèces chimiques', 'Composition des solutions aqueuses', 'Émission et perception du son'] }];
 FR_CH.push(METH.fr); SES_CH.push(METH.ses); PC_CH.push(METH.pc); SNT_CH.push(METH.snt);
 
 const FR_DISSERT = {
