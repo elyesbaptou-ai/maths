@@ -291,8 +291,14 @@ function autoCheck(q, given) {
   const gb = bare(g);
   return words.filter(w => gb.includes(w)).length / words.length >= 0.7;
 }
-const cardQ = (c, [f, b]) => ({ chap: c.id, subj: c.subj, title: 'Restitution · ' + c.short, type: 'open', short: true, auto: true,
-  prompt: `<b>${f}</b><br><small class="muted">Réponds de mémoire, puis compare avec la correction.</small>`, answerText: b, explain: b });
+// Question de cours : 4 propositions, les fausses sont les réponses d'autres cartes du même chapitre.
+function cardQ(c, [f, b]) {
+  const others = shuffle([...new Set(c.cards.map(x => x[1]).filter(x => x !== b))]).slice(0, 3);
+  if (others.length < 3) return { chap: c.id, subj: c.subj, title: 'Question de cours · ' + c.short, type: 'open', short: true, auto: true,
+    prompt: `<b>${f}</b><br><small class="muted">Réponds de mémoire, puis compare avec la correction.</small>`, answerText: b, explain: b };
+  return { chap: c.id, subj: c.subj, title: 'Question de cours · ' + c.short, type: 'choice',
+    prompt: `<b>${f}</b><br><small class="muted">Choisis la bonne réponse.</small>`, choices: shuffle([b, ...others]), answer: b, answerText: b, explain: steps([b]) };
+}
 const exoQ = (c, e) => ({ chap: c.id, subj: c.subj, title: 'Exercice · ' + c.short, type: 'open', short: !!e.k, keys: e.k,
   prompt: `<b>${e.q}</b>`, answerText: e.k ? e.r : 'voir le corrigé', explain: e.r });
 const exosOf = c => (typeof EXOS !== 'undefined' && EXOS[c.id]) || [];
