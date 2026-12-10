@@ -32,5 +32,20 @@
     "date": "2027-01-14",
     "title": "dm",
     "note": ""
+  },
+  {
+    "id": "mxhq35v2",
+    "type": "Évaluation",
+    "subj": [
+      "ses"
+    ],
+    "chap": [
+      "ses-eval",
+      "ses-marche",
+      "ses-calculs"
+    ],
+    "date": "2026-12-11",
+    "title": "",
+    "note": ""
   }
 ]
