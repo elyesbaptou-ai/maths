@@ -2640,6 +2640,86 @@ ${B('def', '<b>Choix de la verrerie</b> : pour un volume <b>précis</b>, on util
 PC_CH.unshift(PC_DST);
 const DSTS = [{ subj: 'pc', date: '2026-12-15', title: 'DST commun de physique-chimie', chap: 'pc-dst', chaps: ['pc-dst', 'pc-especes', 'pc-solutions', 'pc-son'],
   points: ['Identification des espèces chimiques', 'Composition des solutions aqueuses', 'Émission et perception du son'] }];
+
+const SES_EVAL = {
+  id: 'ses-eval', short: 'Éval du 11 décembre', icon: 'Év', color: '#0984E3',
+  title: 'Éval de SES : formules, courbes, raisonnement et cours',
+  html: `
+${B('warn', 'Le professeur a annoncé : <b>des formules</b>, <b>des courbes à faire</b>, <b>du raisonnement</b> et <b>du cours</b>. Prends une règle et un crayon pour les graphiques, et une calculatrice.')}
+<h3>1. Les formules</h3>
+<table class="tbl"><tr><th>Question</th><th>Calcul</th><th>Phrase</th></tr>
+<tr><td>Part, %, poids (1 année)</td><td><b>Élément / Ensemble × 100</b></td><td>« En 2013, en France, X représente 30,2 % de Y. »</td></tr>
+<tr><td>Évolution d’une part (2 %)</td><td><b>% arrivée − % départ</b></td><td>en <b>points de %</b>, jamais en %</td></tr>
+<tr><td>Évolution d’un nombre</td><td><b>(VA − VD) / VD × 100</b></td><td>« a augmenté de 52 % »</td></tr>
+<tr><td>Multiplié par</td><td><b>CM = VA / VD</b></td><td>« a été multiplié par 1,52 »</td></tr>
+<tr><td>Indice base 100</td><td><b>VA / VD × 100</b></td><td>« s’il y avait eu 100…, il y en aurait 152 »</td></tr>
+<tr><td>Signification d’un chiffre</td><td>pas de calcul</td><td>source + date + lieu + qui/quoi + chiffre et unité</td></tr></table>
+<p>Liens : CM = 1 + TV/100 ; TV = (CM − 1) × 100 ; indice = CM × 100. Un TV négatif est une baisse.</p>
+<h3>2. Les courbes à faire : offre et demande</h3>
+<p><b>Construire le graphique à partir d’un tableau</b> :</p>
+<ul><li><b>Titre</b>, puis les axes : <b>prix en ordonnée</b> (vertical), <b>quantité en abscisse</b> (horizontal), avec les <b>unités</b>.</li>
+<li>Une <b>échelle régulière</b> sur chaque axe ; place chaque point (quantité, prix) à la règle puis relie-les.</li>
+<li><b>Nomme</b> chaque courbe : la <b>demande est décroissante</b>, l’<b>offre est croissante</b>.</li>
+<li>L’<b>équilibre</b> E est au croisement : trace les pointillés vers les axes et lis <b>P*</b> et <b>Q*</b>.</li>
+<li>Pour une <b>taxe</b> sur les producteurs : l’offre se déplace vers la <b>gauche</b> (vers le haut) ; pour une <b>subvention</b>, vers la <b>droite</b>. Trace la nouvelle courbe en pointillés et compare E et E’.</li></ul>
+<p>Exemple : D = 100, 80, 60, 40, 20 et O = 20, 40, 60, 80, 100 pour des prix de 1 à 5 € ; taxe de 1 € par unité.</p>
+<svg viewBox="0 0 420 270" style="width:100%;max-width:460px;display:block;margin:10px 0" font-size="11" fill="currentColor">
+<line x1="60" y1="230" x2="395" y2="230" stroke="currentColor"/><line x1="60" y1="230" x2="60" y2="8" stroke="currentColor"/>
+<text x="395" y="250" text-anchor="end">Quantité</text><text x="66" y="14">Prix (€)</text>
+<text x="52" y="198" text-anchor="end">1</text><text x="52" y="162" text-anchor="end">2</text><text x="52" y="126" text-anchor="end">3</text><text x="52" y="90" text-anchor="end">4</text><text x="52" y="54" text-anchor="end">5</text>
+<text x="112" y="244" text-anchor="middle">20</text><text x="164" y="244" text-anchor="middle">40</text><text x="216" y="244" text-anchor="middle">60</text><text x="268" y="244" text-anchor="middle">80</text><text x="320" y="244" text-anchor="middle">100</text>
+<polyline points="320,194 112,50" fill="none" stroke="#0984E3" stroke-width="2.5"/>
+<polyline points="112,194 320,50" fill="none" stroke="#E17055" stroke-width="2.5"/>
+<polyline points="86,176 294,32" fill="none" stroke="#E17055" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="60" y1="122" x2="216" y2="122" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/><line x1="216" y1="122" x2="216" y2="230" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/>
+<circle cx="216" cy="122" r="4"/><circle cx="190" cy="104" r="4"/>
+<text x="118" y="54" fill="#0984E3">Demande</text>
+<text x="316" y="44" fill="#E17055" text-anchor="end">Offre</text>
+<text x="290" y="26" fill="#E17055" text-anchor="end">Offre avec taxe</text>
+<text x="224" y="136">E (3 € ; 60)</text><text x="182" y="96" text-anchor="end">E' (3,50 € ; 50)</text>
+</svg>
+${B('prop', 'Lecture : sans taxe, P* = 3 € et Q* = 60. Avec la taxe, le prix monte à 3,50 € et la quantité échangée baisse à 50.')}
+<h3>3. Le raisonnement</h3>
+<p>Un raisonnement en SES est une <b>chaîne de causes et de conséquences</b> : chaque maillon est relié par « donc », « ce qui entraîne », « par conséquent ».</p>
+<ul><li><b>Pénurie</b> (D &gt; O) → les acheteurs sont prêts à payer plus → le <b>prix monte</b> → la demande baisse et l’offre augmente → retour à l’<b>équilibre</b>.</li>
+<li><b>Surplus</b> (O &gt; D) → les vendeurs baissent leurs prix → la demande augmente et l’offre baisse → équilibre. C’est l’<b>autorégulation</b> du marché (Walras).</li>
+<li><b>Taxe</b> → produire coûte plus cher → l’offre diminue → le prix d’équilibre monte → la quantité échangée baisse.</li>
+<li><b>Socialisation</b> : milieu social → normes et valeurs transmises (famille, école) → goûts et pratiques différents (alimentation, loisirs).</li></ul>
+${B('def', 'Méthode <b>AEI</b> pour rédiger : <b>Affirmer</b> l’idée avec le vocabulaire du cours, <b>Expliquer</b> le mécanisme, <b>Illustrer</b> avec un chiffre ou un exemple du document.')}
+<h3>4. Le cours à savoir</h3>
+<ul><li><b>Économie / sociologie</b> : objets, méthodes, raisonnement <b>hypothético-déductif</b> / <b>inductif</b>, <b>homo œconomicus</b> / <b>homo sociologicus</b>.</li>
+<li><b>Marché</b> : modèle, hypothèses (concurrence, rationalité), monopole / duopole / concurrence, offre, demande, équilibre, taxe, subvention.</li>
+<li><b>Socialisation</b> : normes, valeurs, primaire / secondaire, instances, Durkheim et le fait social, socialisation différenciée.</li></ul>`,
+  cards: [
+    ['Axe des ordonnées d’un graphique offre / demande', 'Le prix'],
+    ['Axe des abscisses d’un graphique offre / demande', 'La quantité'],
+    ['Forme de la courbe de demande', 'Décroissante : plus le prix monte, moins on achète'],
+    ['Forme de la courbe d’offre', 'Croissante : plus le prix monte, plus on produit'],
+    ['Lire l’équilibre sur le graphique', 'Au croisement des courbes : pointillés vers les axes pour lire P* et Q*'],
+    ['Effet d’une taxe sur la courbe d’offre', 'Elle se déplace vers la gauche : prix ↑, quantité ↓'],
+    ['Effet d’une subvention sur la courbe d’offre', 'Elle se déplace vers la droite : prix ↓, quantité ↑'],
+    ['Que se passe-t-il en cas de pénurie (D > O) ?', 'Le prix monte, la demande baisse, l’offre augmente, jusqu’à l’équilibre'],
+    ['Que se passe-t-il en cas de surplus (O > D) ?', 'Le prix baisse, la demande augmente, l’offre baisse, jusqu’à l’équilibre'],
+    ['Passer du taux de variation au CM', 'CM = 1 + TV / 100'],
+    ['Méthode AEI', 'Affirmer, Expliquer, Illustrer'],
+    ['Les éléments indispensables d’un graphique', 'Titre, axes nommés avec unités, échelle régulière, courbes nommées'],
+  ],
+  qcm: [
+    { q: 'Sur un graphique offre / demande, le prix se place :', o: ['en ordonnée (axe vertical)', 'en abscisse (axe horizontal)', 'sur les deux axes', 'dans la légende seulement'], a: 0, e: 'La quantité est en abscisse.' },
+    { q: 'Prix 1 à 5 € ; demande 100, 80, 60, 40, 20 ; offre 20, 40, 60, 80, 100. Le prix d’équilibre est :', o: ['3 €', '1 €', '5 €', '2 €'], a: 0, e: 'À 3 €, offre = demande = 60.' },
+    { q: 'Avec ce même tableau, à 2 € il y a :', o: ['une pénurie de 40 unités', 'un surplus de 40 unités', 'l’équilibre', 'une pénurie de 80 unités'], a: 0, e: 'D = 80 et O = 40 : D > O, le prix va monter.' },
+    { q: 'Une taxe sur les producteurs :', o: ['déplace l’offre vers la gauche, le prix monte', 'déplace la demande vers la droite', 'déplace l’offre vers la droite, le prix baisse', 'ne change rien'], a: 0, e: 'Produire coûte plus cher : l’offre diminue.' },
+    { q: 'Un nombre passe de 200 à 250. Le taux de variation est :', o: ['+25 %', '+50 %', '+20 %', '×25'], a: 0, e: '(250 − 200) / 200 × 100.' },
+    { q: 'Un taux de variation de +30 % correspond à un coefficient multiplicateur de :', o: ['1,3', '30', '0,3', '3'], a: 0, e: 'CM = 1 + 30/100.' },
+    { q: 'Une part passe de 40 % à 46 %. Elle a augmenté de :', o: ['6 points de pourcentage', '6 %', '15 points', '46 %'], a: 0, e: 'Entre deux %, on parle en points.' },
+    { q: 'Le raisonnement des économistes est :', o: ['hypothético-déductif', 'inductif', 'uniquement statistique', 'historique'], a: 0, e: 'Les sociologues raisonnent plutôt par induction.' },
+    { q: 'Quand il y a un surplus (O > D) :', o: ['le prix baisse', 'le prix monte', 'la demande disparaît', 'l’offre augmente'], a: 0, e: 'Les vendeurs baissent les prix pour écouler leurs produits.' },
+    { q: 'Que manque-t-il le plus souvent sur un graphique noté faux ?', o: ['Le titre, les unités ou les noms des courbes', 'Des couleurs', 'Une photo', 'La date du jour'], a: 0, e: 'Titre, axes avec unités, échelle, courbes nommées.' },
+  ],
+};
+SES_CH.unshift(SES_EVAL);
+DSTS.push({ subj: 'ses', date: '2026-12-11', title: 'Éval de SES', label: 'Éval blanche', chap: 'ses-eval', chaps: ['ses-eval', 'ses-calculs', 'ses-marche', 'ses-sciences', 'ses-socia', 'ses-methode'],
+  pointsLabel: 'Au programme', points: ['formules', 'courbes à faire', 'raisonnement', 'cours'] });
 FR_CH.push(METH.fr); SES_CH.push(METH.ses); PC_CH.push(METH.pc); SNT_CH.push(METH.snt);
 
 const FR_DISSERT = {
